@@ -4,6 +4,13 @@
 # 入口子路径 dsh-lean-router/router 需要 package.json exports 增补 "./router": "./lib/router.js"
 # （package.json 为共享文件，由 master 统一集成；见 lib/router.js ROUTER_INJECTION_NOTES.patchEntry）
 - insert:
+    # 1.0.5 修：宿主层裸包名行（对照 dsh-cost-meter 的 "one host row"）。
+    # 没有这一行，客户端模块扫描看不到 dsh.client -> 客户端 bundle 不加载 -> 无顶栏按钮。
+    # config.provider=false：不重复注册 skill provider（预设层已注册）。
+    - id: lean-router-client-host
+      name: dsh-lean-router
+      config:
+        provider: false
     - id: lean-router-router
       name: dsh-lean-router/router
       config:
