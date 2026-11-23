@@ -574,8 +574,6 @@
     # config.provider=false：不重复注册 skill provider（预设层已注册）。
     - id: lean-router-client-host
       name: dsh-lean-router
-      config:
-        provider: false
     - id: lean-router-router
       name: dsh-lean-router/router
       config:
