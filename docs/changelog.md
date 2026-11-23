@@ -1,6 +1,11 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.6）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.7）。
+
+## 1.0.7 (2026-11-24)
+
+- 修复（真机致命，客户端）：`lib/client.js` 取 slot 服务的方式。客户端 cordis 里 `slots` / `register` 都是**服务**，直接读 `ctx.register` / `ctx.slots` 会抛 `Error: cannot get property "register" without inject`；旧代码把这个属性访问写在 `try` 之外，一抛就整个 `apply` 失败，连纯 DOM 兜底都跑不到 —— 这正是顶栏「技能」按钮一直不出现的真因（0.2.3 控制台原文：`dsh-lean-router: failed: Error: cannot get property "register" without inject`）。改为与 `dsh-cost-meter` 一致的写法：`const slots = ctx.get("slots")`，再 `slots.inject(slot, () => slots.register(spec, Component))`；服务缺失时才退回 DOM 兜底。
+- 新增回归：`test/client-plugin.test.mjs` 用假 `window.__ModuleLoader__` 加载真实 `lib/client.js`，ctx 的 `register` / `slots` 属性被故意设成「一读就抛」，断言注册只走 `ctx.get("slots")` 且返回 disposer；另一条断言服务缺失时确实插入了 `#lean-router-dom-fallback` 按钮。220 测试全绿。
 
 ## 1.0.6 (2026-11-23)
 

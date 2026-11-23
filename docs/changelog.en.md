@@ -1,6 +1,11 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.6).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.7).
+
+## 1.0.7 (2026-11-24)
+
+- Fixed (critical, client side, on a real install): how `lib/client.js` obtains the slot service. In the client-side cordis, `slots` and `register` are **services**: reading `ctx.register` / `ctx.slots` directly throws `Error: cannot get property "register" without inject`. The old code performed that property access outside a `try`, so the whole `apply` failed and even the pure-DOM fallback never ran - which is exactly why the header "Skills" button never appeared (real 0.2.3 console text: `dsh-lean-router: failed: Error: cannot get property "register" without inject`). It now follows the `dsh-cost-meter` shape: `const slots = ctx.get("slots")`, then `slots.inject(slot, () => slots.register(spec, Component))`; the DOM fallback only runs when the service is missing.
+- New regression: `test/client-plugin.test.mjs` loads the real `lib/client.js` behind a fake `window.__ModuleLoader__`, with a ctx whose `register` / `slots` properties throw on read; it asserts registration goes through `ctx.get("slots")` and returns a disposer, and that the missing-service path really appends `#lean-router-dom-fallback`. 220 tests green.
 
 ## 1.0.6 (2026-11-23)
 
