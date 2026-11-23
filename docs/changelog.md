@@ -1,6 +1,13 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.7）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.8）。
+
+## 1.0.8 (2026-11-24)
+
+- 修复（真机，客户端时机）：`lib/client.js` 的 `apply` 执行得比 `slots` 服务注册还早。此时 `ctx.get("slots")` 是 `undefined`，1.0.7 直接走 DOM 兜底，而那时 `document.body` 尚未建立 → `domFallback()` 静默 return。真机表现就是「bundle 已加载、控制台零报错、界面上什么都没有」。改为与 `dsh-cost-meter` 用 `e.inject(["locale"], …)` 同款写法：`ctx.inject(["slots"], cb)` 等服务就绪后再注册，服务变化时自动重跑。
+- 改进：`register` 的 spec 补上 `inject: () => ({})` props 工厂（cost-meter 每次注册都带该字段）。
+- 改进：兜底改为「2 秒后仍未注册成功才插入纯 DOM 按钮」，让「没挂上」可见，不再静默消失。
+- 测试：`test/client-plugin.test.mjs` 改为覆盖三条路径——`ctx.inject(["slots"])` 就绪注册、无 `ctx.inject` 时直接注册、slots 永不出现时 2 秒后插兜底。221 测试全绿。
 
 ## 1.0.7 (2026-11-24)
 

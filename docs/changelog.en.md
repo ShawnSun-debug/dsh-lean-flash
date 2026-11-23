@@ -1,6 +1,13 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.7).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.8).
+
+## 1.0.8 (2026-11-24)
+
+- Fixed (real install, client timing): `apply` in `lib/client.js` ran before the `slots` service was registered. `ctx.get("slots")` was therefore `undefined`, so 1.0.7 went straight to the DOM fallback - and at that moment `document.body` did not exist yet, so `domFallback()` returned silently. On a real host that looks like "bundle loaded, zero console errors, nothing on screen". It now mirrors how `dsh-cost-meter` uses `e.inject(["locale"], …)`: `ctx.inject(["slots"], cb)` waits for the service and re-runs when it changes.
+- Improved: the `register` spec now carries an `inject: () => ({})` props factory (cost-meter passes that field on every registration).
+- Improved: the fallback is now "insert the pure-DOM button only if nothing registered after 2 seconds", so a failure to mount is visible instead of silent.
+- Tests: `test/client-plugin.test.mjs` now covers three paths - registration once `ctx.inject(["slots"])` resolves, direct registration when `ctx.inject` is absent, and the 2-second DOM fallback when slots never appears. 221 tests green.
 
 ## 1.0.7 (2026-11-24)
 

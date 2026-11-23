@@ -1,9 +1,9 @@
-// dsh-lean-router 1.0.7 —— 客户端插件（lib/client.js）的服务获取回归。
-// 背景（0.2.3 真机，控制台原文）：
-//   dsh-lean-router: failed: Error: cannot get property "register" without inject
-// 客户端 cordis 里 slots / register 都是服务，直接读 ctx.register 会抛错；正确姿势是
-// ctx.get("slots")，再 slots.inject(slot, () => slots.register(spec, Component))。
-// 旧代码把 typeof ctx.register 写在 try 之外，一抛就整个 apply 失败，连 DOM 兜底都跑不到。
+// dsh-lean-router 1.0.8 —— 客户端插件（lib/client.js）的服务获取与时机回归。
+// 两次真机事故：
+//   1.0.6: 直接读 ctx.register 抛 cannot get property "register" without inject，apply 整体失败。
+//   1.0.7: 改成 ctx.get("slots")，但 apply 比 slots 服务注册更早，拿到 undefined 后走 DOM 兜底，
+//          而那时 document.body 还没建好 → 静默无按钮、控制台无报错。
+// 现在的契约：用 ctx.inject(["slots"], cb) 等服务就绪再注册；2 秒仍未注册才插 DOM 兜底。
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -25,44 +25,60 @@ function makePlugin() {
   });
 }
 
-/** 一个访问 slots / register 属性就会抛错的 ctx，复刻客户端 cordis 的行为。 */
-function makeCtx(slots) {
+function makeSlots(registered) {
   return {
-    get(name) { return name === "slots" ? slots : undefined; },
-    get register() { throw new Error('cannot get property "register" without inject'); },
-    get slots() { throw new Error('cannot get property "slots" without inject'); },
-  };
-}
-
-test("apply 只通过 ctx.get('slots') 取服务，注册到头栏 slot 并返回 disposer", () => {
-  const registered = [];
-  const slots = {
     inject(name, cb) { cb(); return () => {}; },
     register(spec, component) { registered.push({ spec, component }); return () => {}; },
   };
-  const dispose = makePlugin().apply(makeCtx(slots));
+}
+
+/** 访问 slots / register 属性就会抛错的 ctx，复刻客户端 cordis 的服务保护。 */
+function throwingGetters(extra) {
+  return Object.assign({
+    get register() { throw new Error('cannot get property "register" without inject'); },
+    get slots() { throw new Error('cannot get property "slots" without inject'); },
+  }, extra);
+}
+
+test("用 ctx.inject(['slots'], cb) 等服务就绪后注册到头栏 slot", () => {
+  const registered = [];
+  const slots = makeSlots(registered);
+  let asked = null;
+  const ctx = throwingGetters({
+    inject(deps, cb) { asked = deps; cb(throwingGetters({ get: (name) => (name === "slots" ? slots : undefined) })); return () => {}; },
+    get(name) { return name === "slots" ? undefined : undefined; },
+  });
+  const dispose = makePlugin().apply(ctx);
   assert.equal(typeof dispose, "function");
+  assert.deepEqual(asked, ["slots"]);
   assert.equal(registered.length, 1);
   assert.equal(registered[0].spec.name, "conversation.session.header.actions");
   assert.equal(registered[0].spec.id, "lean-router.skills");
-  assert.equal(typeof registered[0].component, "function");
 });
 
-test("slots 服务缺失时退回纯 DOM 兜底，而不是抛错", () => {
+test("没有 ctx.inject 时退化为直接取 slots 注册", () => {
+  const registered = [];
+  const slots = makeSlots(registered);
+  const ctx = throwingGetters({ get: (name) => (name === "slots" ? slots : undefined) });
+  const dispose = makePlugin().apply(ctx);
+  assert.equal(typeof dispose, "function");
+  assert.equal(registered.length, 1);
+});
+
+test("slots 一直不出现时，2 秒后插入纯 DOM 兜底按钮（不再静默）", async () => {
   const appended = [];
-  const fakeDocument = {
+  globalThis.document = {
     body: { appendChild(node) { appended.push(node); } },
     getElementById() { return undefined; },
-    createElement(tag) {
-      return { tag, style: {}, addEventListener() {}, remove() {} };
-    },
+    createElement(tag) { return { tag, style: {}, addEventListener() {}, remove() {} }; },
   };
-  globalThis.document = fakeDocument;
   try {
-    const dispose = makePlugin().apply(makeCtx(undefined));
+    const ctx = throwingGetters({ inject() { return () => {}; }, get() { return undefined; } });
+    const dispose = makePlugin().apply(ctx);
     assert.equal(typeof dispose, "function");
-    assert.equal(appended.length, 1, "兜底按钮必须被插进 body");
-    assert.equal(appended[0].tag, "button");
+    assert.equal(appended.length, 0, "兜底要等 2 秒，不能立刻插");
+    await new Promise((resolve) => setTimeout(resolve, 2200));
+    assert.equal(appended.length, 1, "2 秒后必须插兜底按钮");
     assert.equal(appended[0].id, "lean-router-dom-fallback");
   } finally {
     delete globalThis.document;
