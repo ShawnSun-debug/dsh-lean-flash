@@ -1,6 +1,14 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.5）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.6）。
+
+## 1.0.6 (2026-11-23)
+
+> 1.0.5 已发到 npm，但下面两处缺陷是它在 0.2.3 真机**首次激活**时才暴露的，请直接用 1.0.6。
+
+- 修复（真机致命）：`lib/index.js` 的 `inject` 形状。cordis 的 inject 只有两种形状 —— 服务名数组，或「服务名 → 拦截配置」映射（`registry.ts: Inject<M> = (keyof M)[] | { [K in keyof M]?: M[K] }`）。1.0.5 写的 `{ required: [], optional: ["skills"] }` 被解析成两个叫 `required` / `optional` 的服务，宿主层 `lean-router-client-host` 永远 PENDING（实机诊断：`pending (waiting for services: required, optional)`），`apply` 不执行 → 客户端 bundle 不被 `dsh-client-modules` 扫描（顶栏按钮不出现）、启动自检 `boot.log` 从不生成。改为 `inject = []` + `apply` 内 `ctx.inject(["skills"], cb)`：宿主层立即激活，预设层等 skills 就绪后再注册 provider。
+- 修复（真机致命）：`/panel` 的 `input.hint` 是空字符串。0.2.3 的 `@deepseek-ai/dsh-commands` 在 `normalizeDefinition` 里对空 hint 抛 `TypeError: command "panel" input hint must not be empty`，整条 `lean-router-commands` 因此不激活。改为 `[summary|skills|round|stats|never] [all]`（与 `parsePanelArgs` 实际接受的参数一致）。
+- 新增回归：`test/plugin-entry.test.mjs` 断言 inject 形状（不得出现 required/optional 键）、宿主作用域不碰 skills、预设作用域走 `ctx.inject`、无 `ctx.inject` 时退化；`test/router.test.mjs` 增加「每个命令的 input hint 都非空」断言。218 测试全绿。
 
 ## 1.0.5 (2026-11-23)
 

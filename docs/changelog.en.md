@@ -1,6 +1,14 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.5).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.6).
+
+## 1.0.6 (2026-11-23)
+
+> 1.0.5 is already on npm, but the two defects below only surfaced the first time it was activated on a real 0.2.3 host. Use 1.0.6 instead.
+
+- Fixed (critical, on a real install): the `inject` shape in `lib/index.js`. cordis accepts only two shapes - an array of service names, or a "service name to intercept config" map (`registry.ts: Inject<M> = (keyof M)[] | { [K in keyof M]?: M[K] }`). The `{ required: [], optional: ["skills"] }` written in 1.0.5 was parsed as two services named `required` and `optional`, so the host row `lean-router-client-host` stayed PENDING forever (real diagnostic: `pending (waiting for services: required, optional)`) and `apply` never ran: `dsh-client-modules` never scanned the client bundle (no header button) and the boot self-check `boot.log` was never written. Now `inject = []` with `ctx.inject(["skills"], cb)` inside `apply`: the host row activates immediately and the preset row registers the provider once `skills` is available.
+- Fixed (critical, on a real install): `/panel` had an empty `input.hint`. On 0.2.3 `@deepseek-ai/dsh-commands` throws `TypeError: command "panel" input hint must not be empty` from `normalizeDefinition`, which kept the whole `lean-router-commands` entry from activating. It is now `[summary|skills|round|stats|never] [all]`, matching what `parsePanelArgs` actually accepts.
+- New regressions: `test/plugin-entry.test.mjs` asserts the inject shape (no `required`/`optional` keys), that the host scope never touches `skills`, that the preset scope goes through `ctx.inject`, and the no-`ctx.inject` fallback; `test/router.test.mjs` asserts every command's input hint is non-empty. 218 tests green.
 
 ## 1.0.5 (2026-11-23)
 

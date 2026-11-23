@@ -79,6 +79,18 @@ test("apply 默认注册 hooks 与 commands", async () => {
   assert.ok(commands.has("skill"));
 });
 
+test("每个命令的 input hint 都非空（宿主 normalizeDefinition 会抛 TypeError）", async () => {
+  // 1.0.6 回归：/panel 曾用 input:{hint:""}，0.2.3 真机报
+  // TypeError: command "panel" input hint must not be empty，整条 lean-router-commands 不激活。
+  const { commands } = await routedSetup({});
+  assert.ok(commands.size >= 4, "band / skill / panel / lean-audit 都应注册");
+  for (const [name, def] of commands) {
+    if (def.input === undefined) continue;
+    assert.equal(typeof def.input.hint, "string", name + " 的 input.hint 必须是字符串");
+    assert.ok(def.input.hint.trim().length > 0, "命令 " + name + " 的 input hint 不能为空");
+  }
+});
+
 test("options 分流：hooks:false 只留命令；commands:false 只留钩子", async () => {
   const a = await routedSetup({ hooks: false });
   assert.ok(!a.handlers.has("agent/inbox/claimed"));
