@@ -1,6 +1,11 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.8）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.9）。
+
+## 1.0.9 (2026-11-24)
+
+- 修复（真机，渲染）：顶栏按钮能出现，但点击后面板只在那一行显示成「一条黑条」。原因是面板原先作为 React 组件渲染在顶栏 slot 内部，`position: fixed` 被祖先元素的 `transform` / `overflow` 限制在那一行里。改为挂到 `document.body` 的纯 DOM 浮层（`#lean-router-panel`），slot 里只留按钮；浮层层级提到 `2147483000`，点遮罩或 ✕ 关闭，再点按钮收起。
+- 测试：新增「点按钮把面板挂到 body、再点一次移除」断言；222 测试全绿。
 
 ## 1.0.8 (2026-11-24)
 

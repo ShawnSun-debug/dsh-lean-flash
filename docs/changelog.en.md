@@ -1,6 +1,11 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.8).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.9).
+
+## 1.0.9 (2026-11-24)
+
+- Fixed (real install, rendering): the header button appeared, but clicking it drew only a thin black bar across that row. The panel used to render as a React component inside the header slot, so `position: fixed` was confined to that row by an ancestor's `transform` / `overflow`. It is now a plain DOM overlay appended to `document.body` (`#lean-router-panel`), with only the button left in the slot; the overlay sits at `z-index: 2147483000`, closes on backdrop or ✕ click, and the button toggles it.
+- Tests: new assertion that clicking the button mounts the panel on `body` and clicking again removes it; 222 tests green.
 
 ## 1.0.8 (2026-11-24)
 
