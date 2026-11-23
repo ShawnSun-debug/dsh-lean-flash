@@ -1,6 +1,21 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.4).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.0.5).
+
+## 1.0.5 (2026-11-23)
+
+### Adapt to the DSH 0.2.3 kernel (measured baseline 0.2.3-alpha.2)
+
+- Fixed (critical): the `engines.dsh` upper bound goes from `<0.2.3-0` to `<0.2.4-0`. DSH's compatibility check (`evaluatePluginCompatibility` in `@deepseek-ai/dsh-app-boot`) calls `semver.satisfies(runtime, range, { includePrerelease: true })`; by semver prerelease precedence `0.2.3-0 < 0.2.3-alpha.2`, so the old range judged 0.2.3-alpha.2 incompatible and blocked both installation and activation. The widened range covers the whole 0.2.1-rc.5 through 0.2.3 line.
+- Change: the `@deepseek-ai/dsh-tool-executor-native` dependency goes from `^0.2.2-alpha.3` to `>=0.2.2-alpha.3 <0.2.4-0`. Measured: 0.2.3-alpha.2 and 0.2.2-rc.5 are byte-identical in implementation (SHA256 over every file; only `package.json` differs), so the vendored executor needs no change.
+- Change: the `@deepseek-ai/cordis` peer goes from `~4.1.0` to `>=4.1.0-0 <4.3.0-0`. The 0.2.3-alpha.2 host ships cordis 4.2.0-alpha.1, which the old range excluded (prerelease). cordis 4.2 only renames internal symbols (`symbols.config` to `symbols.metadata`) and reworks `ValidationError` issue paths; the **effect contract is unchanged**, and this package never imports cordis at runtime - it only uses its plugin shape - so no code change was needed.
+- Re-checked, nothing broken: the client loading contract (`dsh-client-modules` scanning `dsh.client` plus `exports["./client"]`) is identical to 0.2.2, and all 26 `@deepseek-ai/dsh-*` plugins referenced by the patches still exist in 0.2.3.
+
+### Skills panel, stage 1 (1.0.5 content that had only lived in commits, never published)
+
+- New: the `/panel` command as the usable form of the skills panel (server-rendered, so it does not depend on a client slot); the client overlay now groups by scenario, adds sub-views, hides skills that are off everywhere and fixes column alignment.
+- Fixed (on a real install): the package now loads at host scope so `dsh-client-modules` actually scans its client bundle; `react-dom` was dropped in favour of `ctx.inject`/`ctx.register`; a pure-DOM fallback tells "bundle never loaded" apart from "slot never mounted".
+- Fixed: skill injection is now optional, so the host's patch row really applies; the per-turn skill gate is enabled.
 
 ## 1.0.4 (2026-11-22)
 

@@ -1,6 +1,21 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.4）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.5）。
+
+## 1.0.5 (2026-11-23)
+
+### 适配 DSH 0.2.3 内核（实测基线 0.2.3-alpha.2）
+
+- 修复（致命）：`engines.dsh` 上限 `<0.2.3-0` → `<0.2.4-0`。DSH 的兼容性校验（`@deepseek-ai/dsh-app-boot` 的 `evaluatePluginCompatibility`）用 `semver.satisfies(runtime, range, { includePrerelease: true })`；按 semver 预发布优先级 `0.2.3-0 < 0.2.3-alpha.2`，旧范围把 0.2.3-alpha.2 判为不兼容，安装与激活都会被拦。放宽后 0.2.1-rc.5 至 0.2.3 全系列都满足。
+- 变更：`dependencies` 的 `@deepseek-ai/dsh-tool-executor-native` 从 `^0.2.2-alpha.3` 放宽为 `>=0.2.2-alpha.3 <0.2.4-0`。实测 0.2.3-alpha.2 与 0.2.2-rc.5 的实现逐字节相同（全文件 SHA256 对比，仅 `package.json` 变），vendored executor 无需改动。
+- 变更：`peerDependencies` 的 `@deepseek-ai/cordis` 从 `~4.1.0` 放宽为 `>=4.1.0-0 <4.3.0-0`。宿主 0.2.3-alpha.2 装的是 cordis 4.2.0-alpha.1，旧区间不含 4.2 的预发布。cordis 4.2 只改内部符号（`symbols.config` → `symbols.metadata`）与 `ValidationError` 的 issue 路径处理，**effect 契约未变**；本包运行时不 import cordis，仅用其插件形状，故无需改代码。
+- 复核无破坏：客户端加载契约（`dsh-client-modules` 扫描 `dsh.client` + `exports["./client"]`）与 0.2.2 一致；补丁里引用的 26 个 `@deepseek-ai/dsh-*` 插件在 0.2.3 全部仍存在。
+
+### 技能面板阶段 1（1.0.5 内容，此前只在提交里、未发布）
+
+- 新增：`/panel` 命令作为技能面板的可用形态（服务端渲染，不依赖客户端 slot），并在客户端浮层上按场景分组、加子视图、隐藏全关技能、修列对齐。
+- 修复（真机）：包改在宿主作用域加载，客户端 bundle 才会被 `dsh-client-modules` 扫到；去掉 `react-dom` 依赖，改走 `ctx.inject`/`ctx.register`；补纯 DOM 兜底，用于区分「bundle 没加载」与「slot 没挂上」两种失败。
+- 修复：技能注入改为可选，宿主那一行 patch 才真正 apply 成功；逐轮技能门控已启用。
 
 ## 1.0.4 (2026-11-22)
 

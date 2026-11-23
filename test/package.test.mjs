@@ -13,6 +13,8 @@ test("package.json 骨架字段", async () => {
   assert.equal(pkg.license, "MIT");
   assert.equal(pkg.type, "module");
   assert.equal(pkg.main, "lib/index.js");
-  assert.equal(pkg.engines.dsh, ">=0.2.1-rc.5 <0.2.3-0");
+  // 上限 <0.2.4-0：DSH 用 semver.satisfies(..., { includePrerelease: true }) 校验，
+  // 旧的 <0.2.3-0 会把 0.2.3-alpha.2 判为不兼容并拦截激活。
+  assert.equal(pkg.engines.dsh, ">=0.2.1-rc.5 <0.2.4-0");
   assert.equal(pkg.dsh.bundle.patch, "./cordis.patch.yml");
 });

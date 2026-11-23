@@ -4,12 +4,12 @@
 
 ## Prerequisites
 
-- DSH `>=0.2.1-rc.5 <0.2.3-0` (measured baseline 0.2.2-rc.5; see the engines field in package.json).
-- The package is not published to npm yet, so install via a local link (below). DSH is in developer preview; engine drift is handled by the engines gate + doctor self-check + a warn banner, never by silent degradation.
+- DSH `>=0.2.1-rc.5 <0.2.4-0` (measured baseline 0.2.3-alpha.2; see the engines field in package.json).
+- The package is published on npm (`dsh-lean-router`), so Path B is recommended; use Path A when you edit the code. DSH is in developer preview; engine drift is handled by the engines gate + doctor self-check + a warn banner, never by silent degradation.
 
 ## Install
 
-### Path A: local link (recommended today)
+### Path A: local link (for development)
 
 ~~~powershell
 dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-router"
@@ -17,10 +17,10 @@ dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-router"
 
 After restarting DSH, pick the **Lean router** preset (lean tier) or **Lean router (balance)** (weaker-constraint tier) for new sessions.
 
-### Path B: npm install (once published)
+### Path B: npm install (recommended)
 
 ~~~powershell
-dsh plugin --profile desktop add npm:dsh-lean-router@1.0.4
+dsh plugin --profile desktop add npm:dsh-lean-router@1.0.5
 ~~~
 
 (Both paths match the output of scripts/install.mjs; the real installer, claim boundaries and `--uninstall` rollback belong to ticket 09.)

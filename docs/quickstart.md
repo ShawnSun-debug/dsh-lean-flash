@@ -4,12 +4,12 @@
 
 ## 前置条件
 
-- DSH `>=0.2.1-rc.5 <0.2.3-0`（实测基线 0.2.2-rc.5；见 package.json engines 字段）。
-- 本包未发布到 npm，先走本地 link 安装（下文）。DSH 处于 developer preview，版本越界将以 engines 闸 + doctor 自检 + warn 黄条应对，不做静默降级。
+- DSH `>=0.2.1-rc.5 <0.2.4-0`（实测基线 0.2.3-alpha.2；见 package.json engines 字段）。
+- 本包已发布到 npm（`dsh-lean-router`），推荐路径 B；改代码调试走路径 A。DSH 处于 developer preview，版本越界将以 engines 闸 + doctor 自检 + warn 黄条应对，不做静默降级。
 
 ## 安装
 
-### 路径 A：本地 link（当前推荐）
+### 路径 A：本地 link（开发调试）
 
 ~~~powershell
 dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-router"
@@ -17,10 +17,10 @@ dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-router"
 
 重启 DSH 后，新会话在预设列表选择 **Lean router**（lean 档）或 **Lean router (balance)**（弱约束精简档）。
 
-### 路径 B：npm 安装（发布后可用）
+### 路径 B：npm 安装（推荐）
 
 ~~~powershell
-dsh plugin --profile desktop add npm:dsh-lean-router@1.0.4
+dsh plugin --profile desktop add npm:dsh-lean-router@1.0.5
 ~~~
 
 （两条路径与 scripts/install.mjs 输出的说明一致；真安装器、认领边界与 `--uninstall` 回滚归票 09。）

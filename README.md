@@ -21,7 +21,7 @@
 
 ## 目标 DSH
 
-engines：`>=0.2.1-rc.5 <0.2.3-0`（实测基线 0.2.2-rc.5）。DSH 处于 developer preview，破坏性变更将以 engines 闸 + doctor 自检 + warn 黄条应对，不做静默降级。
+engines：`>=0.2.1-rc.5 <0.2.4-0`（实测基线 0.2.3-alpha.2，兼容回 0.2.1-rc.5）。DSH 处于 developer preview，破坏性变更将以 engines 闸 + doctor 自检 + warn 黄条应对，不做静默降级。
 
 ## 安装
 

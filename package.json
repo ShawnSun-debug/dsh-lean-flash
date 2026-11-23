@@ -37,7 +37,7 @@
     "url": "git+https://github.com/ShawnSun-Debug/dsh-lean-router.git"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.5 <0.2.3-0"
+    "dsh": ">=0.2.1-rc.5 <0.2.4-0"
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
@@ -63,10 +63,10 @@
     "skills"
   ],
   "dependencies": {
-    "@deepseek-ai/dsh-tool-executor-native": "^0.2.2-alpha.3"
+    "@deepseek-ai/dsh-tool-executor-native": ">=0.2.2-alpha.3 <0.2.4-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0"
+    "@deepseek-ai/cordis": ">=4.1.0-0 <4.3.0-0"
   },
   "devDependencies": {
     "js-yaml": "^4.1.0"

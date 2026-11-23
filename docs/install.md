@@ -48,7 +48,7 @@ dsh --dump-config | Select-String "skill-lean-router"   # 期望无输出
 | 项 | 值 |
 |---|---|
 | Node.js | 24（CI 口径；本地 22.12+ 起支持 `require` ESM 包） |
-| DSH | `>=0.2.1-rc.5 <0.2.3-0`（`package.json#engines.dsh`） |
+| DSH | `>=0.2.1-rc.5 <0.2.4-0`（`package.json#engines.dsh`） |
 | 平台 | Windows / macOS / Linux（CI 在 ubuntu-latest 验证） |
 
 ## 排错
