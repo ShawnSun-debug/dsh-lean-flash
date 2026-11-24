@@ -1,6 +1,14 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.0.9）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.1.0）。
+
+## 1.1.0 (2026-11-25)
+
+- 变更（形态，用户拍板）：技能面板从「顶栏按钮 + body 浮层」改为**右侧栏标签页**。浮层要点开、会遮挡主对话、不能并排，本身就不是可用形态，1.0.9 的 `#lean-router-panel` 浮层实现整体废弃。
+- 新增：按真机范例 `@modusensus/dsh-mneme` 与 `dsh-cost-meter` 的契约接入右栏 —— 类型与引导挂 `sidebarRightTabs.register({ id, kind, title, guide })`（注册前先 `get(id)` 查重，宿主对重复 id 会抛 `tab type id … is already registered`）；正文与标题挂 `sidebar.right.pane.tab` / `sidebar.right.pane.tab.title`，spec 用 `{ name, key }` 关联类型。
+- 新增：顶栏「技能」按钮保留为快捷入口，点击走 `ctx.get("sidebarRight").openTab(kind)` 直接打开右栏标签。
+- 修复：opener 改用 `ctx.inject(["slots"])` 就绪后的 scoped ctx 取 `sidebarRight`，避免又踩「服务还没注册」的时机坑。
+- 约束：不再往 `document.body` 追加任何元素；当前版本只做壳（标题 + 两行说明），样式全部继承宿主主题 token，不写死颜色。224 测试全绿。
 
 ## 1.0.9 (2026-11-24)
 
