@@ -61,12 +61,13 @@ function compareVersions(left, right) {
   return 0;
 }
 
-if (!version) fail('用法：node scripts/release.mjs <version> [--dry-run]');
+if (!version) fail('用法：node scripts/release.mjs <version> [--dry-run] [--allow-downgrade]');
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail('版本号必须是 x.y.z：' + version);
 
 const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
-if (compareVersions(version, packageJson.version) <= 0) {
-  fail('新版本必须大于当前版本 ' + packageJson.version);
+// 默认拒绝回退，避免手滑把 latest 指回旧版；切换版本线（例如 2.2.x -> 0.2.x）时才显式加开关。
+if (compareVersions(version, packageJson.version) <= 0 && !argv.includes('--allow-downgrade')) {
+  fail('新版本必须大于当前版本 ' + packageJson.version + '（确实要切版本线请加 --allow-downgrade）');
 }
 
 for (const file of ['docs/changelog.md', 'docs/changelog.en.md']) {
