@@ -11,6 +11,7 @@
     "./toolface": "./lib/toolface/index.js",
     "./lean/delivery-gate": "./lib/lean/delivery-gate.js",
     "./lean/tool-concurrency": "./lib/lean/tool-concurrency.js",
+    "./lean/usage-ledger": "./lib/lean/usage-ledger.js",
     "./token-ledger": "./lib/token-ledger/index.js",
     "./token-ledger/live": "./lib/token-ledger/live.js"
   },

@@ -434,3 +434,15 @@
     config:
       toolConcurrency:
         enabled: true
+
+# ============ 新增行：live Usage 账本挂载点（加料件）============
+# 默认开启：订阅 session/event，采集带 usage 的 assistant/message（lib/token-ledger/live.js）。
+# 斜杠命令 token-report（[session|all]）读账本，输出记录条数、prompt 总量、五项分项与最近一条 turn/step/seq；
+# 无记录时返回 success 并提示尚未采集。插件实现 = lib/lean/usage-ledger.js；
+# 插件行 name 为包内子路径，需 package.json exports 增加 ./lean/usage-ledger（master 集成）。
+
+- insert:
+  - id: lean-usage-ledger
+    name: 'dsh-lean-router/lean/usage-ledger'
+    config:
+      enabled: true
