@@ -50,6 +50,29 @@ test('persona-text.js 独立加载：lean 13 条 + 2 软门 + 自检题钩子 + 
   assert.equal(m.PERSONA_PREFIX, 'You are a coding agent powered by the {{model}} model.');
 });
 
+test('persona 并行调用引导：只读并发 + 写向同批省往返 + 遮挡整批拒绝（块 <=320，suffix <=4200）', async () => {
+  const m = await mod('persona-text.js');
+  const s = m.LEAN_PERSONA_SUFFIX;
+  // 事实 1：只读工具可真正重叠执行（tool-concurrency.js 给 glob/grep 打了 isConcurrencySafe）
+  for (const t of ['read', 'grep', 'glob', 'read_image']) {
+    assert.ok(s.includes(t), '并行引导缺只读工具名：' + t);
+  }
+  // 事实 2：写向/独占工具同批仍只算一次往返
+  for (const t of ['pwsh', 'edit', 'write']) {
+    assert.ok(s.includes(t), '并行引导缺写向工具名：' + t);
+  }
+  // 事实 3：混入被遮挡（masked）名字会让整批被拒、兄弟调用不执行
+  assert.ok(s.includes('masked'), '需提醒不要在同批混入被遮挡（masked）工具名');
+  // 体积上界：引导块本身极度精简，且 suffix 总长受控
+  const start = s.indexOf('PARALLEL CALLS');
+  assert.ok(start >= 0, '需有并行调用引导块');
+  const end = s.indexOf('7. Programmatic tool mode');
+  assert.ok(end > start, '并行引导块须位于规则 6 与规则 7 之间');
+  const block = s.slice(start, end).replace(/\n+$/, '');
+  assert.ok(block.length <= 320, '并行引导块须 <=320 字符，实为 ' + block.length);
+  assert.ok(s.length <= 4200, 'persona suffix 总长须 <=4200，实为 ' + s.length);
+});
+
 test('plan-mode.js 独立加载：v1 政策段原文要点', async () => {
   const m = await mod('plan-mode.js');
   for (const needle of ['You are in plan mode.', 'exit_plan_mode', 'Do not use todo_write to track this planning phase', 'Make the plan decision-complete']) {

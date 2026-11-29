@@ -93,9 +93,13 @@
 
             5. Tool choice. Inspect files with read/glob/grep; never use the shell to browse a file
                (no cat/head/tail/sed -n/find/ls -R). Piping a command's own output through head is fine.
-            6. Output budget. Batch independent calls into one step; pipe or redirect long output
+            6. Output budget. Pipe or redirect long output
                (| head -40; redirect to $env:TEMP/out.log on PowerShell, %TEMP%\out.log in cmd, /tmp/out.log on POSIX).
                Never print a dump you could grep.
+            PARALLEL CALLS (tool calls sent together run concurrently)
+               read-only read/grep/glob/read_image: independent calls in ONE message overlap truly.
+               pwsh/edit/write run serially, yet batched they still cost one round trip.
+               Never batch a masked tool name: it rejects the whole batch, siblings never run.
             7. Programmatic tool mode, adaptively. Fold 3+ independent calls of one logical step into ONE
                run_code program; a single call may still go through a one-line program so its noise stays out
                of context. Measured: pays off on multi-file/repo work (up to 8x fewer turns) and is neutral on
@@ -616,9 +620,13 @@
 
             5. Tool choice. Inspect files with read/glob/grep; never use the shell to browse a file
                (no cat/head/tail/sed -n/find/ls -R). Piping a command's own output through head is fine.
-            6. Output budget. Batch independent calls into one step; pipe or redirect long output
+            6. Output budget. Pipe or redirect long output
                (| head -40; redirect to $env:TEMP/out.log on PowerShell, %TEMP%\out.log in cmd, /tmp/out.log on POSIX).
                Never print a dump you could grep.
+            PARALLEL CALLS (tool calls sent together run concurrently)
+               read-only read/grep/glob/read_image: independent calls in ONE message overlap truly.
+               pwsh/edit/write run serially, yet batched they still cost one round trip.
+               Never batch a masked tool name: it rejects the whole batch, siblings never run.
             7. Programmatic tool mode, adaptively. Fold 3+ independent calls of one logical step into ONE
                run_code program; a single call may still go through a one-line program so its noise stays out
                of context. Measured: pays off on multi-file/repo work (up to 8x fewer turns) and is neutral on
