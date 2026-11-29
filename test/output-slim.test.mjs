@@ -122,7 +122,7 @@ test('code_run 风格 JSON：只有字符串值内部折叠，JSON 结构 / 键 
   const parsed = JSON.parse(out); // 不是合法 JSON 时这里就抛错
 
   assert.deepEqual(Object.keys(parsed), ['logs', 'result'], '键与顺序不变');
-  assert.equal(parsed.logs.length, 2, '数组长度不变');
+  assert.equal(parsed.logs.length, 2, '没有相邻重复元素时数组长度不变');
   assert.equal(parsed.logs[1], 'Error: boom failed', 'logs 内的错误行保留');
   assert.equal(typeof parsed.logs[0], 'string');
   assert.match(parsed.logs[0], /\[\.\.\. 39 identical lines collapsed\]/, 'marker 是字符串内容');
@@ -158,5 +158,55 @@ test('没有可压缩字符串的 JSON 原样返回：不改缩进、不重排',
 
 test('含超长整数 token 的 JSON 完全不碰（避免 JSON.parse 的精度损失）', () => {
   const json = JSON.stringify({ big: 9223372036854775807, logs: [REPEATED_LINES] }, null, 2);
+  assert.equal(slimToolOutput(json), json);
+});
+
+// ===== 真实 code_run 形状：logs 是 string[]，重复日志是数组里多个相同元素 =====
+
+/** 一条普通日志：60 条相同元素就是当前设计的零压缩反例。 */
+const LOG_LINE = '[dsh] polling workspace/index: no changes';
+/** 一条错误日志：受保护，永不折叠。 */
+const ERROR_LOG = 'Error: ECONNREFUSED 127.0.0.1:5432';
+
+test('60 条相同 log：折叠为「一条 + marker 元素」，显著变短且仍是合法 JSON', () => {
+  const json = JSON.stringify({ logs: Array(60).fill(LOG_LINE), result: { ok: true } }, null, 2);
+  const out = slimToolOutput(json);
+  const parsed = JSON.parse(out);
+
+  assert.deepEqual(parsed.logs, [LOG_LINE, '[... 59 identical lines collapsed]'], '保留第一条 + marker 元素');
+  assert.deepEqual(Object.keys(parsed), ['logs', 'result'], '键不变');
+  assert.equal(parsed.result.ok, true, '类型不变');
+  assert.ok(out.length < json.length / 2, '显著变短（至少减半）');
+  assert.equal(out.split('\n').some((line) => /^\s*\[\.\.\. .*\]\s*$/.test(line)), false, '顶层无裸 marker 行');
+});
+
+test('重复的错误行元素永不折叠，普通重复日志照常折叠', () => {
+  const logs = [ERROR_LOG, ERROR_LOG, ERROR_LOG, ...Array(60).fill(LOG_LINE)];
+  const json = JSON.stringify({ logs }, null, 2);
+  const parsed = JSON.parse(slimToolOutput(json));
+
+  assert.equal(parsed.logs.filter((line) => line === ERROR_LOG).length, 3, '错误行元素一个不少');
+  assert.equal(parsed.logs.filter((line) => line === LOG_LINE).length, 1, '普通重复折叠为一条');
+  assert.ok(parsed.logs.includes('[... 59 identical lines collapsed]'), 'marker 元素存在');
+  assert.equal(parsed.logs.length, 5);
+});
+
+test('非重复的字符串数组原样返回（不重排、不改缩进）', () => {
+  const logs = Array.from({ length: 60 }, (_, index) => `log line ${index}`);
+  const json = JSON.stringify({ logs }, null, 2);
+  assert.equal(slimToolOutput(json), json);
+});
+
+test('只有 2 个相邻相同元素时不折叠（N >= 2 才折叠）', () => {
+  const logs = [LOG_LINE, LOG_LINE, ...Array.from({ length: 40 }, (_, index) => `unique line ${index}`)];
+  const json = JSON.stringify({ logs, note: 'y'.repeat(2100) }, null, 2);
+  const parsed = JSON.parse(slimToolOutput(json));
+  assert.equal(parsed.logs.length, 42, '数组长度保持');
+  assert.equal(parsed.logs.filter((line) => line === LOG_LINE).length, 2);
+  assert.equal(parsed.logs.some((line) => line.includes('collapsed')), false);
+});
+
+test('数组里的非字符串元素不参与折叠', () => {
+  const json = JSON.stringify({ items: [1, 1, 1, { a: 1 }, { a: 1 }], note: 'z'.repeat(2100) }, null, 2);
   assert.equal(slimToolOutput(json), json);
 });
