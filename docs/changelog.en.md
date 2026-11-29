@@ -1,6 +1,18 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.6).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.7).
+
+## 2.2.7 (2026-11-30)
+
+### Added
+
+- **Ledger snapshot on disk**: after recording one usage entry, the ledger atomically writes an aggregate to `<DSH_HOME>/storages/lean-router/token-report.json` (`DSH_HOME` defaults to `~/.dsh`; override with `config.snapshotPath`, disable with `config.snapshot: false`). The agent can now `read` the same data the command shows instead of asking the user to copy it. The snapshot holds totals plus per-session records/prompt/input/cacheRead/cacheWrite/output/reasoning and the latest turn/step/seq.
+- **`/token-report json` scope**: the command gains `json`, which prints the snapshot file content byte for byte; a missing file yields `{"error":"snapshot missing","path":"..."}`. The `session` and `all` text formats are unchanged.
+- Writes are atomic (`.tmp` then rename) and the directory is created on demand; any write failure warns once and never affects recording or the command.
+
+### Tests
+
+- 6 new cases (default path and config resolution, single-record shape, cross-session aggregation, disable switch, write failure not throwing, `json` matching the file bytes); the full suite is 269 tests, 268 passing, 0 failing, 1 skipped.
 
 ## 2.2.6 (2026-11-29)
 

@@ -1,6 +1,18 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.6）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.7）。
+
+## 2.2.7 (2026-11-30)
+
+### 新增
+
+- **账本快照落盘**：账本每记录一条 usage，就把汇总原子写入 `<DSH_HOME>/storages/lean-router/token-report.json`（`DSH_HOME` 缺省为 `~/.dsh`；可用 `config.snapshotPath` 覆盖路径、`config.snapshot: false` 关闭）。这样代理用 `read` 就能直接读到与命令同源的数据，不必再由用户复制粘贴。快照含 totals 与按会话聚合的 records/prompt/input/cacheRead/cacheWrite/output/reasoning 及最近 turn/step/seq。
+- **`/token-report json` 口径**：命令新增 `json`，直接输出快照文件内容（与文件字节一致）；文件不存在时返回 `{"error":"snapshot missing","path":"..."}`。`session` 与 `all` 的文本格式不变。
+- 写入是原子的（先写 `.tmp` 再 rename），目录自动创建；任何写入失败只 warn 一次，不影响记录与命令。
+
+### 测试
+
+- 新增 6 项（默认路径与配置解析、单条记录结构、跨会话聚合、关闭开关、写失败不抛、`json` 与文件字节一致）；全量 269 项、268 通过、0 失败、1 skip。
 
 ## 2.2.6 (2026-11-29)
 
