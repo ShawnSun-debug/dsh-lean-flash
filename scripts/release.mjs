@@ -61,7 +61,7 @@ function compareVersions(left, right) {
   return 0;
 }
 
-if (!version) fail('用法：node scripts/release.mjs <version> [--dry-run] [--allow-downgrade]');
+if (!version) fail('用法：node scripts/release.mjs <version> [--dry-run] [--allow-downgrade] [--tag <name>]');
 if (!/^\d+\.\d+\.\d+$/.test(version)) fail('版本号必须是 x.y.z：' + version);
 
 const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -107,7 +107,12 @@ run('git', ['commit', '-m', 'chore(release): ' + version]);
 console.log('[release] 已提交版本号变更');
 
 console.log('[release] 发布到官方 registry');
-npm(['publish', '--registry', REGISTRY]);
+// npm 拒绝把 latest 隐式指回更低版本；显式声明 tag 才能切换版本线。
+// 平时不需要 --tag，保持 npm 的默认行为（latest）。
+const tagIndex = argv.indexOf('--tag');
+const publishTag = tagIndex >= 0 ? argv[tagIndex + 1] : argv.includes('--allow-downgrade') ? 'latest' : undefined;
+if (tagIndex >= 0 && !publishTag) fail('--tag 后面必须跟 tag 名称');
+npm(publishTag ? ['publish', '--registry', REGISTRY, '--tag', publishTag] : ['publish', '--registry', REGISTRY]);
 
 console.log('[release] 等待 registry 可见（最长 5 分钟）');
 const deadline = Date.now() + VISIBILITY_TIMEOUT_MS;
