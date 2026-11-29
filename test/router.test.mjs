@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { BANDS, GUIDE_CONTEXT_NAME, internals, apply } from "../lib/router.js";
+import { BANDS, DILIGENCE_REMINDER_TEXT, FALLBACK_GUIDE_TEXT, GUIDE_CONTEXT_NAME, internals, apply } from "../lib/router.js";
 
 const { capture, guideTextFor, executeBandCommand } = internals;
 
@@ -90,7 +90,7 @@ test("首轮捕获：只认 source.kind === user；build 词首轮即 react", as
   const text = contexts.get(GUIDE_CONTEXT_NAME).text;
   // 插件注入的消息不触发（kind != user）
   await emitClaimed(ctx, handlers, agentA, { source: { kind: "plugin" }, content: [{ type: "text", text: "开发新功能" }] }, 1);
-  assert.equal(text({ agent: agentA }), "");
+  assert.equal(text({ agent: agentA }), FALLBACK_GUIDE_TEXT, "未拿到 band -> 固定兜底文本，不是空串");
   // 真实用户消息：build 证据 -> react 引导
   await emitClaimed(ctx, handlers, agentA, userMessage("帮我开发一个贪吃蛇游戏"), 1);
   assert.equal(text({ agent: agentA }), BANDS.react.guideText);
@@ -105,18 +105,18 @@ test("[router] 指令解析优先：band=spec + task 回显进引导文本", asy
   assert.ok(guide.includes("Task: 修复登录超时"));
 });
 
-test("近场引导注入：同状态文本恒定（缓存友好），auto/未路由为空串", async () => {
+test("近场引导注入：同状态文本恒定（缓存友好），auto/未路由返回固定兜底文本", async () => {
   const { ctx, handlers, contexts } = await routedSetup({});
   const text = contexts.get(GUIDE_CONTEXT_NAME).text;
   await emitClaimed(ctx, handlers, agentA, userMessage("开发新工具"), 2);
   assert.equal(text({ agent: agentA }), BANDS.react.guideText);
   await emitClaimed(ctx, handlers, agentA, userMessage("继续"), 3);
   assert.equal(text({ agent: agentA }), BANDS.react.guideText, "同带不同轮文本恒定");
-  // band=auto：显式回退未路由 -> 空串（不渲染、零写入）
+  // band=auto：显式回退未路由 -> 固定兜底文本（非空，跨轮逐字相同、零写入）
   await emitClaimed(ctx, handlers, agentB, userMessage("[router] band=auto"), 1);
-  assert.equal(text({ agent: agentB }), "");
-  // 无 agent 的装配上下文：空串
-  assert.equal(text({}), "");
+  assert.equal(text({ agent: agentB }), FALLBACK_GUIDE_TEXT);
+  // 无 agent 的装配上下文：同样返回固定兜底文本，绝不空串
+  assert.equal(text({}), FALLBACK_GUIDE_TEXT);
 });
 
 test("勤勉轮次：每 10 轮追加自检文本，其余轮零变化", async () => {
@@ -128,7 +128,8 @@ test("勤勉轮次：每 10 轮追加自检文本，其余轮零变化", async (
   await emitClaimed(ctx, handlers, agentA, userMessage("继续"), 10);
   const turn10 = text({ agent: agentA });
   assert.ok(turn10.startsWith(BANDS.react.guideText));
-  assert.ok(turn10.includes("Diligence self-check (turn 10)"), "第 10 轮追加自检");
+  assert.ok(turn10.includes(DILIGENCE_REMINDER_TEXT), "第 10 轮追加自检");
+  assert.ok(!/turn \d+/.test(turn10), "自检正文不得含轮次号");
   await emitClaimed(ctx, handlers, agentA, userMessage("继续"), 11);
   const turn11 = text({ agent: agentA });
   assert.ok(!turn11.includes("Diligence"), "第 11 轮回落（文本与第 9 轮一致）");
@@ -188,7 +189,7 @@ test("/band：显示/改档/auto 回退/非法值报错", async () => {
   // auto 回退
   const back = band.handler({ agent: agentA, rawInput: "auto" });
   assert.equal(back.kind, "success");
-  assert.equal(text({ agent: agentA }), "");
+  assert.equal(text({ agent: agentA }), FALLBACK_GUIDE_TEXT, "auto 回退 -> 固定兜底文本（非空串）");
   // 非法值
   const bad = band.handler({ agent: agentA, rawInput: "mixed" });
   assert.equal(bad.kind, "error");
@@ -201,10 +202,10 @@ test("capture/guideTextFor 内部实现直调（状态隔离：两个 agent 互�
   const changedA = capture(states, agentA, userMessage("修复报错"), 1, true);
   assert.equal(changedA, true);
   assert.equal(guideTextFor(states, agentA, 10), BANDS.spec.guideText);
-  assert.equal(guideTextFor(states, agentB, 10), "");
+  assert.equal(guideTextFor(states, agentB, 10), FALLBACK_GUIDE_TEXT);
   // 非 user 消息不触发
   assert.equal(capture(states, agentB, { source: { kind: "tool" } }, 1, true), false);
-  assert.equal(guideTextFor(states, agentB, 10), "");
+  assert.equal(guideTextFor(states, agentB, 10), FALLBACK_GUIDE_TEXT);
 });
 
 test("messageText：防御嵌套 message 形状与字符串 content", () => {

@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 
 import {
   BANDS,
+  DILIGENCE_REMINDER_TEXT,
+  FALLBACK_GUIDE_TEXT,
   BAND_IDS,
   DIRECTIVE_BAND_IDS,
   TASK_ECHO_PREFIX,
@@ -85,11 +87,24 @@ test("isComplexTask：长文本或架构词为复杂任务", () => {
   assert.equal(isComplexTask("system architecture"), true);
 });
 
-test("diligenceReminder：固定句式含轮次号", () => {
+test("diligenceReminder：正文恒定、不含轮次号（跨轮/跨重载逐字可复现）", () => {
   const r = diligenceReminder(30);
-  assert.ok(r.includes("Diligence self-check (turn 30)"));
+  assert.ok(r.includes("Diligence self-check:"));
   assert.ok(r.includes("deliverable"));
-  assert.notEqual(diligenceReminder(10), diligenceReminder(20));
+  assert.ok(!/turn \d+/.test(r), "正文不得含轮次号");
+  assert.equal(r, DILIGENCE_REMINDER_TEXT);
+  assert.equal(diligenceReminder(10), diligenceReminder(20), "不同轮次文本必须相同");
+  assert.equal(diligenceReminder(10), diligenceReminder(), "轮次入参被忽略");
+});
+
+test("FALLBACK_GUIDE_TEXT：固定非空兜底，绝不空串", () => {
+  assert.equal(typeof FALLBACK_GUIDE_TEXT, "string");
+  assert.ok(FALLBACK_GUIDE_TEXT.length > 0);
+  assert.ok(FALLBACK_GUIDE_TEXT.startsWith("Near-field guide: "));
+  assert.ok(
+    !Object.values(BANDS).some((band) => band.guideText === FALLBACK_GUIDE_TEXT),
+    "兜底文本不得与任何带的文案相同",
+  );
 });
 
 test("DIRECTIVE_BAND_IDS = 三带 + auto", () => {

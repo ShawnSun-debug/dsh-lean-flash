@@ -1,6 +1,20 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.7).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.8).
+
+## 0.2.8 (2026-11-30)
+
+### Fixed
+
+- **We were forcing the host to re-inject the session snapshot**: the host compares contributions with `deepEqualJson`, so a single changed character re-sends the whole snapshot (1.4–2.5k characters). Of the 49 snapshot transitions observed, **8 were triggered by this repository alone and 17 involved it**. Two causes:
+  - `diligenceReminder(turn)` wrote the turn number into its text, so it appeared every tenth turn and vanished on the next one, churning 261 characters each time. It now returns the constant `DILIGENCE_REMINDER_TEXT`; the cadence is still decided by the caller, the turn number simply no longer enters the prose.
+  - The band lived in an in-process `WeakMap` that a plugin reload wipes, after which `guideTextFor` returned an empty string and the near-field guide vanished and reappeared — **each reload cost two full snapshot re-sends**. Resolution is now three-tier: in-process state → a durable record on the host `session` (keyed by `Symbol.for`, surviving reloads) → deterministic derivation from the session's first real user message; when none is available a fixed fallback text is returned instead of an empty string.
+- Inherited sessions for subagents and forks still return an empty string: that is explicit semantics (no guide injected into subagents), and a constant empty string never causes a re-send.
+
+### Tests
+
+- New `test/router-reload-stability.test.mjs` (7 cases): identical guide text after a simulated plugin reload on the same session and turn, band rebuilt from history alone matching normal capture, `/band` overrides surviving reloads, identical text on turns 10 and 20 (no turn number in the prose), and a non-empty fallback when no state exists.
+- 286 tests, 285 passing, 0 failing, 1 skipped; `build --check` passes.
 
 ## 0.2.7 (2026-11-30)
 
