@@ -254,3 +254,19 @@ test('the built bundle would keep base then frag order (in-memory concat, no wri
   assert.equal(topOps[0], '- insert:', 'the base preset row leads');
   assert.ok(topOps.some(l => l === '- id: preset-lean-router'), 'the frag override follows as a sibling op');
 });
+
+test('output compaction is wired onto the visible code_run definition (content only, value untouched)', async () => {
+  const { describeFor } = await harness();
+  describeFor();
+  const transport = DEFINITIONS.get('code_run');
+  assert.equal(typeof transport.finalizeContent, 'function', 'code_run 的可见定义获得了 finalizeContent 包装');
+
+  const long = Array(40).fill('a'.repeat(60)).join('\n');
+  const value = { logs: ['same line', 'same line', 'same line'], result: 1 };
+  const result = { isError: false, value, content: [{ type: 'text', text: long }] };
+  const content = transport.finalizeContent({ callId: 'c1' }, result);
+
+  assert.match(content[0].text, /\[\.\.\. 39 identical lines collapsed\]/, 'code_run 的输出被保守压缩');
+  assert.equal(content[0].text.length < long.length, true);
+  assert.equal(result.value, value, 'value 原引用未动，程序内子调用 settled.value 不受影响');
+});
