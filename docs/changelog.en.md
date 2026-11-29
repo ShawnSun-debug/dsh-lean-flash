@@ -1,6 +1,18 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.4).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.5).
+
+## 0.2.5 (2026-11-30)
+
+### Changed
+
+- **Five more low-frequency tools masked**: `interrupt_agent`, `list_subagent_models`, `get_goal`, `job_kill` and `job_list` no longer appear in the request, taking the tool definitions from 17,164 to about 15,482 characters (−1,682 characters, roughly 0.42k tokens per turn).
+- **The masking trade-off is now quantified**: masking a tool only saves its own bytes (read once per turn as part of the cached prefix), but the moment it is actually needed the model must `search` and then `describe` first — a single extra round trip over a six-figure-token prefix wipes out a hundred turns of savings. Only tools that are effectively never used are masked; `create_goal`, `send_message`, `wait_agent` and `job_output` are larger but genuinely used, so they stay visible on purpose.
+- This is the practical floor for shrinking the tool surface: about seventy percent of the remaining bytes live in parameter schemas, not description text.
+
+### Tests
+
+- The masked-name assertion was updated (nine names that must be masked, thirteen that must stay visible); the full suite is 279 tests, 278 passing, 0 failing, 1 skipped.
 
 ## 0.2.4 (2026-11-30)
 

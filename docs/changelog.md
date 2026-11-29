@@ -1,6 +1,18 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.4）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.5）。
+
+## 0.2.5 (2026-11-30)
+
+### 变更
+
+- **再遮蔽五个低频工具**：`interrupt_agent`、`list_subagent_models`、`get_goal`、`job_kill`、`job_list` 不再出现在请求里，工具定义从 17,164 字符降到约 15,482（−1,682 字符，约 0.42k token/轮）。
+- **遮蔽的取舍被量化**：遮蔽一个工具只省它的整块字符（每轮一次，进入 cacheRead），而一旦真的用到，模型必须先 `search` 再 `describe`，一次额外往返在十几万 token 的前缀上就抵掉上百轮的节省。因此只遮「整局基本不会用到」的工具；`create_goal`、`send_message`、`wait_agent`、`job_output` 虽然体积更大，但实际会用，故意保持可见。
+- 这是工具面继续下压的实际上限：剩余体积的七成在参数 schema 里，不再是描述文本。
+
+### 测试
+
+- 同步更新遮蔽名单断言（含九个必遮名与十三个必须保持可见的名字）；全量 279 项、278 通过、0 失败、1 skip。
 
 ## 0.2.4 (2026-11-30)
 

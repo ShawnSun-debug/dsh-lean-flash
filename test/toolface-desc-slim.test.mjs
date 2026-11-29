@@ -169,13 +169,13 @@ test('DSH_LEAN_ROUTER_DESC_SLIM=0 disables every rewrite', () => {
 
 test('the four low-frequency core tools are masked by default; the loop tools are not', () => {
   const options = normalizeConfig({});
-  for (const name of ['update_goal', 'list_agents', 'present', 'subagent_fork']) {
+  for (const name of ['update_goal', 'list_agents', 'present', 'subagent_fork', 'interrupt_agent', 'list_subagent_models', 'get_goal', 'job_kill', 'job_list']) {
     assert.equal(isMaskedName(name, options), true, `${name} must be masked`);
   }
-  for (const name of ['subagent', 'ask_user_question', 'pwsh', 'edit', 'write', 'read', 'grep', 'glob', 'code_run']) {
+  for (const name of ['subagent', 'ask_user_question', 'pwsh', 'edit', 'write', 'read', 'grep', 'glob', 'code_run', 'create_goal', 'send_message', 'wait_agent', 'job_output']) {
     assert.equal(isMaskedName(name, options), false, `${name} must stay visible`);
   }
-  assert.deepEqual([...DEFAULT_HIDDEN_CORE_TOOLS].sort(), ['list_agents', 'present', 'subagent_fork', 'update_goal']);
+  assert.deepEqual([...DEFAULT_HIDDEN_CORE_TOOLS].sort(), ['get_goal', 'interrupt_agent', 'job_kill', 'job_list', 'list_agents', 'list_subagent_models', 'present', 'subagent_fork', 'update_goal']);
   // Merging must not disturb explicitly configured names.
   const configured = normalizeConfig({ hiddenTools: ['custom_tool'] });
   assert.equal(isMaskedName('custom_tool', configured), true, 'configured names still hide');
