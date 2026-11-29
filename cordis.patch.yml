@@ -276,6 +276,12 @@
       - id: tool-plugin-manager
         name: '@deepseek-ai/dsh-plugin-manager/tools'
         disabled: true
+      # live Usage 账本：订阅 session/event 采集带 usage 的 assistant/message，注册 /token-report 命令。
+      # 必须留在 preset 的 plugins 内（与 command-goal 同层）才拿得到 ctx.commands；实现 = lib/lean/usage-ledger.js。
+      - id: lean-usage-ledger
+        name: 'dsh-lean-router/lean/usage-ledger'
+        config:
+          enabled: true
 
 # ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 
@@ -452,6 +458,11 @@
         - id: tool-plugin-manager
           name: '@deepseek-ai/dsh-plugin-manager/tools'
           disabled: true
+        # live Usage 账本（balance 档同挂）：见 lean 档同名行说明。
+        - id: lean-usage-ledger
+          name: 'dsh-lean-router/lean/usage-ledger'
+          config:
+            enabled: true
 
 # ============ 新增行：交付门（加料件）============
 # 默认关闭（enabled: false）：它会执行工作区里的验收脚本，要用户显式打开
@@ -477,17 +488,6 @@
       toolConcurrency:
         enabled: true
 
-# ============ 新增行：live Usage 账本挂载点（加料件）============
-# 默认开启：订阅 session/event，采集带 usage 的 assistant/message（lib/token-ledger/live.js）。
-# 斜杠命令 token-report（[session|all]）读账本，输出记录条数、prompt 总量、五项分项与最近一条 turn/step/seq；
-# 无记录时返回 success 并提示尚未采集。插件实现 = lib/lean/usage-ledger.js；
-# 插件行 name 为包内子路径，需 package.json exports 增加 ./lean/usage-ledger（master 集成）。
-
-- insert:
-  - id: lean-usage-ledger
-    name: 'dsh-lean-router/lean/usage-ledger'
-    config:
-      enabled: true
 # dsh-lean-router frag-toolface.patch.yml — 票 04 工具遮蔽层
 # 由 scripts/build-bundle.mjs 拼在 presets/base/lean-router.patch.yml 之后（顶层列表续项）。
 # 形态与上游 dsh-codemode 0.3.x 样本一致（cordis patch 顶层 "- <op>:" 列表；本分片为
@@ -803,6 +803,12 @@
       - id: tool-plugin-manager
         name: '@deepseek-ai/dsh-plugin-manager/tools'
         disabled: true
+      # live Usage 账本：订阅 session/event 采集带 usage 的 assistant/message，注册 /token-report 命令。
+      # 必须留在 preset 的 plugins 内（与 command-goal 同层）才拿得到 ctx.commands；实现 = lib/lean/usage-ledger.js。
+      - id: lean-usage-ledger
+        name: 'dsh-lean-router/lean/usage-ledger'
+        config:
+          enabled: true
 
 # ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 

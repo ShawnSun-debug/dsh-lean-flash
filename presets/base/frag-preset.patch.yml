@@ -223,6 +223,12 @@
       - id: tool-plugin-manager
         name: '@deepseek-ai/dsh-plugin-manager/tools'
         disabled: true
+      # live Usage 账本：订阅 session/event 采集带 usage 的 assistant/message，注册 /token-report 命令。
+      # 必须留在 preset 的 plugins 内（与 command-goal 同层）才拿得到 ctx.commands；实现 = lib/lean/usage-ledger.js。
+      - id: lean-usage-ledger
+        name: 'dsh-lean-router/lean/usage-ledger'
+        config:
+          enabled: true
 
 # ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 

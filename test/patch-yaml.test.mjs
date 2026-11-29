@@ -20,7 +20,7 @@ function parseFile(path) {
 test("cordis.patch.yml 可被 dsh 等价解析器装载", () => {
   const doc = parseFile(join(root, "cordis.patch.yml"));
   assert.ok(Array.isArray(doc), "顶层必须是操作数组");
-  assert.equal(doc.length, 9, "9 个顶层操作");
+  assert.equal(doc.length, 8, "8 个顶层操作");
   const rows = doc.flatMap((op) => op.insert ?? []);
   assert.ok(rows.some((row) => row.id === "preset-lean-router"), "含 preset-lean-router 行");
 });

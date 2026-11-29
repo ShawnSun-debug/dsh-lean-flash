@@ -14,8 +14,8 @@ test('分片存在且顶层为 YAML 块序列续项（首个非注释行为顶�
   assert.ok(firstLine.startsWith('- '), '首个非注释行必须是顶层块序列项（- 开头），got: ' + firstLine);
   // 所有顶层项都在 0 列
   const topLevel = frag.split('\n').filter((l) => /^- /.test(l) || /^-insert/.test(l));
-  assert.ok(topLevel.length >= 5, '至少 5 个顶层项（裸覆写行 + 4 个 insert 块）');
-  assert.equal(frag.split('\n').filter((l) => l.startsWith('- ')).length, 5, '顶层项恰好 5 个：裸行 + balance + delivery-gate + concurrency + usage-ledger');
+  assert.ok(topLevel.length >= 4, '至少 4 个顶层项（裸覆写行 + 3 个 insert 块）');
+  assert.equal(frag.split('\n').filter((l) => l.startsWith('- ')).length, 4, '顶层项恰好 4 个：裸行 + balance + delivery-gate + concurrency（usage-ledger 已移入 preset plugins）');
 });
 
 test('裸覆写行重声明 preset-lean-router 完整 config（dsh-app-boot config 整键替换形态）', async () => {

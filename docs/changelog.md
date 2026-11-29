@@ -1,6 +1,12 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.0）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.1）。
+
+## 2.2.1 (2026-11-29)
+
+### 修复
+
+- **`/token-report` 在真实环境不出现**：`lean-usage-ledger` 原先注册为顶层加料件（与 `lean-delivery-gate`、`lean-concurrency` 同层），但 `ctx.commands` 服务是在 preset scope 内提供的，顶层行拿不到，插件会按降级路径静默跳过。现已移入 `lean` 与 `balance` 两个 preset 的 `plugins` 数组（与 `command-goal` 同层），命令因此能真正注册。
 
 ## 2.2.0 (2026-11-29)
 

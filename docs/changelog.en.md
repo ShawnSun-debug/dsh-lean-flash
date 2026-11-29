@@ -1,6 +1,12 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.0).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.1).
+
+## 2.2.1 (2026-11-29)
+
+### Fixed
+
+- **`/token-report` never appeared in a real session**: `lean-usage-ledger` was registered as a top-level add-on (the same layer as `lean-delivery-gate` and `lean-concurrency`), but the `ctx.commands` service is provided inside the preset scope, so the top-level row never received it and the plugin silently took its degraded path. It now lives in the `plugins` array of both the `lean` and `balance` presets, next to `command-goal`, so the command actually registers.
 
 ## 2.2.0 (2026-11-29)
 
