@@ -1,0 +1,106 @@
+// test/output-slim.test.mjs —— 机制 5：保守工具输出压缩（纯函数判据与 marker）
+//
+// 样本与期望串全部手写：期望值不从实现反算，只从「哪些行该保留、哪些该折叠」推出来。
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  COLLAPSE_MIN_LINES,
+  SLIM_THRESHOLD_CHARS,
+  slimContentBlocks,
+  slimToolOutput,
+} from '../lib/lean/output-slim.js';
+
+/** 60 字符的重复行：折叠收益远大于 marker 自身长度。 */
+const RULE = 'a'.repeat(60);
+/** 默认阈值下不会被改写的短输出：连 3 行相同也不折叠（阈值优先）。 */
+const SMALL = 'line one\nline two\nline two\nline two\n';
+/** 10 行相同 + 首尾两行：625 字符。 */
+const REPEATED = ['first line', ...Array(10).fill(RULE), 'done'].join('\n');
+/**
+ * 手写期望：保留第一行 + 折叠 marker（10 - 1 = 9 行）+ 结尾节省字符数 marker。
+ * 节省 = 10 行原文（600 字符 + 9 个换行 = 609） - （1 行 60 字符 + 1 换行 + 33 字符 marker）= 515。
+ */
+const REPEATED_EXPECTED = 'first line\n' + RULE
+  + '\n[... 9 identical lines collapsed]\ndone\n[... output compacted: 515 chars saved ...]';
+
+test('未超过阈值时原样返回：短输出一个字都不改', () => {
+  assert.equal(SLIM_THRESHOLD_CHARS, 2000);
+  assert.equal(COLLAPSE_MIN_LINES, 3);
+  assert.equal(slimToolOutput(SMALL), SMALL, '短输出里的 3 连相同行也不折叠');
+  assert.equal(slimToolOutput('x'.repeat(2000)), 'x'.repeat(2000), '正好等于阈值不启用');
+  assert.equal(slimToolOutput('x'), 'x');
+});
+
+test('超过阈值：10 行连续相同 → 保留一行 + 折叠 marker + 节省字符数 marker', () => {
+  const out = slimToolOutput(REPEATED, { thresholdChars: 100 });
+  assert.equal(out, REPEATED_EXPECTED);
+  assert.match(out, /\[\.\.\. 9 identical lines collapsed\]/, 'marker 文本按约定');
+  assert.match(out, /\[\.\.\. output compacted: 515 chars saved \.\.\.\]/, 'marker 报出节省的字符数');
+  assert.ok(REPEATED.length > out.length, '压缩前后字符数为正收益');
+});
+
+test('连续不足 3 行的重复不折叠', () => {
+  const twice = ['head', RULE, RULE, 'tail'].join('\n');
+  assert.equal(slimToolOutput(twice, { thresholdChars: 50 }), twice);
+});
+
+test('两段互不相邻的重复各自折叠、各带一个 marker', () => {
+  const twoRuns = [RULE, RULE, RULE, 'gap', RULE, RULE, RULE, 'tail'].join('\n');
+  const out = slimToolOutput(twoRuns, { thresholdChars: 50 });
+  assert.equal((out.match(/\[\.\.\. 2 identical lines collapsed\]/g) ?? []).length, 2);
+  assert.match(out, /gap/, '块之间的行保留');
+  assert.match(out, /tail/);
+});
+
+test('错误 / 异常 / 失败行永不折叠（连续 5 行也全部保留）', () => {
+  const failure = 'Error: ECONNREFUSED connect 127.0.0.1:5432 failed';
+  const mixed = [failure, failure, failure, failure, failure, 'pad', RULE, RULE, RULE, RULE, 'tail'].join('\n');
+  const out = slimToolOutput(mixed, { thresholdChars: 100 });
+  assert.equal((out.match(new RegExp(failure, 'g')) ?? []).length, 5, '5 行错误行一个不少');
+  assert.match(out, /\[\.\.\. 3 identical lines collapsed\]/, '同一份输出里的普通重复行仍然折叠');
+  assert.ok(out.length < mixed.length);
+});
+
+test('退出码 / traceback / 失败结论行同样受保护', () => {
+  const guarded = [
+    'process exited with code 1',
+    'Traceback (most recent call last):',
+    'npm run build failed',
+  ];
+  const input = guarded.map((line) => Array(3).fill(line)).flat().join('\n');
+  assert.ok(input.length > 50);
+  assert.equal(slimToolOutput(input, { thresholdChars: 50 }), input, '全是受保护行时原样返回');
+});
+
+test('文件路径行永不折叠（Windows 与 POSIX 各 3 行全部保留）', () => {
+  const winPath = 'C:\\repo\\src\\lib\\toolface\\executor.js';
+  const posixPath = '/home/user/project/src/main.ts';
+  const input = [winPath, winPath, winPath, posixPath, posixPath, posixPath, RULE, RULE, RULE].join('\n');
+  const out = slimToolOutput(input, { thresholdChars: 50 });
+  assert.equal(out.split(winPath).length - 1, 3, 'Windows 路径全保留');
+  assert.equal(out.split(posixPath).length - 1, 3, 'POSIX 路径全保留');
+  assert.match(out, /\[\.\.\. 2 identical lines collapsed\]/, '普通重复行照常折叠');
+});
+
+test('非字符串与空串安全返回原值', () => {
+  assert.equal(slimToolOutput(undefined), undefined);
+  assert.equal(slimToolOutput(null), null);
+  assert.equal(slimToolOutput(42), 42);
+  assert.equal(slimToolOutput(''), '');
+});
+
+test('slimContentBlocks 只改 text 块、保留其余字段与未变化块的引用', () => {
+  const untouched = [{ type: 'image', source: { data: 'x' } }, { type: 'text', text: 'short' }];
+  assert.equal(slimContentBlocks(untouched), untouched, '无变化时返回原数组引用');
+
+  const blocks = [
+    { type: 'text', text: REPEATED, name: 'pwsh' },
+    { type: 'text', text: 'tail' },
+  ];
+  const slimmed = slimContentBlocks(blocks, { thresholdChars: 100 });
+  assert.notEqual(slimmed, blocks);
+  assert.equal(slimmed[0].text, REPEATED_EXPECTED);
+  assert.equal(slimmed[0].name, 'pwsh', '同一 block 的其他字段保留');
+  assert.equal(slimmed[1], blocks[1], '未变化的块保持原引用');
+});

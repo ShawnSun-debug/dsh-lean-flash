@@ -205,3 +205,98 @@ test('a caller-provided native module builds the delegate through it', () => {
   executor.describe([{ name: 'pwsh' }]);
   assert.deepEqual(constructed, [ctx], 'one delegate instance is built on the provided module');
 });
+
+// ===== 输出压缩（conservative output compaction）=====
+
+/** 40 行相同、每行 60 字符 = 2439 字符，超过默认 2000 阈值。 */
+const SLIM_RULE = 'a'.repeat(60);
+const LONG_OUTPUT = Array(40).fill(SLIM_RULE).join('\n');
+
+/** 定义一个工具，可选地带上原 finalizeContent。 */
+function definitionWith(finalizeContent) {
+  const definition = { name: 'pwsh', description: 'd', parameters: {} };
+  if (finalizeContent !== undefined) definition.finalizeContent = finalizeContent;
+  return definition;
+}
+
+/** describe 一遍，让 executor 用包装后的定义替换掉原 finalizeContent。 */
+function described(definition) {
+  const executor = createCodemodeExecutor(EXEC_CTX, options, { createDelegate: fakeDelegate });
+  assert.deepEqual(executor.describe([definition]).schemas.map((schema) => schema.name), ['pwsh'], '包装不改变请求面');
+  return definition;
+}
+
+test('output compaction: the original finalizeContent still runs, its content is compacted, value untouched', () => {
+  const seen = [];
+  const definition = described(definitionWith(function (exec, result) {
+    seen.push({ callId: exec.callId, content: result.content });
+    return [{ type: 'text', text: LONG_OUTPUT }];
+  }));
+  const result = { isError: false, value: { ok: true }, content: [{ type: 'text', text: 'renderer' }] };
+
+  const content = definition.finalizeContent({ callId: 'c1' }, result);
+
+  assert.equal(seen.length, 1, '原实现被调用且只调用一次');
+  assert.equal(seen[0].callId, 'c1', 'exec 原样透传');
+  assert.equal(content.length, 1);
+  assert.ok(content[0].text.length < LONG_OUTPUT.length, 'content 被压缩');
+  assert.match(content[0].text, /\[\.\.\. 39 identical lines collapsed\]/);
+  assert.match(content[0].text, /chars saved \.\.\.\]/);
+  assert.deepEqual(result.value, { ok: true }, 'value 不被压缩器改写');
+});
+
+test('output compaction: a short content passes through as the very array the original returned', () => {
+  const original = [{ type: 'text', text: 'short output' }];
+  const definition = described(definitionWith(() => original));
+  const result = { isError: false, value: 1, content: [{ type: 'text', text: 'renderer' }] };
+  assert.equal(definition.finalizeContent({ callId: 'c1' }, result), original, '无变化时原样返回原实现的数组');
+});
+
+test('output compaction: an undefined original return keeps the renderer content and compacts that', () => {
+  const definition = described(definitionWith(() => undefined));
+  const result = { isError: false, value: 1, content: [{ type: 'text', text: LONG_OUTPUT }] };
+  const content = definition.finalizeContent({ callId: 'c1' }, result);
+  assert.ok(Array.isArray(content), 'undefined 表示「保留渲染器输出」，压缩后必须显式返回新 content');
+  assert.match(content[0].text, /\[\.\.\. 39 identical lines collapsed\]/);
+  assert.deepEqual(result.value, 1);
+});
+
+test('output compaction: a tool without finalizeContent is compacted too, and returns undefined when nothing changes', () => {
+  const definition = described(definitionWith(undefined));
+  const long = { isError: false, value: { n: 1 }, content: [{ type: 'text', text: LONG_OUTPUT }] };
+  const compacted = definition.finalizeContent({ callId: 'c1' }, long);
+  assert.equal(compacted.length, 1);
+  assert.match(compacted[0].text, /identical lines collapsed/);
+  assert.deepEqual(long.value, { n: 1 });
+
+  const short = { isError: false, value: { n: 1 }, content: [{ type: 'text', text: 'short' }] };
+  assert.equal(definition.finalizeContent({ callId: 'c1' }, short), undefined, '未变化时返回 undefined 保留原 content');
+});
+
+test('output compaction: an original finalizer that throws still throws (never swallowed)', () => {
+  const definition = described(definitionWith(() => { throw new Error('finalizer boom'); }));
+  assert.throws(() => definition.finalizeContent({ callId: 'c1' }, { content: [] }), /finalizer boom/);
+});
+
+test('output compaction: repeated describe() wraps once (idempotent)', () => {
+  let calls = 0;
+  const definition = definitionWith(() => { calls += 1; return [{ type: 'text', text: LONG_OUTPUT }]; });
+  const executor = createCodemodeExecutor(EXEC_CTX, options, { createDelegate: fakeDelegate });
+  executor.describe([definition]);
+  executor.describe([definition]);
+  const content = definition.finalizeContent({ callId: 'c1' }, { content: [] });
+  assert.equal(calls, 1, '原实现每次执行只调用一次');
+  assert.equal((content[0].text.match(/identical lines collapsed/g) ?? []).length, 1, 'marker 不叠加');
+});
+
+test('output compaction: non-text blocks and other block fields survive untouched', () => {
+  const blocks = [
+    { type: 'image', source: { type: 'base64', data: 'AAAA' } },
+    { type: 'text', text: LONG_OUTPUT, name: 'pwsh' },
+  ];
+  const definition = described(definitionWith(() => blocks));
+  const content = definition.finalizeContent({ callId: 'c1' }, { content: [] });
+  assert.equal(content[0], blocks[0], '图片块原引用');
+  assert.equal(content[1].name, 'pwsh', 'text 块的其他字段保留');
+  assert.ok(content[1].text.length < LONG_OUTPUT.length);
+});
