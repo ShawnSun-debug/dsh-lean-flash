@@ -1,6 +1,18 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.3).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.4).
+
+## 2.2.4 (2026-11-29)
+
+### Added
+
+- **History size budget**: tool results now get a 12000-character ceiling before they enter the conversation history — anything larger keeps the first 60% and last 40%, with the middle replaced by a single marker that reports how many characters were elided and tells the model to re-read via offset/limit or a narrower query. Whole lines in the dropped middle that match error/failure/exit-code/conclusion patterns are carried back, at most 20 lines. Valid JSON is never truncated (stays parseable), and the result is always shorter than the input and idempotent. It runs as a second stage after the existing output compaction (`lib/toolface/executor.js`), still touching only content and never the value.
+- **Why this target**: measured across 221 sessions and 21844 usage records on this machine — 96.6% of prompt tokens are cacheRead (131.8k per turn), fresh input is only 4.6k per turn and output 1.0k; the first-turn prompt (static base) has a median of 23.4k and history accounts for roughly 83% of each turn's prompt. This release therefore attacks history size rather than squeezing the 17% static base further.
+
+### Tests
+
+- New `test/history-budget.test.mjs` adds 13 cases; the full suite is 239 tests, 238 passing, 0 failing, 1 skipped, and `verify` passes.
+- Production-shaped recheck: a 128k-character sample collapses to 12000 (-90.6%), head and tail preserved verbatim, and a second call returns the same reference.
 
 ## 2.2.3 (2026-11-29)
 
