@@ -26,19 +26,19 @@ test('disabled.js 独立加载：6 件清单与上游一致', async () => {
   assert.equal(m.DISABLED_PLUGIN_ROWS.every((r) => r.disabled === true), true);
 });
 
-test('persona-text.js 独立加载：lean 13 条 + 3 软门 + 自检题钩子 + balance 3 条 + 拼接占位', async () => {
+test('persona-text.js 独立加载：lean 13 条 + 2 软门 + 自检题钩子 + balance 3 条 + 拼接占位', async () => {
   const m = await mod('persona-text.js');
   const leanRules = m.LEAN_PERSONA_SUFFIX.match(/^\d+\./gm) || [];
   assert.equal(leanRules.length, 13);
   assert.equal((m.BALANCE_PERSONA_SUFFIX.match(/^\d+\./gm) || []).length, 3);
-  assert.equal(m.LEAN_SOFT_GATES.length, 3);
-  assert.equal(m.LEAN_SELF_CHECK_HOOKS.length, 2);
-  // 3 软门：澄清/计划/交付
+  assert.equal(m.LEAN_SOFT_GATES.length, 2);
+  assert.equal(m.LEAN_SELF_CHECK_HOOKS.length, 1);
+  // 2 软门：澄清/计划（交付门已由规则 4 覆盖，不再单列）
   assert.ok(m.LEAN_PERSONA_SUFFIX.includes('CLARIFY:'));
   assert.ok(m.LEAN_PERSONA_SUFFIX.includes('PLAN:'));
-  assert.ok(m.LEAN_PERSONA_SUFFIX.includes('DELIVER:'));
-  // 自检题钩子：勤勉 + 合卷
-  assert.ok(m.LEAN_PERSONA_SUFFIX.includes('Diligence (~every 10 turns):'));
+  assert.ok(!m.LEAN_PERSONA_SUFFIX.includes('DELIVER:'), '交付门不得与规则 4 重复');
+  // 自检题钩子：只留合卷（勤勉自检已并入规则 1）
+  assert.ok(!m.LEAN_PERSONA_SUFFIX.includes('Diligence (~every 10 turns):'), '勤勉自检不得与规则 1 重复');
   assert.ok(m.LEAN_PERSONA_SUFFIX.includes('Close-the-book:'));
   // 票 05 拼接占位（两个 suffix 都要有；不写任何路由内容）
   for (const s of [m.LEAN_PERSONA_SUFFIX, m.BALANCE_PERSONA_SUFFIX]) {
