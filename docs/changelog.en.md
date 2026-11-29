@@ -1,6 +1,17 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.7).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.8).
+
+## 2.2.8 (2026-11-30)
+
+### Fixed
+
+- **history_budget threshold lowered from 12000 to 4000**: reading a real session back showed the 12000 threshold introduced in 2.2.4 **never fired** — the host's `tool-result-pruner` first compresses any tool result over 8192 characters into 4096 + marker + 1024 = 5159 characters. On the live session surface, 183 of 204 tool results were already under 200 characters and the largest was exactly 5159, so nothing could ever reach 12000. At 4000 (head 2400 + tail 1600, 400-character tail floor unchanged) this module now runs before the host pruner. A measured 41889-character sample collapses to 4000 (-90.5%).
+- Recorded as a hard constraint: after shipping any size-cap optimization, read a real session back and confirm the number of **times it fired**; a passing unit test is not evidence that it took effect.
+
+### Tests
+
+- 269 tests, 268 passing, 0 failing, 1 skipped; `verify` passes.
 
 ## 2.2.7 (2026-11-30)
 

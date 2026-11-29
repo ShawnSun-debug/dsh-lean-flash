@@ -12,7 +12,7 @@ import {
 } from "../lib/lean/history-budget.js";
 
 // ===== 公共样例 =====
-// 2000 行 × 约 63 字符 ≈ 126k 字符：远超默认预算 12000，且每行都不同，
+// 2000 行 × 约 63 字符 ≈ 126k 字符：远超默认预算 4000，且每行都不同，
 // 因此 output-slim 的「相邻重复行折叠」对它无效——这正是 budget 要处理的形状。
 
 /** 一行普通输出（刻意不含任何错误 / 路径关键字）。 */
@@ -31,8 +31,10 @@ function elidedCount(text) {
   return match === null ? null : Number(match[1]);
 }
 
-test("预算与标记的默认值：12000 字符、marker 带 {elided} 占位符", () => {
-  assert.equal(HISTORY_BUDGET_CHARS, 12000);
+// 4000 是硬性下界选择：必须低于宿主 tool-result-pruner 的 8192，否则永远不会先于宿主触发
+// （实测 12000 阈值下一次都没触发过）。改这个数字前先回读真实会话确认触发次数。
+test("预算与标记的默认值：4000 字符、marker 带 {elided} 占位符", () => {
+  assert.equal(HISTORY_BUDGET_CHARS, 4000);
   assert.ok(DEFAULT_MARKER_TEMPLATE.includes(ELIDED_PLACEHOLDER), "默认模板留了占位符");
   assert.ok(/offset\/limit/.test(DEFAULT_MARKER_TEMPLATE), "marker 提示恢复方式");
 });
