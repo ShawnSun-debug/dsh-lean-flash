@@ -1,6 +1,13 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.1）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.3）。
+
+## 2.2.3 (2026-11-29)
+
+### 变更
+
+- **移除强制开头句式**：`spec` 带不再要求推理与回复首句以 "We need …" 开头，`react` 带不再要求 "I'm doing …"。实机使用后判定该句式对路由与产出无收益，只额外增加固定 token 与表达噪音；`guideText` 现只保留任务基调与固定的收敛/反跑题锚（`GUIDE_TAIL`）。`personaText`、`ROUTER_PROMPT` 与分片均未改动。
+- **测试改为反向断言**：`test/router-bands.test.mjs` 现在断言三条带的 `guideText` 都不含 "We need"、"I'm doing" 或对首句的约束，防止句式被重新加回。
 
 ## 2.2.2 (2026-11-29)
 

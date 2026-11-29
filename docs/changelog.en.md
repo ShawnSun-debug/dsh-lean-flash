@@ -1,6 +1,13 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.1).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.3).
+
+## 2.2.3 (2026-11-29)
+
+### Changed
+
+- **Removed the forced opener**: the `spec` band no longer asks reasoning and the first reply to start with "We need …", and `react` no longer asks for "I'm doing …". Real-world use showed no benefit to routing or output quality — only extra fixed tokens and stylistic noise. `guideText` now keeps just the task tone plus the fixed convergence and anti-drift anchors (`GUIDE_TAIL`). `personaText`, `ROUTER_PROMPT` and the preset shards are untouched.
+- **Tests inverted**: `test/router-bands.test.mjs` now asserts that every band's `guideText` contains neither "We need", "I'm doing", nor any first-reply constraint, so the opener cannot creep back in.
 
 ## 2.2.2 (2026-11-29)
 

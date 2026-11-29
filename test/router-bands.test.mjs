@@ -33,24 +33,19 @@ test("BANDS 三带形状：id/label/personaText/guideText 齐备且工具面宽�
   assert.equal(BANDS.weak.toolsWide, false);
 });
 
-test("思考句式：spec/react 引导带固定开头句式，weak 不强制，persona 保持原样", () => {
-  // spec：先陈述缺口（We need …）再行动。
-  assert.ok(BANDS.spec.guideText.includes("We need"), "spec 引导含 We need 句式");
-  assert.ok(BANDS.spec.guideText.includes("reasoning"), "spec 引导覆盖内部推理");
-  assert.ok(BANDS.spec.guideText.includes("first reply"), "spec 引导覆盖回复第一句");
-  assert.ok(!BANDS.spec.guideText.includes("I'm doing"), "spec 不混入 react 句式");
-  // react：直接说明正在做的动作（I'm doing …）。
-  assert.ok(BANDS.react.guideText.includes("I'm doing"), "react 引导含 I'm doing 句式");
-  assert.ok(BANDS.react.guideText.includes("reasoning"), "react 引导覆盖内部推理");
-  assert.ok(BANDS.react.guideText.includes("first reply"), "react 引导覆盖回复第一句");
-  assert.ok(!BANDS.react.guideText.includes("We need"), "react 不混入 spec 句式");
-  // weak：交给模型自判，不加任何强制句式。
-  assert.ok(!BANDS.weak.guideText.includes("We need"), "weak 不强制 spec 句式");
-  assert.ok(!BANDS.weak.guideText.includes("I'm doing"), "weak 不强制 react 句式");
+test("引导文本：不再强制任何开头句式，只保留固定前缀与固定基调", () => {
+  // 曾经要求 spec 以 "We need …"、react 以 "I'm doing …" 开头；实机使用后判定无收益，已移除。
+  // 这里反向断言，防止句式被重新加回来。
+  for (const id of BAND_IDS) {
+    assert.ok(!BANDS[id].guideText.includes("We need"), id + " 引导不含 We need 句式");
+    assert.ok(!BANDS[id].guideText.includes("I'm doing"), id + " 引导不含 I'm doing 句式");
+    assert.ok(!BANDS[id].guideText.includes("first reply"), id + " 引导不约束回复首句");
+  }
   // 固定前缀与固定基调不变（GUIDE_TAIL 仍保留）。
   for (const id of BAND_IDS) {
     assert.ok(BANDS[id].guideText.startsWith("Near-field guide"), id + " 引导固定前缀");
     assert.ok(BANDS[id].guideText.includes("Recall what you have already done"), id + " 保留 GUIDE_TAIL");
+    assert.ok(BANDS[id].guideText.includes("Converge"), id + " 保留收敛锚");
   }
   // personaText 当前无运行时消费者：保持原样，不新增句式。
   for (const id of BAND_IDS) {
