@@ -238,6 +238,78 @@ test('the transport registers under code_run, never the reserved run_code', () =
   assert.equal(normalizeConfig({ runToolName: 'run_code' }).runToolName, 'run_code', 'config is normalized; the registry itself rejects the reserved name at register time');
 });
 
+/**
+ * The machine-readable contract, read off the real schema *before* the prose
+ * trim: property names, required list, types, and the absence of enums. Prose
+ * is deliberately not frozen here — only what a caller's arguments must match.
+ */
+const SCHEMA_SHAPE = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['code', 'description'],
+  properties: {
+    code: { type: 'string' },
+    description: { type: 'string' },
+    timeoutMs: { type: 'number' },
+  },
+};
+
+/** Project a schema onto its machine-readable shape, refusing any enum. */
+function shapeOf(schema) {
+  const properties = {};
+  for (const [name, property] of Object.entries(schema.properties ?? {})) {
+    assert.equal(Object.hasOwn(property, 'enum'), false, `${name} carries no enum, before or after the trim`);
+    assert.deepEqual(Object.keys(property).sort(), ['description', 'type'], `${name} exposes exactly a type and a description`);
+    properties[name] = { type: property.type };
+  }
+  return {
+    type: schema.type,
+    additionalProperties: schema.additionalProperties,
+    required: [...(schema.required ?? [])],
+    properties,
+  };
+}
+
+test('the parameter schema contract is frozen: names, required, types, no enums', () => {
+  const full = parameterSchema({ programFormat: 'function-body', timeout: { defaultMs: 120000, maxMs: 600000 } });
+  assert.deepEqual(shapeOf(full), SCHEMA_SHAPE);
+  // The runtime's numbers are semantic defaults, not decoration.
+  assert.match(full.properties.timeoutMs.description, /Default 120000/);
+  assert.match(full.properties.timeoutMs.description, /capped at 600000/);
+
+  const bare = parameterSchema({ programFormat: 'function-body' });
+  assert.deepEqual(shapeOf(bare), {
+    ...SCHEMA_SHAPE,
+    properties: { code: { type: 'string' }, description: { type: 'string' } },
+  }, 'no descriptor, no timeoutMs — and nothing else moves');
+
+  const repl = parameterSchema({ programFormat: 'repl' });
+  assert.deepEqual(Object.keys(repl.properties), ['code', 'description']);
+  assert.match(repl.properties.code.description, /REPL/);
+});
+
+test('the transport description keeps the constraints a program depends on', () => {
+  const { tool } = buildTransport();
+  const description = tool.description;
+  // Call convention, including the quoted form for names a dot cannot carry.
+  assert.match(description, /tools\.name\(args\)/);
+  assert.match(description, /tools\["[^"]+"\]\(args\)/, 'quoted access for names a dot cannot carry');
+  // Failure surface: the error class and the property that names the call.
+  assert.match(description, /ToolCallError/);
+  assert.match(description, /toolName/);
+  // Output rule: only returned or printed values leave the program.
+  assert.match(description, /program output/);
+});
+
+test('the transport definition keeps its registry-facing shape', () => {
+  const { tool } = buildTransport();
+  assert.equal(tool.name, 'code_run');
+  assert.equal(tool.isConcurrencySafe(), false, 'programs stay exclusive');
+  assert.equal(tool.output.schema.type, 'object');
+  assert.deepEqual(Object.keys(tool.parameters).sort(), ['additionalProperties', 'properties', 'required', 'type']);
+  assert.equal(tool.execute.length, 2);
+});
+
 test('parameterSchema advertises timeoutMs only when the runtime reports a descriptor', () => {
   const plain = parameterSchema({ programFormat: 'function-body' });
   assert.deepEqual(Object.keys(plain.properties).sort(), ['code', 'description']);

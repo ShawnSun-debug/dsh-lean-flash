@@ -148,6 +148,21 @@ test('buildCodemodeSectionText documents discovery without leaking hidden names'
   assert.doesNotMatch(text, /mcp__fake__get_ticker/, 'no hidden tool’s own name leaks into the section');
 });
 
+test('the section keeps the model-critical contract after the prose trim', () => {
+  const text = buildCodemodeSectionText({
+    runToolName: 'code_run',
+    metaTools: DEFAULT_META_TOOLS,
+    hidden: { total: 3, namespaces: [{ namespace: 'fake', count: 3, kind: 'mcp' }] },
+    searchLimit: 8,
+    programFormat: 'function-body',
+  });
+  assert.match(text, /reaches the conversation/, 'the output rule stays advertised');
+  assert.match(text, /is rejected by the harness/, 'the model-direct denial stays advertised');
+  assert.match(text, /only callable from inside/, 'discovery tools stay program-only');
+  assert.match(text, /Never guess a masked tool's name or arguments/, 'the search-first rule stays advertised');
+  assert.match(text, /hits\[0\]\.parameters/, 'the parameter lookup step stays in the example');
+});
+
 test('buildCodemodeSectionText degrades cleanly with nothing hidden', () => {
   const text = buildCodemodeSectionText({});
   assert.match(text, /No masked tools are connected right now/);
