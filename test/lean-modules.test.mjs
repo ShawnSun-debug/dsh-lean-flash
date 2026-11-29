@@ -70,7 +70,7 @@ test('persona 并行调用引导：只读并发 + 写向同批省往返 + 遮挡
   assert.ok(end > start, '并行引导块须位于规则 6 与规则 7 之间');
   const block = s.slice(start, end).replace(/\n+$/, '');
   assert.ok(block.length <= 320, '并行引导块须 <=320 字符，实为 ' + block.length);
-  assert.ok(s.length <= 4450, 'persona suffix 总长须 <=4450，实为 ' + s.length);
+  assert.ok(s.length <= 4100, 'persona suffix 总长须 <=4100，实为 ' + s.length);
 });
 
 test('plan-mode.js 独立加载：v1 政策段原文要点', async () => {

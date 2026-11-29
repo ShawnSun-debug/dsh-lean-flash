@@ -1,6 +1,18 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.6).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.7).
+
+## 0.2.7 (2026-11-30)
+
+### Changed
+
+- **Injection is now measured properly, and the previous figure is corrected**: replaying the surface (720 messages, 860,636 characters) puts total injection at about 65,400 characters = **7.6%** — narration reminders 5,630 (23 segments), session snapshots 37,339 (21), skill-catalog notices 12,624 (2), `tools:sdk` 2,483 and persona-suffix 4,778. The 33.1% figure recorded in the previous release came from a coarse per-message classification and is retracted.
+- **Which injections cannot be touched at all is now settled**: session snapshots and skill-catalog notices belong to the host (`dsh-agent-loop` / `dsh-tool-skill`) with no configuration; the narration reminder belongs to the external profile plugin `dsh-interim-narration` (its `style` accepts only `concise` / `standard` / `verbose`).
+- **The two sections this repository injects were trimmed**: the Code Mode description goes from 2418 to 1808 characters (duplicated parallelism/context rules dropped, the masked list collapsed from three lines to one, a single minimal runnable example kept) and persona goes from 4356 to 4014 characters (entries that repeated neighbouring rules verbatim were removed). Together 6774 → 5822, **−952 characters**, and the persona ceiling tightens to 4100.
+
+### Tests
+
+- 279 tests, 278 passing, 0 failing, 1 skipped; `build --check` is byte-identical in reverse; fragments still match the module character for character.
 
 ## 0.2.6 (2026-11-30)
 
