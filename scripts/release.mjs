@@ -7,7 +7,7 @@
 // 本机陷阱（见 docs/agents/release.md）：默认 registry 是 npmmirror，发布一律显式
 // --registry https://registry.npmjs.org；npm 的 notice 走 stderr，别据此判失败。
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -35,13 +35,14 @@ function run(command, args, options = {}) {
 }
 
 function npm(args, options = {}) {
-  // Windows 上 Node 不能直接 spawn .cmd（EINVAL），必须经 shell 执行；
-  // 这里的参数都不含空格，所以 shell 拼接是安全的。
+  // Windows 上 Node 不能直接 spawn .cmd（EINVAL），必须经 shell 执行。
+  // 这里用 execSync 的字符串形式而不是 execFileSync + shell:true：后者会触发 DEP0190
+  // 警告写到 stderr，PowerShell 会把 stderr 当错误，让发布看起来失败。
+  // 传入的参数都不含空格，所以拼接是安全的。
   // npm 的 notice/progress 走 stderr，stdout 才是结果；统一只看退出码与 stdout。
-  return execFileSync(NPM, args, {
+  return execSync([NPM, ...args].join(' '), {
     encoding: 'utf8',
     stdio: ['ignore', 'pipe', 'pipe'],
-    shell: process.platform === 'win32',
     ...options,
   }).trim();
 }
