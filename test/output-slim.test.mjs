@@ -104,3 +104,59 @@ test('slimContentBlocks 只改 text 块、保留其余字段与未变化块的�
   assert.equal(slimmed[0].name, 'pwsh', '同一 block 的其他字段保留');
   assert.equal(slimmed[1], blocks[1], '未变化的块保持原引用');
 });
+
+// ===== JSON 文档：GT-17「不改 JSON 结构」=====
+// code_run 的 content 恒为 JSON 文本（transport.renderJson），所以 JSON 路径绝不能按行
+// 折叠顶层，只能递归压缩字符串值内部：键、数组长度、类型必须一个不差。
+
+/** 一份 JSON 字符串值内部可折叠的重复块：40 行 × 60 字符。 */
+const REPEATED_LINES = Array(40).fill(RULE).join('\n');
+
+test('code_run 风格 JSON：只有字符串值内部折叠，JSON 结构 / 键 / 数组长度 / 类型不变', () => {
+  const json = JSON.stringify({
+    logs: [REPEATED_LINES, 'Error: boom failed'],
+    result: { ok: true, count: 3 },
+  }, null, 2);
+
+  const out = slimToolOutput(json);
+  const parsed = JSON.parse(out); // 不是合法 JSON 时这里就抛错
+
+  assert.deepEqual(Object.keys(parsed), ['logs', 'result'], '键与顺序不变');
+  assert.equal(parsed.logs.length, 2, '数组长度不变');
+  assert.equal(parsed.logs[1], 'Error: boom failed', 'logs 内的错误行保留');
+  assert.equal(typeof parsed.logs[0], 'string');
+  assert.match(parsed.logs[0], /\[\.\.\. 39 identical lines collapsed\]/, 'marker 是字符串内容');
+  assert.equal(typeof parsed.result.ok, 'boolean');
+  assert.equal(parsed.result.count, 3, '数字类型与值不变');
+  assert.ok(out.length < json.length, '压缩后确实更短');
+
+  const bareMarker = out.split('\n').some((line) => /^\s*\[\.\.\. .*\]\s*$/.test(line));
+  assert.equal(bareMarker, false, '顶层不出现裸 marker 行（marker 只能在字符串内）');
+});
+
+test('嵌套数组 / 对象里的长字符串同样只压缩内部，容器形状不变', () => {
+  const json = JSON.stringify({ a: [{ b: REPEATED_LINES }], c: [[REPEATED_LINES]] }, null, 2);
+  const parsed = JSON.parse(slimToolOutput(json));
+  assert.equal(parsed.a.length, 1);
+  assert.equal(Array.isArray(parsed.a[0]), false);
+  assert.match(parsed.a[0].b, /identical lines collapsed/);
+  assert.equal(parsed.c.length, 1);
+  assert.equal(parsed.c[0].length, 1, '二维数组内层长度不变');
+  assert.match(parsed.c[0][0], /identical lines collapsed/);
+});
+
+test('JSON 里全是受保护行时不折叠，原文逐字返回', () => {
+  const errors = Array(40).fill('Error: boom failed').join('\n');
+  const json = JSON.stringify({ logs: errors }, null, 2);
+  assert.equal(slimToolOutput(json), json, '没有任何可折叠字符串时原样返回（不重排格式）');
+});
+
+test('没有可压缩字符串的 JSON 原样返回：不改缩进、不重排', () => {
+  const json = JSON.stringify({ note: 'x'.repeat(2100), n: 1 }); // 单行 JSON，超过阈值
+  assert.equal(slimToolOutput(json), json);
+});
+
+test('含超长整数 token 的 JSON 完全不碰（避免 JSON.parse 的精度损失）', () => {
+  const json = JSON.stringify({ big: 9223372036854775807, logs: [REPEATED_LINES] }, null, 2);
+  assert.equal(slimToolOutput(json), json);
+});
