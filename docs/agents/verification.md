@@ -8,7 +8,21 @@
 
 复测的做法：从宿主类型定义或现有实现里确认真实结构，构造同样的形状跑一遍，对比前后长度、可解析性、关键字段是否保留。
 
-## arch 图操作复核
+## PowerShell 会谎报退出码
+
+原生命令只要往 stderr 写任何东西（`npm` 的 notice/progress、Node 的 `DeprecationWarning`、`git push` 的进度行），PowerShell 就会把它包成 `NativeCommandError`，工具层看到的退出码变成 1——**即使命令实际完全成功**。
+
+判据：不要只信退出码，用能独立复核的状态判断。
+
+- git 推送：看 `git status -sb` 还有没有 `ahead`，而不是看 `git push` 的退出码。
+- npm 发布：看 `npm view <pkg>@<ver> version`，而不是看 `npm publish` 的退出码。
+- 脚本内部：Windows 上避免 `execFileSync` + `shell:true` + args 数组（会触发 DEP0190 警告写 stderr），改用 `execSync` 的字符串形式。
+
+## 用结构验证，不要用 grep 验证
+
+`grep` 到关键词只证明这段文字在文件里存在，不证明它生效：它可能整行被注释掉、可能在错误的缩进层级、可能被后面的定义覆盖。
+
+验证配置类文件时，解析它、取出**最终生效的那一份**、断言字段存在。补丁 YAML 的典型陷阱是同一个 `id` 有多个定义，最后写入的才生效。
 
 `.arch/` 是架构引擎自己的 shadow Git，不要 `git add` 进去；仓库已用 `.gitignore` 忽略，克隆后它不存在，需要时重新 `arch init`。
 
