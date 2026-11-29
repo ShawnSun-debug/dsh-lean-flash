@@ -2,6 +2,13 @@
 
 > 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.1）。
 
+## 2.2.2 (2026-11-29)
+
+### 修复
+
+- **创建会话直接失败（`agent-preset/invalid`）**：2.2.1 把 `lean-usage-ledger` 移进 preset 的 `plugins` 后，插件在 `apply` 里直接读 `ctx.commands`；cordis 4 要求先声明注入，未声明就读取会抛 `cannot get property "commands" without inject`，宿主新建与恢复会话都因此失败。插件现声明 `inject: ['commands']`（命名导出与默认导出同体）：`commands` 未就绪时 cordis 等待而不是加载，命令缝始终缺席时插件静默不挂载，两种情况下都不再打断宿主；`/token-report` 行为不变。
+- **回归测试**：新增 `test/usage-ledger-inject.test.mjs`，用真实 cordis 复现“先加载插件、后提供 `commands`”的顺序，断言不抛错、`commands` 出现后注册 `/token-report`。
+
 ## 2.2.1 (2026-11-29)
 
 ### 修复
