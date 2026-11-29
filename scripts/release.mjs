@@ -34,9 +34,16 @@ function run(command, args, options = {}) {
   }).trim();
 }
 
-function npm(args) {
-  // npm 的 notice/progress 走 stderr，stdout 才是结果；这里统一只看退出码与 stdout。
-  return run(NPM, args);
+function npm(args, options = {}) {
+  // Windows 上 Node 不能直接 spawn .cmd（EINVAL），必须经 shell 执行；
+  // 这里的参数都不含空格，所以 shell 拼接是安全的。
+  // npm 的 notice/progress 走 stderr，stdout 才是结果；统一只看退出码与 stdout。
+  return execFileSync(NPM, args, {
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    shell: process.platform === 'win32',
+    ...options,
+  }).trim();
 }
 
 function sleep(ms) {
@@ -124,7 +131,7 @@ writeFileSync(
   JSON.stringify({ name: 'release-check', private: true, type: 'module' }, null, 2),
   'utf8',
 );
-run(NPM, ['install', packageJson.name + '@' + version, '--registry', REGISTRY, '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: dir });
+npm(['install', packageJson.name + '@' + version, '--registry', REGISTRY, '--no-audit', '--no-fund', '--ignore-scripts'], { cwd: dir });
 const installed = JSON.parse(readFileSync(join(dir, 'node_modules', packageJson.name, 'package.json'), 'utf8'));
 if (installed.version !== version) fail('下载到的版本不符：' + installed.version + ' != ' + version);
 
