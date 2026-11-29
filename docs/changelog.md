@@ -1,6 +1,22 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.1.1）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.0）。
+
+## 2.2.0 (2026-11-29)
+
+### 新增
+
+- **`/token-report` 账本命令**：新增 `lib/lean/usage-ledger.js`，以预设顶层加料件 `lean-usage-ledger` 生效，订阅宿主的 `session/event` 并只收 `assistant/message` 且带 `usage` 的事件。命令输出记录条数、`prompt` 总量（input+cacheRead+cacheWrite）、五项分项与最近一条的 `turn/step/seq`；没有任何记录时明确说明尚未采集。所有失败路径只 warn 不抛，卸载时释放订阅。
+
+### 优化
+
+- **`search` 懒取参数 schema**：`code_tools_search` 不再返回完整 `parameters` 与 `output` schema，改为返回 `params` 参数名数组（无可枚举属性时给 `noParams`）；完整 schema 由 `code_tools_describe` 提供。8 行满页实测输出 8380→1924 字符（-77%）。
+- **lean persona no-op 审查**：删去宿主已注入的语言要求、与规则 4 重复的 `DELIVER` 软门、与规则 1 重叠的 `Diligence` 钩子并压缩措辞，4581→3862 字符（-15.7%）；13 条规则编号与全部判据保留。
+
+### 说明
+
+- 三项都是静态或输出侧改动，真实收益需重启后在宿主里观察，尚未做真机验证。
+- `search` 只给参数名后，调用不熟悉参数形状的工具前应先 `describe`；SDK 文本已同步改写。
 
 ## 2.1.1 (2026-11-29)
 

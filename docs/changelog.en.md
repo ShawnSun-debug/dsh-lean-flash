@@ -1,6 +1,22 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.1.1).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.0).
+
+## 2.2.0 (2026-11-29)
+
+### Added
+
+- **`/token-report` ledger command**: new `lib/lean/usage-ledger.js`, mounted as the top-level preset add-on `lean-usage-ledger`. It subscribes to the host's `session/event` feed and keeps only `assistant/message` events that carry `usage`. The command reports the record count, the `prompt` total (input+cacheRead+cacheWrite), all five usage fields, and the latest record's `turn/step/seq`; with no records it says so explicitly. Every failure path only warns, and unloading releases the subscription.
+
+### Improved
+
+- **Lazy parameter schemas in `search`**: `code_tools_search` no longer returns the full `parameters` and `output` schemas, but a `params` array of argument names (`noParams` when nothing is enumerable); the complete schema comes from `code_tools_describe`. A full 8-row page measured 8380 to 1924 characters (-77%).
+- **Lean persona no-op audit**: removed the language requirement the host already injects, the `DELIVER` gate duplicated by rule 4, and the `Diligence` hook overlapping rule 1, then tightened wording: 4581 to 3862 characters (-15.7%). All 13 numbered rules and their criteria remain.
+
+### Notes
+
+- All three changes are static or output-side; real gains need a restart to be observed inside the host, and no device verification has been done yet.
+- Since `search` now returns only argument names, call `describe` before invoking an unfamiliar tool; the SDK text has been rewritten to say so.
 
 ## 2.1.1 (2026-11-29)
 
