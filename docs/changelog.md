@@ -1,6 +1,18 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.1.0）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.1.1）。
+
+## 2.1.1 (2026-11-29)
+
+### 优化
+
+- **静态工具面瘦身**：`code_run` 的 description 459→298 字符、SDK 说明 2340→1738，合计 3346→2526（-24.5%）；required/enum/属性名与 `timeoutMs` 条件语义均由新增的结构契约断言锁定，每轮常驻注入因此减少约 820 字符。
+- **工具输出保守压缩**：新增 `lib/lean/output-slim.js`，并在 `lib/toolface/executor.js` 的 `describe()` 里给每个可见工具就地包装 `finalizeContent`。压缩只在输出超过 2000 字符时启用：折叠相邻重复行，以及字符串数组里相邻重复元素（保留首个 + 一个 marker 元素）；错误、异常、失败、退出码、路径与结论行永不折叠。JSON 输出保持可解析、键与类型不变，只改模型可见 content，不改程序内 value；原有 `finalizeContent` 会被串联而不是覆盖。
+
+### 说明
+
+- 两项都是静态或输出侧的改动，真实收益需重启后在宿主里观察，尚未做真机验证。
+- 输出压缩对重复日志类输出收益明显（示例 3788→172 字符），对无重复的输出不生效。
 
 ## 2.1.0 (2026-11-29)
 

@@ -1,6 +1,18 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.1.0).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.1.1).
+
+## 2.1.1 (2026-11-29)
+
+### Improved
+
+- **Static tool surface slimmed**: the `code_run` description drops from 459 to 298 characters and the SDK explanation from 2340 to 1738, for 3346 to 2526 in total (-24.5%). Required fields, enums, property names and the conditional `timeoutMs` semantics are all locked by new structural contract assertions, cutting roughly 820 characters of per-turn resident injection.
+- **Conservative tool-output compaction**: new `lib/lean/output-slim.js`, wired into `lib/toolface/executor.js` by wrapping each visible definition's `finalizeContent` in place. Compaction only engages above 2000 characters: adjacent duplicate lines collapse, and adjacent duplicate elements of a string array collapse to the first element plus one marker element. Error, exception, failure, exit-code, path and conclusion lines are never folded. JSON output stays parseable with unchanged keys and types, only the model-visible content changes, the program-visible value never does, and any pre-existing `finalizeContent` is chained rather than replaced.
+
+### Notes
+
+- Both changes are static or output-side; real gains need a restart to be observed inside the host, and no device verification has been done yet.
+- Compaction pays off on repetitive log output (example: 3788 to 172 characters) and is a no-op for output without repetition.
 
 ## 2.1.0 (2026-11-29)
 
