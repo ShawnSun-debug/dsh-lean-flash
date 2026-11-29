@@ -1,6 +1,14 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.8).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.3).
+
+## 0.2.3 (2026-11-30)
+
+### Changed
+
+- **Version line switched back**: from `2.2.x` to `0.2.x`, which now owns the `latest` tag. The earlier 1.x / 2.x increments never reflected real compatibility promises and the package is still experimental; resetting to 0.x keeps the major slot honest for future breaking changes.
+- **Content is identical to 2.2.8**, with no functional difference: it includes the `history_budget` threshold lowered from 12000 to 4000 (the host `tool-result-pruner` already compresses anything over 8192 into 5159 characters, so the old threshold never fired), old tool-result downgrade, concrete parallel-call guidance, the ledger snapshot and `/token-report json`.
+- Existing `2.2.x` releases stay on the registry, so consumers on `^2.2` will not follow automatically; install `0.2.3` explicitly to move to the new line.
 
 ## 2.2.8 (2026-11-30)
 
