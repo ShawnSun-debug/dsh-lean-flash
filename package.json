@@ -10,7 +10,8 @@
     "./router": "./lib/router.js",
     "./toolface": "./lib/toolface/index.js",
     "./lean/delivery-gate": "./lib/lean/delivery-gate.js",
-    "./lean/tool-concurrency": "./lib/lean/tool-concurrency.js"
+    "./lean/tool-concurrency": "./lib/lean/tool-concurrency.js",
+    "./token-ledger": "./lib/token-ledger/index.js"
   },
   "files": [
     "lib",
