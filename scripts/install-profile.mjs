@@ -108,6 +108,10 @@ try {
   console.log("[install-profile] 完成：" + PKG + "@" + version + " -> " + target);
   console.log("[install-profile] 清单 " + manifestPath + " 无 BOM、可解析、版本一致");
   console.log("[install-profile] 下一步：完全退出并重启 DSH，然后在宿主运行时不要替换这些文件（热重载会重读缓存）。");
+} catch (error) {
+  // 拉包失败（版本还没在 registry 上可见、网络中断等）时给一句人话，
+  // 而不是把 child_process 的原始错误对象整个倾倒出来。
+  fail('安装失败：' + (error?.message ?? String(error)).split('\n')[0]);
 } finally {
   rmSync(stage, { recursive: true, force: true });
 }
