@@ -50,7 +50,7 @@ test('persona-text.js 独立加载：lean 13 条 + 2 软门 + 自检题钩子 + 
   assert.equal(m.PERSONA_PREFIX, 'You are a coding agent powered by the {{model}} model.');
 });
 
-test('persona 并行调用引导：只读并发 + 写向同批省往返 + 遮挡整批拒绝（块 <=320，suffix <=4200）', async () => {
+test('persona 并行调用引导：只读并发 + 写向同批省往返 + 遮挡整批拒绝（块 <=320，suffix <=4450）', async () => {
   const m = await mod('persona-text.js');
   const s = m.LEAN_PERSONA_SUFFIX;
   // 事实 1：只读工具可真正重叠执行（tool-concurrency.js 给 glob/grep 打了 isConcurrencySafe）
@@ -70,7 +70,7 @@ test('persona 并行调用引导：只读并发 + 写向同批省往返 + 遮挡
   assert.ok(end > start, '并行引导块须位于规则 6 与规则 7 之间');
   const block = s.slice(start, end).replace(/\n+$/, '');
   assert.ok(block.length <= 320, '并行引导块须 <=320 字符，实为 ' + block.length);
-  assert.ok(s.length <= 4200, 'persona suffix 总长须 <=4200，实为 ' + s.length);
+  assert.ok(s.length <= 4450, 'persona suffix 总长须 <=4450，实为 ' + s.length);
 });
 
 test('plan-mode.js 独立加载：v1 政策段原文要点', async () => {

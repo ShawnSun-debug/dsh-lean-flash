@@ -1,6 +1,17 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.5).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.6).
+
+## 0.2.6 (2026-11-30)
+
+### Changed
+
+- **The authoring cost is now measured and turned into a persona rule**: on the current session surface of 452,094 characters, **tool-call arguments account for 42.4%** (`pwsh` 79,081, `edit` 44,987, `write` 41,782, `subagent` 14,837), while tool results are only 17.9%, injected reminders 22.4% and assistant prose 7.4%. The most expensive part of the history is what the model itself typed into arguments, not what the tools returned — there is no cheap code fix for that, only discipline.
+- Rule 9 grew from "author incrementally" into an executable constraint: prefer `edit` over rewriting a whole file, never paste back content that is already on disk, and keep subagent briefs short because they stay in history forever. The persona suffix moves from 4130 to 4356 characters and the test ceiling is relaxed to 4450.
+
+### Tests
+
+- Fragment indentation was corrected so it matches the module character for character again; the full suite is 279 tests, 278 passing, 0 failing, 1 skipped, and `build --check` passes.
 
 ## 0.2.5 (2026-11-30)
 
