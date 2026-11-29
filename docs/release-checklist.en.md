@@ -22,7 +22,6 @@ Package `dsh-lean-router` · version `1.0.0` · repo https://github.com/ShawnSun
 | Tests | `npm test` | `tests 200 / pass 199 / fail 0 / skipped 1` |
 | Doctor | `npm run doctor` | 7 PASS |
 | Build | `npm run build -- --check` | PASS, no rewrite |
-| Drift | `npm run drift` | no drift |
 | CI YAML | `python -c "import yaml; yaml.safe_load(open(r'.github/workflows/ci.yml', encoding='utf-8')); print('YAML_OK')"` | prints `YAML_OK` |
 | Pack smoke | `npm pack` → temp dir `npm i <tgz>` → `node -e "require('dsh-lean-router')"` | installs, 3 exports |
 
@@ -71,12 +70,12 @@ Verify: `git tag -l "v1.0.0"`, `gh release view v1.0.0`.
 
 ```powershell
 dsh plugin install dsh-lean-router
-dsh --dump-config | Select-String "skill-lean-router"
+dsh --dump-config | Select-String "lean-router-router"
 dsh plugin uninstall dsh-lean-router
-dsh --dump-config | Select-String "skill-lean-router"   # expect no output
+dsh --dump-config | Select-String "lean-router-router"   # expect no output
 ```
 
-Pass: install exits 0; `--dump-config` shows `skill-lean-router`; after uninstall it disappears with no leftover files. Do not restart a running DSH app.
+Pass: install exits 0; `--dump-config` shows `lean-router-router`; after uninstall it disappears with no leftover files. Do not restart a running DSH app.
 
 ## Scope guard
 

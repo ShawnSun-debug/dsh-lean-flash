@@ -1,69 +1,73 @@
 # dsh-lean-router
 
-[![CI](https://github.com/ShawnSun-Debug/dsh-lean-router/actions/workflows/ci.yml/badge.svg)](https://github.com/ShawnSun-Debug/dsh-lean-router/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-24-brightgreen.svg)](https://nodejs.org)
+A DeepSeek Harness (DSH) cordis plugin tuned for DeepSeek V4.1 Flash: **one plugin card** fusing three layers — the lean token-saving four mechanisms (flash-presets measured tuning), `code_run` tool masking (the codemode seam), and thinking-chain routing across three bands (routing-suite ideas).
 
-A DeepSeek Harness (DSH) cordis plugin tuned for DeepSeek V4.1 Flash: **one plugin card** fusing six layers — the lean token-saving four mechanisms (flash-presets measured tuning), `code_run` tool masking (the codemode seam), thinking-chain routing across three bands (routing-suite ideas), gated auto-invocation of 31 mattpocock skills, an audit channel and a (in-progress) panel.
+Chinese version: [README.md](./README.md).
 
-> This package documents bilingually with the **"Chinese default + English `.en.md` files"** scheme: Chinese is the first language (README.md and docs/*.md), English lives in same-directory `.en.md` files (this file ↔ [README.md](./README.md)). All three upstream projects follow the same "Chinese README + README.en.md" convention.
+## The three layers
 
-> Status: **v1.0.4 published** (npm: [dsh-lean-router](https://www.npmjs.com/package/dsh-lean-router) · GitHub Release [v1.0.4](https://github.com/ShawnSun-debug/dsh-lean-router/releases/tag/v1.0.4) · CI green; real-machine DSH profile install smoke record: [docs/release-checklist.md](docs/release-checklist.md)).
-
-## Layers at a glance
-
-| Layer | Modules | One line |
+| Layer | Code | Job |
 |---|---|---|
-| lean (ticket 03) | lib/lean/ | turn compaction 0.25/20000 · output pruning 8192/4096/1024 · six disabled plugins · dual-tier discipline (lean 13 + 3 soft gates / balance 3) + delivery gate + glob/grep concurrency marking |
-| toolface (ticket 04) | lib/toolface/ | tools outside the preset (MCP etc.) are hidden from the request surface, discovered via `code_tools_search` inside programs; the `code_run` transport |
-| router (ticket 05) | lib/router.js · lib/bands.js | spec/react/weak bands + the `[router] band=` directive + near-field guides (zero-write) + /band /skill |
-| skillgate (ticket 06) | lib/skillgate.js · lib/skill-provider.js | scores all 31 skills per turn -> tier -> ds-* arbitration -> 8k soft degrade -> near-field mount/hint |
-| audit (ticket 07, in flight) | audit channel in lib/skillgate.js | in-memory ring buffer (256) + subscription; JSONL persistence and the ui panel are in flight |
-| panel (ticket 07, in flight) | ui/ | panel card (decision rows + score table + token comparison + banner), **not accepted yet** |
+| lean | lib/lean/ | turn compaction (thresholdRatio 0.25 / retainTokens 20000), tool-output pruning (8192/4096/1024), six redundant plugins turned off, two behaviour-discipline tiers (lean 13 rules / balance 3 rules), plan-mode v1, plus two add-ons: the delivery gate and glob/grep concurrency markers |
+| toolface | lib/toolface/ | hides every tool the preset does not own from the **model-facing request** (`mcp__` prefix plus everything outside the preset) and keeps `code_run` as the only transport; a program can still discover and call the masked tools |
+| router | lib/router.js · lib/bands.js | spec/react/weak bands + the `[router] band=` directive + near-field guides (zero-write) + a diligence reminder every 10 turns + the `/band` command |
+
+> Since 2.0.0 the **skills subsystem is gone entirely**: no bundled mattpocock 31 skills, no per-turn scoring gate, no audit channel and no skills panel UI. See the [changelog](./docs/changelog.en.md).
 
 ## Target DSH
 
-engines: `>=0.2.1-rc.5 <0.2.4-0` (measured baseline 0.2.3-alpha.2, still compatible back to 0.2.1-rc.5). DSH is in developer preview; breaking changes are handled by the engines gate + the doctor self-check + a warn banner, never by silent degradation.
+engines: `>=0.2.1-rc.5 <0.2.4-0` (measured baseline 0.2.3-alpha.2, still compatible back to 0.2.1-rc.5). DSH is in developer preview; breaking changes are handled by the engines gate and the doctor self-check, never by silent degradation.
 
 ## Install
 
-Not published yet; start with a local link (both paths in [docs/quickstart.en.md](docs/quickstart.en.md)):
-
 ~~~powershell
-dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-router"
-# once published: dsh plugin --profile desktop add npm:dsh-lean-router@1.0.4
+dsh plugin --profile desktop add npm:dsh-lean-router@2.0.0
 ~~~
 
-The package depends on `@deepseek-ai/dsh-tool-executor-native`; if missing, the masking layer fails loudly — the executor stub throws an error with install guidance on the first `describe` (lib/toolface/executor.js L57-63). Follow it with `npm install` or re-add via `dsh plugin add`.
+After restarting DSH, pick **Lean router** (the lean tier) or **Lean router (balance)** (the weaker-constraint tier) for new sessions. For local development install from a `link:` path; see [quickstart](docs/quickstart.en.md).
 
-## Quick start
+## Usage
 
-1. Restart DSH, pick the **Lean router** preset (or **Lean router (balance)**) for new sessions.
-2. Optional: start the first message with `[router] band=spec|react|weak|auto [task=<one line>]`.
-3. Commands: `/band` to view/switch the band, `/skill` to list skills, `/compact` for manual compaction.
-4. Health check: `node scripts/doctor.mjs` (7 checks) -> `npm run verify` (includes the build --check reversal check; 8 gates together with doctor) -> `npm test`.
+1. Presets: **Lean router** (13 rules + 3 soft gates + routing) or **Lean router (balance)** (3 rules, no routing directives yet).
+2. Explicit routing directive, written in the first real user message:
 
-## Documentation
+   ~~~text
+   [router] band=spec
+   [router] band=react task=split the home page into components
+   [router] band=auto
+   ~~~
 
-Five topics bilingual (Chinese default, `*.en.md` in English):
+3. Commands: `/band` to view or switch the band, `/compact` for manual compaction.
+4. Masking is automatic: the model's tool list only contains the preset's own tools plus `code_run`; MCP and out-of-preset tools are discovered inside a `code_run` program with `tools.code_tools_search(...)`.
 
-| Topic | Chinese | English |
+## Docs
+
+| Topic | English | 中文 |
 |---|---|---|
-| Quickstart | [docs/quickstart.md](docs/quickstart.md) | [docs/quickstart.en.md](docs/quickstart.en.md) |
-| Architecture | [docs/architecture.md](docs/architecture.md) | [docs/architecture.en.md](docs/architecture.en.md) |
-| Configuration | [docs/configuration.md](docs/configuration.md) | [docs/configuration.en.md](docs/configuration.en.md) |
-| Skill matrix | [docs/matrix.md](docs/matrix.md) | [docs/matrix.en.md](docs/matrix.en.md) |
-| Changelog | [docs/changelog.md](docs/changelog.md) | [docs/changelog.en.md](docs/changelog.en.md) |
+| Architecture | [architecture.en.md](docs/architecture.en.md) | [architecture.md](docs/architecture.md) |
+| Configuration | [configuration.en.md](docs/configuration.en.md) | [configuration.md](docs/configuration.md) |
+| Quickstart | [quickstart.en.md](docs/quickstart.en.md) | [quickstart.md](docs/quickstart.md) |
+| Install | [install.en.md](docs/install.en.md) | [install.md](docs/install.md) |
+| Changelog | [changelog.en.md](docs/changelog.en.md) | [changelog.md](docs/changelog.md) |
+| Release checklist | [release-checklist.en.md](docs/release-checklist.en.md) | [release-checklist.md](docs/release-checklist.md) |
 
-The 4 Chinese design notes from earlier tickets stay in docs/: [routing](docs/路由-设计说明.md) · [skill gating](docs/技能门控-设计说明.md) · [tool masking wiring](docs/工具遮蔽-接线说明.md) · [disabled-plugin review](docs/复核-关插件清单.md).
+Internal engineering notes are Chinese only: [routing](docs/路由-设计说明.md) · [tool-masking wiring](docs/工具遮蔽-接线说明.md) · [disabled-plugin review](docs/复核-关插件清单.md).
 
-## v1 status (stated honestly)
+## Self-check
 
-- **Audit panel in flight** (ticket 07): the audit channel is ready; the `ui/go.json` panel is not accepted yet.
-- **The balance preset row carries no routing directive** (v1 ruling; the lean row already has ROUTER_PROMPT spliced in).
-- **The plan-mode section keeps the flash wording verbatim** (including the PTC `run_code` sentence).
-- **Gate fallback mode**: when the host skill-registry cache is serving, per-turn gating runs through the injection seam and audits are labeled `mode: "fallback-cached-list"`.
-- **8k soft degradation**: when the gate injection estimate exceeds `tokenBudget 8000`, low-score skills drop a tier with no count cap.
-- **Sole effective preset row**: the frag-preset.patch.yml union snapshot is the only effective preset row (cordis patches replace preset rows as whole keys).
+~~~powershell
+npm test          # node --test "test/*.test.mjs"
+npm run build     # rebuild cordis.patch.yml (base + 4 fragments, fixed order)
+npm run doctor    # 11 structural checks
+npm run verify    # build --check (byte-identical) + doctor
+~~~
 
-## License and acknowledgments
+## Current state (stated plainly)
 
-MIT, see [LICENSE](LICENSE). The four-upstream contribution map and license statements are in [NOTICE.md](NOTICE.md): dsh-flash-presets (LarryE135) · dsh-codemode (dsh-codemode contributors) · dsh-routing-suite (yjh051108) · mattpocock skills (the 31 skill bodies).
+- The balance preset carries no routing directives yet.
+- The plan-mode policy paragraph keeps the upstream flash text (including the PTC `run_code` sentence).
+- Tool masking depends on `@deepseek-ai/dsh-tool-executor-native`; when it is missing the executor degrades to an install-hint stub and the first `describe` throws instead of failing silently.
+
+## License and credits
+
+MIT, see [LICENSE](LICENSE). The upstream contribution map and license statements are in [NOTICE.md](NOTICE.md): dsh-flash-presets (LarryE135) · dsh-codemode (dsh-codemode contributors) · dsh-routing-suite (yjh051108).

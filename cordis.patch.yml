@@ -5,14 +5,13 @@
 # TODO(ticket-03 lean 层)：compaction 0.25/20000、tool-result pruner 4096/1024、关 6 插件、lean13/balance3 persona、plan-mode v1、delivery-gate、glob/grep 并发标记
 # TODO(ticket-04 工具遮蔽层)：codemode executor 遮蔽行 + code_run 传输 + meta 4 工具 + 常驻 ptc-runtime
 # TODO(ticket-05 路由层)：首轮 inbox.claim 捕获 + [router] band/task 分类指令 + pre-step 近场引导 + 3 软门 + /band
-# TODO(ticket-06 技能门控层)：skill provider rank 配置 + 每轮评分放行 + 8k 软降级 + 审计
 - insert:
     - id: preset-lean-router
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: lean-router
         name: Lean router
-        description: "lean 省 token × 思考链路由 × code_run 遮蔽 × mattpocock 技能自动调用（v1.0.0 骨架）"
+        description: "lean 省 token × 思考链路由 × code_run 遮蔽（2.0.0）"
         order: 30
         plugins:
           - id: persona
@@ -40,8 +39,6 @@
             name: '@deepseek-ai/dsh-tool-jobs'
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
-          - id: skill-lean-router
-            name: dsh-lean-router
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
@@ -67,7 +64,7 @@
   config:
     id: lean-router
     name: Lean router
-    description: "lean 省 token × 思考链路由 × code_run 遮蔽 × mattpocock 技能自动调用（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
+    description: "lean 省 token × 思考链路由 × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
       # 机制 4 · 行为纪律（persona 双档；lean 档 13 条硬规则 + 3 软门 + 自检题钩子）
@@ -156,8 +153,6 @@
         name: '@deepseek-ai/dsh-tool-jobs'
       - id: skill-filesystem
         name: '@deepseek-ai/dsh-skill-filesystem'
-      - id: skill-lean-router
-        name: dsh-lean-router
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -334,8 +329,6 @@
           name: '@deepseek-ai/dsh-tool-jobs'
         - id: skill-filesystem
           name: '@deepseek-ai/dsh-skill-filesystem'
-        - id: skill-lean-router
-          name: dsh-lean-router
         - id: tool-skill
           name: '@deepseek-ai/dsh-tool-skill'
         - id: command-goal
@@ -527,8 +520,6 @@
         name: '@deepseek-ai/dsh-tool-jobs'
       - id: skill-filesystem
         name: '@deepseek-ai/dsh-skill-filesystem'
-      - id: skill-lean-router
-        name: dsh-lean-router
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal
@@ -565,32 +556,21 @@
           debug: true
 # dsh-lean-router 票 05 路由层分片（顶层列表续项；由 scripts/build-bundle.mjs 续接进 cordis.patch.yml）
 # 钩子行：agent/inbox/claimed 首轮捕获 + 近场引导 dynamic context + 勤勉自检
-# 命令行：/band 显式改档、/skill 技能与 invocation 列表（宿主 ctx.commands 缝）
+# 命令行：/band 显式改档（宿主 ctx.commands 缝）
 # 入口子路径 dsh-lean-router/router 需要 package.json exports 增补 "./router": "./lib/router.js"
 # （package.json 为共享文件，由 master 统一集成；见 lib/router.js ROUTER_INJECTION_NOTES.patchEntry）
 - insert:
-    # 1.0.5 修：宿主层裸包名行（对照 dsh-cost-meter 的 "one host row"）。
-    # 没有这一行，客户端模块扫描看不到 dsh.client -> 客户端 bundle 不加载 -> 无顶栏按钮。
-    # config.provider=false：不重复注册 skill provider（预设层已注册）。
-    - id: lean-router-client-host
-      name: dsh-lean-router
     - id: lean-router-router
       name: dsh-lean-router/router
       config:
         hooks: true
         commands: false
         diligenceEvery: 10
-        # 1.0.5 修：每轮门控必须开，否则 skillgate 不跑 -> 审计零条目、审计文件从不生成。
-        # 依据 lib/router.js:345（cfg.hooks && cfg.gate 才建 runner）与 lib/router.js:194。
-        gate: true
     - id: lean-router-commands
       name: dsh-lean-router/router
       config:
         hooks: false
         commands: true
-        # master 集成（票 07 §9.1）：审计落盘开；auditPath/weightsPath 省略 = 默认值
-        # （注意不能传空串：lib/router.js:145-149 对空串抛错，缺省语义见 §9.1 修正版）
-        audit: true
 # dsh-lean-router frag-preset.patch.yml - master 集成产物（票 03/04/05/06 preset 行收敛）
 # 唯一生效 owner：cordis patch 键级整体替换 + 本片在 FRAGMENTS 最后 → apply 时以本片为准。
 # frag-lean / frag-toolface 的同 id 覆写保留原文件（其自测不动），apply 时被本片覆盖。
@@ -602,7 +582,7 @@
   config:
     id: lean-router
     name: Lean router
-    description: "lean 省 token × 思考链路由 × code_run 遮蔽 × mattpocock 技能自动调用（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
+    description: "lean 省 token × 思考链路由 × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
       - id: persona
@@ -693,8 +673,6 @@
         name: '@deepseek-ai/dsh-tool-jobs'
       - id: skill-filesystem
         name: '@deepseek-ai/dsh-skill-filesystem'
-      - id: skill-lean-router
-        name: dsh-lean-router
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal

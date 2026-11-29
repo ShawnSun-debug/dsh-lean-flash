@@ -19,10 +19,9 @@
 
 | 检查 | 命令 | 通过判据 |
 |---|---|---|
-| 全仓测试 | `npm test` | `tests 200 / pass 199 / fail 0 / skipped 1`（1 skip = 宿主 yaml-asar 不可读，已知限制） |
-| 体检 | `npm run doctor` | 7 PASS |
+| 全仓测试 | `npm test` | `tests 157 / pass 156 / fail 0 / skipped 1`（1 skip = 宿主 yaml-asar 不可读，已知限制） |
+| 体检 | `npm run doctor` | 11 PASS |
 | 构建一致性 | `npm run build -- --check` | PASS，无重写 |
-| 漂移 | `npm run drift` | 无漂移 |
 | CI YAML | `python -c "import yaml; yaml.safe_load(open(r'.github/workflows/ci.yml', encoding='utf-8')); print('YAML_OK')"` | 打印 `YAML_OK` |
 | 打包冒烟 | `npm pack` → 临时目录 `npm i <tgz>` → `node -e "require('dsh-lean-router')"` | 安装成功且导入返回 3 个导出 |
 
@@ -104,18 +103,18 @@ dsh plugin install dsh-lean-router
 # 或：npm i -g dsh-lean-router 后按 DSH 文档挂到 profile
 
 # 5.2 装配检查（不启动对话，只看配置合成结果）
-dsh --dump-config | Select-String "skill-lean-router|dsh-lean-router"
+dsh --dump-config | Select-String "lean-router-router|dsh-lean-router"
 
 # 5.3 卸载
 dsh plugin uninstall dsh-lean-router
 
 # 5.4 卸载后确认无残留
-dsh --dump-config | Select-String "skill-lean-router"   # 期望无输出
+dsh --dump-config | Select-String "lean-router-router"   # 期望无输出
 ```
 
 **验证判据**：
 1. 安装命令退出码 0；
-2. `--dump-config` 输出里能查到本插件（plugin 名 `skill-lean-router`）；
+2. `--dump-config` 输出里能查到本插件（plugin 名 `lean-router-router`）；
 3. 卸载后 `--dump-config` 不再出现该插件，且 profile 配置目录无残留文件；
 4. 期间**不重启**正在运行的 DSH 应用、不写 `~/.dsh`（如必须，由主人手动执行）。
 

@@ -1,6 +1,29 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 1.1.0）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.0.0）。
+
+## 2.0.0 (2026-11-29)
+
+**破坏性变更：技能子系统整体移除。** 这一版只剩三层——lean 省 token、router 思考链路由、toolface 工具遮蔽。
+
+### 移除
+
+- **mattpocock 技能深度合作**：`lib/skillgate.js`（每轮 31 技能全量打分、分档、ds-* 裁决、8k 软降级）、`lib/skill-provider.js`（rank 350 provider、两级来源）、`lib/gate-runner.js`（pre-step 门控接线）、`assets/skills/`（31 个技能正文副本）、`assets/skills.matrix.json`、`assets/gating.weights.json`、`skills.manifest.json` 全部删除；预设并集快照里的 `skill-lean-router` provider 行一并摘掉。
+- **审计与面板**：`lib/audit-sink.js`、`lib/audit-commands.js`、`ui/go.json` 删除；`/lean-audit` 命令下线。
+- **技能面板 UI**：`lib/skills-panel.js`、`lib/client.js` 删除；`/panel` 命令下线；`package.json` 去掉 `exports["./client"]` 与 `dsh.client` 声明（不再产出客户端 bundle）。
+- **`/skill` 命令**下线；router 只保留 `/band`。
+- `npm run drift` 脚本与 `scripts/check-drift.mjs` 删除（不再有技能副本可漂移）。
+- 文档 `docs/matrix.md`、`docs/matrix.en.md`、`docs/技能门控-设计说明.md`、`docs/面板-设计说明.md`、`docs/HANDOFF-2026-11-22.md` 删除。
+
+### 变更
+
+- `lib/index.js` 收敛为合法空插件（`inject = []`、`apply()` 返回 undefined）；宿主层不再需要 `lean-router-client-host` 行。
+- `lib/router.js` 的 `inject` 从 `["agents","systemPrompt","commands","skills"]` 收为前三项；`gate` / `audit` / `auditPath` / `weightsPath` 仍被接受但无行为（兼容旧 patch 配置，不再让插件启动失败）。
+- doctor 从 7 项改为 11 项，并新增两条防回流检查：patch 不得再出现 `skill-lean-router` 与 `lean-router-client-host`。
+
+### 测试
+
+- 删除 9 个技能相关测试文件；router / plugin-entry / integration-preset 断言同步收敛。当前 `npm test`：157 tests / 156 pass / 1 skip / 0 fail；`npm run verify` PASS。
 
 ## 1.1.0 (2026-11-25)
 

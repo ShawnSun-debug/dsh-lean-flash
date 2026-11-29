@@ -37,8 +37,6 @@
         name: '@deepseek-ai/dsh-tool-jobs'
       - id: skill-filesystem
         name: '@deepseek-ai/dsh-skill-filesystem'
-      - id: skill-lean-router
-        name: dsh-lean-router
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal

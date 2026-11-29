@@ -5,10 +5,10 @@ import assert from "node:assert/strict";
 
 import { BANDS, GUIDE_CONTEXT_NAME, internals, apply } from "../lib/router.js";
 
-const { capture, guideTextFor, executeBandCommand, executeSkillCommand } = internals;
+const { capture, guideTextFor, executeBandCommand } = internals;
 
-/** 最小假 ctx：on / systemPrompt.context / commands.register / skills 全部可观测。 */
-function makeCtx(skills) {
+/** 最小假 ctx：on / systemPrompt.context / commands.register 全部可观测。 */
+function makeCtx() {
   const handlers = new Map();
   const contexts = new Map();
   const commands = new Map();
@@ -30,31 +30,8 @@ function makeCtx(skills) {
         return () => {};
       },
     },
-    skills,
   };
   return { ctx, handlers, contexts, commands };
-}
-
-function fakeSkills() {
-  return {
-    async list() {
-      return [
-        { name: "tdd", description: "Test-driven development", invocation: { modelInvocable: true, userInvocable: false } },
-        { name: "retro", description: "Retrospective", invocation: { modelInvocable: false, userInvocable: true } },
-      ];
-    },
-    async get(name) {
-      if (name !== "tdd") return undefined;
-      return {
-        name: "tdd",
-        description: "Test-driven development",
-        invocation: { modelInvocable: true, userInvocable: false },
-        provider: "lean-router",
-        source: "bundled",
-        resourceBase: { kind: "directory", path: "/skills/tdd" },
-      };
-    },
-  };
 }
 
 async function emitClaimed(ctx, handlers, agent, message, turn) {
@@ -66,7 +43,7 @@ const agentA = { session: {} };
 const agentB = { session: {} };
 
 async function routedSetup(options) {
-  const { ctx, handlers, contexts, commands } = makeCtx(fakeSkills());
+  const { ctx, handlers, contexts, commands } = makeCtx();
   assert.equal(apply(ctx, options), undefined, 'apply must not return a plain object (cordis "Invalid effect")');
   return { ctx, handlers, contexts, commands };
 }
@@ -76,14 +53,15 @@ test("apply 默认注册 hooks 与 commands", async () => {
   assert.ok(handlers.has("agent/inbox/claimed"));
   assert.ok(contexts.has(GUIDE_CONTEXT_NAME));
   assert.ok(commands.has("band"));
-  assert.ok(commands.has("skill"));
+  // 2.0.0：/skill /panel /lean-audit 随技能子系统一起下线，只保留 /band。
+  assert.equal(commands.size, 1);
 });
 
 test("每个命令的 input hint 都非空（宿主 normalizeDefinition 会抛 TypeError）", async () => {
   // 1.0.6 回归：/panel 曾用 input:{hint:""}，0.2.3 真机报
   // TypeError: command "panel" input hint must not be empty，整条 lean-router-commands 不激活。
   const { commands } = await routedSetup({});
-  assert.ok(commands.size >= 4, "band / skill / panel / lean-audit 都应注册");
+  assert.ok(commands.size >= 1, "至少要有 /band");
   for (const [name, def] of commands) {
     if (def.input === undefined) continue;
     assert.equal(typeof def.input.hint, "string", name + " 的 input.hint 必须是字符串");
@@ -99,7 +77,6 @@ test("options 分流：hooks:false 只留命令；commands:false 只留钩子", 
   const b = await routedSetup({ commands: false });
   assert.ok(b.handlers.has("agent/inbox/claimed"));
   assert.ok(!b.commands.has("band"));
-  assert.ok(!b.commands.has("skill"));
 });
 
 test("resolveOptions：未知键报错、diligenceEvery 校验", async () => {
@@ -217,23 +194,6 @@ test("/band：显示/改档/auto 回退/非法值报错", async () => {
   assert.equal(bad.kind, "error");
   // 无 agent
   assert.equal(band.handler({}).kind, "error");
-});
-
-test("/skill：列表与详情走 skills 服务，未知技能报错", async () => {
-  const { ctx, commands } = await routedSetup({});
-  const skill = commands.get("skill");
-  const list = await skill.handler({ agent: agentA, rawInput: "" });
-  assert.equal(list.kind, "success");
-  assert.ok(list.text.includes("tdd [model]"));
-  assert.ok(list.text.includes("retro [user]"));
-  const detail = await skill.handler({ agent: agentA, rawInput: "tdd" });
-  assert.equal(detail.kind, "success");
-  assert.ok(detail.text.includes("provider: lean-router"));
-  assert.ok(detail.text.includes("/skills/tdd"));
-  const unknown = await skill.handler({ agent: agentA, rawInput: "nope" });
-  assert.equal(unknown.kind, "error");
-  const noAgent = await skill.handler({});
-  assert.equal(noAgent.kind, "error");
 });
 
 test("capture/guideTextFor 内部实现直调（状态隔离：两个 agent 互不影响）", () => {

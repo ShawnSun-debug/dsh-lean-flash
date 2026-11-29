@@ -1,6 +1,29 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 1.1.0).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.0.0).
+
+## 2.0.0 (2026-11-29)
+
+**Breaking: the skills subsystem is removed.** Three layers remain - lean token saving, router thinking-chain routing and toolface tool masking.
+
+### Removed
+
+- **mattpocock skill collaboration**: `lib/skillgate.js` (per-turn scoring of all 31 skills, tiering, ds-* arbitration, 8k soft degrade), `lib/skill-provider.js` (rank-350 provider, two-level sources), `lib/gate-runner.js` (pre-step gating), `assets/skills/` (the 31 bundled skill bodies), `assets/skills.matrix.json`, `assets/gating.weights.json` and `skills.manifest.json` are gone, and the `skill-lean-router` provider row is dropped from the preset union snapshot.
+- **Audit and panel**: `lib/audit-sink.js`, `lib/audit-commands.js` and `ui/go.json` are gone; the `/lean-audit` command is retired.
+- **Skills panel UI**: `lib/skills-panel.js` and `lib/client.js` are gone; the `/panel` command is retired; `package.json` no longer declares `exports["./client"]` or `dsh.client`, so no client bundle is produced.
+- **The `/skill` command** is retired; the router keeps only `/band`.
+- The `npm run drift` script and `scripts/check-drift.mjs` are gone (there are no skill copies left to drift).
+- Docs `docs/matrix.md`, `docs/matrix.en.md`, `docs/技能门控-设计说明.md`, `docs/面板-设计说明.md` and `docs/HANDOFF-2026-11-22.md` are deleted.
+
+### Changed
+
+- `lib/index.js` is now a valid no-op plugin (`inject = []`, `apply()` returns undefined); the host no longer needs a `lean-router-client-host` row.
+- `lib/router.js` drops `skills` from its `inject` list (`["agents","systemPrompt","commands"]`). `gate` / `audit` / `auditPath` / `weightsPath` are still accepted with no behaviour, so an old patch config cannot stop the plugin from starting.
+- doctor grew from 7 checks to 11, including two anti-regression checks: the patch must not contain `skill-lean-router` or `lean-router-client-host` again.
+
+### Tests
+
+- Nine skill-related test files were deleted; the router, plugin-entry and integration-preset assertions were narrowed accordingly. Current `npm test`: 157 tests / 156 pass / 1 skip / 0 fail; `npm run verify` PASS.
 
 ## 1.1.0 (2026-11-25)
 

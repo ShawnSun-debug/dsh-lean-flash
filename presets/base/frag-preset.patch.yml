@@ -9,7 +9,7 @@
   config:
     id: lean-router
     name: Lean router
-    description: "lean 省 token × 思考链路由 × code_run 遮蔽 × mattpocock 技能自动调用（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
+    description: "lean 省 token × 思考链路由 × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
       - id: persona
@@ -100,8 +100,6 @@
         name: '@deepseek-ai/dsh-tool-jobs'
       - id: skill-filesystem
         name: '@deepseek-ai/dsh-skill-filesystem'
-      - id: skill-lean-router
-        name: dsh-lean-router
       - id: tool-skill
         name: '@deepseek-ai/dsh-tool-skill'
       - id: command-goal

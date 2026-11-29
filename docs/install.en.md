@@ -7,7 +7,7 @@
 ```powershell
 npm i -g dsh-lean-router
 dsh plugin install dsh-lean-router
-dsh --dump-config | Select-String "skill-lean-router"
+dsh --dump-config | Select-String "lean-router-router"
 ```
 
 ## Option 2: local tarball (offline / pre-release self-test)
@@ -40,7 +40,7 @@ npm run build     # generate bundle (cordis.patch.yml)
 ```powershell
 dsh plugin uninstall dsh-lean-router
 npm uninstall -g dsh-lean-router
-dsh --dump-config | Select-String "skill-lean-router"   # expect no output
+dsh --dump-config | Select-String "lean-router-router"   # expect no output
 ```
 
 ## Requirements

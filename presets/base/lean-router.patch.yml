@@ -2,14 +2,13 @@
 # TODO(ticket-03 lean 层)：compaction 0.25/20000、tool-result pruner 4096/1024、关 6 插件、lean13/balance3 persona、plan-mode v1、delivery-gate、glob/grep 并发标记
 # TODO(ticket-04 工具遮蔽层)：codemode executor 遮蔽行 + code_run 传输 + meta 4 工具 + 常驻 ptc-runtime
 # TODO(ticket-05 路由层)：首轮 inbox.claim 捕获 + [router] band/task 分类指令 + pre-step 近场引导 + 3 软门 + /band
-# TODO(ticket-06 技能门控层)：skill provider rank 配置 + 每轮评分放行 + 8k 软降级 + 审计
 - insert:
     - id: preset-lean-router
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: lean-router
         name: Lean router
-        description: "lean 省 token × 思考链路由 × code_run 遮蔽 × mattpocock 技能自动调用（v1.0.0 骨架）"
+        description: "lean 省 token × 思考链路由 × code_run 遮蔽（2.0.0）"
         order: 30
         plugins:
           - id: persona
@@ -37,8 +36,6 @@
             name: '@deepseek-ai/dsh-tool-jobs'
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
-          - id: skill-lean-router
-            name: dsh-lean-router
           - id: tool-skill
             name: '@deepseek-ai/dsh-tool-skill'
           - id: command-goal
