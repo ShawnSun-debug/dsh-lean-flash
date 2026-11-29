@@ -239,6 +239,13 @@
         name: 'dsh-lean-router/lean/usage-ledger'
         config:
           enabled: true
+      # 旧工具结果降级：agent/pre-step（waterfall，历史定稿前）把未降级 tool/result 攒到 >32 条时
+      # 批量换成一行占位符，最近 6 条永远保留原样；DSH_LEAN_ROUTER_DOWNGRADE=0 可关。
+      # 失败安全：钩子体全包 try/catch，异常只 warn 一次、绝不阻断 step；实现 = lib/lean/history-downgrade.js。
+      - id: lean-history-downgrade
+        name: 'dsh-lean-router/lean/history-downgrade'
+        config:
+          enabled: true
 
 # ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 
@@ -418,6 +425,11 @@
         # live Usage 账本（balance 档同挂）：见 lean 档同名行说明。
         - id: lean-usage-ledger
           name: 'dsh-lean-router/lean/usage-ledger'
+          config:
+            enabled: true
+        # 旧工具结果降级（balance 档同挂）：见 lean 档同名行说明。
+        - id: lean-history-downgrade
+          name: 'dsh-lean-router/lean/history-downgrade'
           config:
             enabled: true
 

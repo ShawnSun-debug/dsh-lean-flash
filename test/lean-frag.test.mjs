@@ -123,7 +123,7 @@ test('（宿主 yaml 可用时）合并后整文件可解析且行形态符合�
   const doc = yaml.parse(base + (frag.endsWith('\n') ? frag : frag + '\n'), { schema: 'core' });
   assert.equal(doc.length, 6, '合并后顶层 6 项：base insert + 裸覆写 + balance + delivery-gate + concurrency + usage-ledger');
   const override = doc.find((d) => d.id === 'preset-lean-router');
-  assert.equal(override.config.plugins.length, 20);
+  assert.equal(override.config.plugins.length, 21);
   const deleg = override.config.plugins.find((p) => p.id === 'delegation');
   assert.deepEqual(deleg.config.filter((c) => c.disabled === true).map((c) => c.id), ['tool-subagent-codex', 'tool-subagent-claude-code', 'workflow-ptc', 'tool-workflow', 'tool-ralph']);
   const balance = doc.find((d) => d.insert && d.insert[0] && d.insert[0].id === 'preset-lean-router-balance');

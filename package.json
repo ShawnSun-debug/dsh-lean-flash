@@ -10,6 +10,7 @@
     "./router": "./lib/router.js",
     "./toolface": "./lib/toolface/index.js",
     "./lean/delivery-gate": "./lib/lean/delivery-gate.js",
+    "./lean/history-downgrade": "./lib/lean/history-downgrade.js",
     "./lean/tool-concurrency": "./lib/lean/tool-concurrency.js",
     "./lean/usage-ledger": "./lib/lean/usage-ledger.js",
     "./token-ledger": "./lib/token-ledger/index.js",

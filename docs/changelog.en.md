@@ -1,6 +1,17 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.5).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 2.2.6).
+
+## 2.2.6 (2026-11-29)
+
+### Added
+
+- **Old tool-result downgrade**: new `lean-history-downgrade` plugin. On `agent/pre-step` (before history is finalized) it inspects the model-visible tool results and, once the number of un-downgraded ones strictly exceeds 32, downgrades them in one batch while always keeping the 6 most recent intact; error results and already-downgraded results are skipped. Rewrites go through `session.append` with `surfaceOp: replace`, so the original events stay in the log and remain replayable, paired with a `compaction/prune` record. The plugin is fail-safe end to end: the hook body is wrapped in try/catch, failures only warn once and never block a step; missing `surface` capabilities are skipped silently; nothing throws at construction; `DSH_LEAN_ROUTER_DOWNGRADE=0` disables it entirely.
+- **Why 32/6**: recomputed against the measured ~155k-token prefix per turn and the cache price gap, 16/6 amortizes to roughly 30k tokens saved per turn (19%) while 32/6 yields about 52k (34%), so 32/6 was chosen. A real Session test downgraded 33 of 39 results (each 12000 chars), saving 391,974 characters in one batch with surface length and order unchanged, and a second run changed nothing.
+
+### Tests
+
+- 23 new cases (9 pure-function, 14 plugin); the full suite is 263 tests, 262 passing, 0 failing, 1 skipped, with `verify` passing.
 
 ## 2.2.5 (2026-11-29)
 

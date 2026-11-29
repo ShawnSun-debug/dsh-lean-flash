@@ -26,9 +26,9 @@ function suffixBlock(text) {
   return out.join('\n');
 }
 
-test('frag-preset 是 preset 行唯一生效 owner：21 行并集、无重复、toolface 收尾', () => {
+test('frag-preset 是 preset 行唯一生效 owner：22 行并集、无重复、toolface 收尾', () => {
   const ids = frag.split(/\r?\n/).filter(l => /^      - id: /.test(l)).map(l => /^      - id: (.+)$/.exec(l)[1].trim());
-  assert.equal(ids.length, 21, '并集行数 = 覆写块 20 + toolface（2.0.0 移除 skill-lean-router；2.2.0 加 lean-usage-ledger；ptc-runtime 属宿主层，不进 preset）');
+  assert.equal(ids.length, 22, '并集行数 = 覆写块 21 + toolface（2.0.0 移除 skill-lean-router；2.2.0 加 lean-usage-ledger；2.2.5 加 lean-history-downgrade；ptc-runtime 属宿主层，不进 preset）');
   assert.equal(new Set(ids).size, ids.length, '无重复 id');
   assert.equal(ids[ids.length - 1], 'toolface', 'toolface 最后（遮蔽面与 preset 同行生效）');
   assert.ok(!ids.includes('ptc-runtime'), 'ptc-runtime 由宿主 dsh-base 挂载，放进 preset 会让整条 preset 激活失败（1.0.3 事故回归）');

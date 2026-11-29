@@ -1,6 +1,17 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.5）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.2.6）。
+
+## 2.2.6 (2026-11-29)
+
+### 新增
+
+- **旧工具结果降级**：新增 `lean-history-downgrade` 插件，在 `agent/pre-step`（历史定稿前）检查模型可见的工具结果——未降级条数严格超过 32 条时批量降级，最近 6 条永远保留原样，错误结果与已降级结果跳过。改写走 `session.append` 的 `surfaceOp: replace`，原始事件保留在日志里可重放，并配套写一条 `compaction/prune`。插件全链路失败安全：钩子体整体 try/catch，异常只 warn 一次、绝不阻断 step；缺少 `surface` 相关能力时静默跳过；构造期不抛任何异常；`DSH_LEAN_ROUTER_DOWNGRADE=0` 可整体关闭。
+- **为什么是 32/6**：按实测前缀约 155k token/轮与缓存价差重算，16/6 摊销后净省约 30k/轮（19%），32/6 约 52k/轮（34%），因此取 32/6。真实 Session 复测：39 条 × 12000 字符 → 选中并降级 33 条，本批省 391,974 字符，surface 长度与顺序不变，二次运行零变更。
+
+### 测试
+
+- 新增 23 项（纯函数 9 项、插件 14 项）；全量 263 项、262 通过、0 失败、1 skip，verify 全 PASS。
 
 ## 2.2.5 (2026-11-29)
 
