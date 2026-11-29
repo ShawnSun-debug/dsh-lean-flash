@@ -1,6 +1,19 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.3）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.4）。
+
+## 0.2.4 (2026-11-30)
+
+### 变更
+
+- **工具定义体积从 21,123 字符降到约 12,122（−42.6%）**，两个手段并用：
+  - **压缩描述**（`lib/toolface/desc-slim.js`）：`pwsh` 3495→1265、`subagent` 1972→949、`ask_user_question` 1419→663、`edit` 1151→565，另含 `present`/`list_agents`/`subagent_fork`/`update_goal` 共 8 个，六个主要工具合计降 55.7%。压缩时保留全部会导致误用的硬约束：PowerShell 与 cmd 的 `;`/`&&` 差异、Windows 沙箱只读模式下 `.NET` 静态调用与 `Add-Type` 不可用、`run_in_background` 用法，以及 `ask_user_question` 的「必须走工具提问」和「空 selected 即跳过、不得再问」语义。
+  - **遮蔽低频核心工具**：`update_goal`、`list_agents`、`present`、`subagent_fork` 不再出现在请求的工具列表里，但仍可经 `code_run` 的 `search` / `describe` 发现与调用。`subagent`、`ask_user_question`、`pwsh`、`edit`、`write`、`read`、`grep`、`glob` 不受影响。
+- 环境开关：`DSH_LEAN_ROUTER_DESC_SLIM=0` 关闭描述压缩，`DSH_LEAN_ROUTER_MASK_CORE=0` 放行被遮蔽的四个工具。两者都在调用时读取，可即时生效。
+
+### 测试
+
+- 新增 10 项（压缩后的体积与关键词保留、fail-safe 原样返回、两个开关、遮蔽名单、以及 `describe` 确实把精简文本交给下游）；全量 279 项、278 通过、0 失败、1 skip。
 
 ## 0.2.3 (2026-11-30)
 

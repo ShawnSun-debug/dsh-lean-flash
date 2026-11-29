@@ -1,6 +1,19 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.3).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.4).
+
+## 0.2.4 (2026-11-30)
+
+### Changed
+
+- **Tool-definition payload drops from 21,123 to about 12,122 characters (−42.6%)**, via two measures used together:
+  - **Description slimming** (`lib/toolface/desc-slim.js`): `pwsh` 3495→1265, `subagent` 1972→949, `ask_user_question` 1419→663, `edit` 1151→565, plus `present`/`list_agents`/`subagent_fork`/`update_goal` — eight tools in all, with the six main ones shrinking 55.7% combined. Every constraint that could cause misuse is preserved: the PowerShell-vs-cmd `;`/`&&` difference, `.NET` static calls and `Add-Type` being unavailable in the Windows read-only sandbox, `run_in_background` usage, and `ask_user_question`'s "questions must go through this tool" and "an empty `selected` means skipped — do not ask again" semantics.
+  - **Masking low-frequency core tools**: `update_goal`, `list_agents`, `present` and `subagent_fork` no longer appear in the request's tool list but remain discoverable and callable through `code_run`'s `search`/`describe`. `subagent`, `ask_user_question`, `pwsh`, `edit`, `write`, `read`, `grep` and `glob` are unaffected.
+- Environment switches: `DSH_LEAN_ROUTER_DESC_SLIM=0` disables description slimming and `DSH_LEAN_ROUTER_MASK_CORE=0` restores the four masked tools. Both are read at call time, so they take effect immediately.
+
+### Tests
+
+- 10 new cases (post-slim sizes and preserved keywords, fail-safe pass-through, both switches, the masked-name list, and `describe` genuinely handing the slimmed text downstream); the full suite is 279 tests, 278 passing, 0 failing, 1 skipped.
 
 ## 0.2.3 (2026-11-30)
 
