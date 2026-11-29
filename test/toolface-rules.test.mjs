@@ -160,7 +160,9 @@ test('the section keeps the model-critical contract after the prose trim', () =>
   assert.match(text, /is rejected by the harness/, 'the model-direct denial stays advertised');
   assert.match(text, /only callable from inside/, 'discovery tools stay program-only');
   assert.match(text, /Never guess a masked tool's name or arguments/, 'the search-first rule stays advertised');
-  assert.match(text, /hits\[0\]\.parameters/, 'the parameter lookup step stays in the example');
+  assert.match(text, /hits\[0\]\.name/, 'the describe step points at the matched name');
+  assert.match(text, /const \{ parameters \} = await tools\.code_tools_describe/, 'the full schema comes from describe');
+  assert.doesNotMatch(text, /ranked matches with full parameter schemas/, 'search no longer claims to return schemas');
 });
 
 test('buildCodemodeSectionText degrades cleanly with nothing hidden', () => {

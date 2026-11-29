@@ -11,9 +11,20 @@ const SCOPE_TAG = Symbol('dsh.scope');
 /** A fake three-layer registry: get(name) global, get(name, scope) adds the preset layer. */
 const LAYERS = {
   preset: ['pwsh', 'code_run', 'code_tools_list', 'code_tools_search', 'code_tools_describe', 'code_debug'],
-  global: ['mcp_probe', 'mcp__fake__get_ticker', 'load_workspace_dependencies'],
+  global: ['mcp_probe', 'mcp__fake__get_ticker', 'mcp__fake__open_anything', 'load_workspace_dependencies'],
   agent: ['spawn_teammate'],
 };
+/** Named parameters: search reports only the names, describe the whole schema. */
+const TICKER_PARAMETERS = {
+  type: 'object',
+  properties: {
+    symbol: { type: 'string', description: 'Ticker symbol, e.g. BTC-USDT.' },
+    market: { type: 'string', description: 'Market type, e.g. spot.' },
+  },
+  required: ['symbol'],
+};
+/** Free-form arguments: no `properties`, so search can only say `noParams`. */
+const FREE_FORM_PARAMETERS = { type: 'object', additionalProperties: true };
 const DEFINITIONS = new Map();
 for (const layer of Object.keys(LAYERS)) {
   for (const name of LAYERS[layer]) {
@@ -21,7 +32,11 @@ for (const layer of Object.keys(LAYERS)) {
       DEFINITIONS.set(name, {
         name,
         description: 'fixture tool ' + name,
-        parameters: { type: 'object', properties: {} },
+        parameters: name === 'mcp__fake__get_ticker'
+          ? TICKER_PARAMETERS
+          : name === 'mcp__fake__open_anything'
+            ? FREE_FORM_PARAMETERS
+            : { type: 'object', properties: {} },
         ...(name === 'pwsh' ? { isConcurrencySafe: () => true } : {}),
       });
     }
@@ -157,13 +172,39 @@ test('list supports a namespace filter', async () => {
   assert.ok(native.tools.some(r => r.name === 'pwsh'));
 });
 
-test('search returns full parameter schemas for ranked hits', async () => {
+test('search returns parameter names, never the full schema', async () => {
   const { tools, exec } = discoveryHarness({ scopeKey: true });
-  const out = await tools[1].execute({ query: 'ticker' }, exec);
+  const out = await tools[1].execute({ query: 'ticker', namespace: 'fake' }, exec);
   assert.equal(out.query, 'ticker');
   assert.equal(out.tools[0].name, 'mcp__fake__get_ticker');
-  assert.deepEqual(out.tools[0].parameters, { type: 'object', properties: {} });
+  assert.deepEqual(out.tools[0].params, ['symbol', 'market'], 'declaration order, names only');
+  assert.equal('parameters' in out.tools[0], false, 'the full parameter schema is not inlined');
+  assert.equal('output' in out.tools[0], false, 'nor the output schema');
   assert.ok(out.tools.length <= 8, 'default searchLimit caps the page');
+});
+
+test('search reports noParams for a tool that declares no properties', async () => {
+  const { tools, exec } = discoveryHarness({ scopeKey: true });
+  const out = await tools[1].execute({ query: 'open_anything', namespace: 'fake' }, exec);
+  const row = out.tools.find(r => r.name === 'mcp__fake__open_anything');
+  assert.equal(row.noParams, true);
+  assert.equal('params' in row, false, 'an empty list would read as "takes no arguments"');
+});
+
+test('describe still returns the complete parameter schema', async () => {
+  const { tools, exec } = discoveryHarness({ scopeKey: true });
+  const hit = await tools[2].execute({ name: 'mcp__fake__get_ticker' }, exec);
+  assert.deepEqual(hit.parameters, TICKER_PARAMETERS);
+  const free = await tools[2].execute({ name: 'mcp__fake__open_anything' }, exec);
+  assert.deepEqual(free.parameters, FREE_FORM_PARAMETERS, 'free-form schemas survive describe');
+});
+
+test('the search tool documents the describe follow-up', () => {
+  const { tools } = discoveryHarness({ scopeKey: true });
+  const doc = tools[1].description;
+  assert.match(doc, /parameter NAMES/);
+  assert.match(doc, /code_tools_describe/);
+  assert.doesNotMatch(doc, /WITH their full JSON parameter schemas/);
 });
 
 test('search validates its query argument', async () => {
@@ -206,7 +247,7 @@ test('the listing flags out-of-preset tools the same way the request masking doe
   const view = resolveScopeViewFromListing(out);
   assert.equal(typeof view, 'undefined', 'the listing itself is judged, not the view');
   const mcp = out.tools.filter(r => isMaskedName(r.name, normalizeConfig({}), { enabled: true, globalNames: new Set(LAYERS.global), presetNames: new Set(LAYERS.preset), agentNames: new Set([...LAYERS.global, ...LAYERS.preset, ...LAYERS.agent]) }));
-  assert.deepEqual(mcp.map(r => r.name).sort(), ['mcp__fake__get_ticker', 'mcp_probe', 'spawn_teammate', 'load_workspace_dependencies', 'code_tools_list', 'code_tools_search', 'code_tools_describe', 'code_debug'].sort().filter(n => isMasked(n, LAYERS)));
+  assert.deepEqual(mcp.map(r => r.name).sort(), ['mcp__fake__get_ticker', 'mcp__fake__open_anything', 'mcp_probe', 'spawn_teammate', 'load_workspace_dependencies', 'code_tools_list', 'code_tools_search', 'code_tools_describe', 'code_debug'].sort().filter(n => isMasked(n, LAYERS)));
 });
 
 function resolveScopeViewFromListing() { return undefined; }
