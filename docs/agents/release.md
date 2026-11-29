@@ -12,6 +12,12 @@
 - `npm pack --dry-run` / `npm publish` 把 notice 写到 stderr，PowerShell 会把它当错误并使退出码变成 1。用 `cmd /c "npm ... 2>&1"` 或只看 stdout 判断。
 - `npm publish` 返回成功后 registry 仍要约 90 秒才可见，立刻 `npm view` 会 404。不要把 404 当发布失败。
 - `npm.ps1` 在本机可能因 `npmNodeDir` 为空失败，一律用 `npm.cmd`。
+- 发版后升级本机 profile，一律用 `node scripts/install-profile.mjs <version>`。它会拉包、替换 `node_modules`、用 Node 写回清单版本并自检（无 BOM、可解析、版本一致）。**不要手工用 PowerShell 改 profile 清单**。
+- profile 的 `package.json` 一旦带 UTF-8 BOM，内核 `JSON.parse` 直接抛 `Unexpected token '', "{ "depe"... is not valid JSON`，desktop 配置档加载失败，所有会话起不来（对话界面表现为热重载后每个进行中的对话都报这句）。PowerShell 5.1 的 `Set-Content -Encoding utf8` / `Out-File -Encoding utf8` 会写 BOM；必须写时的安全写法：
+  - PowerShell：`[IO.File]::WriteAllText($p, $text, (New-Object System.Text.UTF8Encoding($false)))`
+  - Node：`writeFileSync(p, JSON.stringify(manifest, null, 2) + '\n')`
+  写完后必须复核：文件头 3 字节不得是 `EF BB BF`，且 `JSON.parse` 通过。
+- 不要在 DSH 运行中替换 profile 的 `node_modules`：文件监听会触发客户端插件热重载，正在进行的对话会重读缓存并报错。正确顺序是**先完全退出 DSH → 再装 → 再启动**。
 
 ## 版本号判断
 
