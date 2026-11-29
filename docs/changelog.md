@@ -1,6 +1,23 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.0.0）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 2.1.0）。
+
+## 2.1.0 (2026-11-29)
+
+### 新增
+
+- **独立 token 账本库** `lib/token-ledger/`：`createMemoryUsageAdapter`（按 session/turn/step/seq 去重排序、范围读取与订阅）、`captureRequestSnapshot`（只保留元数据与哈希，拒绝原始 prompt 与工具输出）、`createTokenReport`（真实 Usage 与归因分离，显式断言产出 `pass`/`successRate`/`reasons`）。
+- **live Usage adapter** `lib/token-ledger/live.js`：订阅宿主 `session/event`，只收带 `usage` 的 `assistant/message`；`hydrate` 用 `snapshotEvents` 半开区间补录；服务缺失、logger 异常与订阅失败均降级跳过，`dispose` 幂等。
+- **包导出** `./token-ledger` 与 `./token-ledger/live`。
+
+### 变更
+
+- **思考句式按 band 分流**：spec 带 `guideText` 末尾要求推理与回复第一句以 "We need …" 开头并先陈述缺口；react 带要求以 "I'm doing …" 开头并直接说明动作；weak 不加强制句式。`personaText`、`ROUTER_PROMPT` 与分片未改动。
+
+### 说明
+
+- 账本当前只做 durable Usage 回放，不重跑模型；live adapter 尚未挂载到预设，运行时不会自动采集。
+- 本机宿主 0.2.2-rc.5 无 costMeter 服务，历史记录不得以 cost-meter 聚合数据充当逐请求 Usage。
 
 ## 2.0.0 (2026-11-29)
 
