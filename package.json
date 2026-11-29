@@ -1,6 +1,6 @@
 {
   "name": "dsh-lean-router",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "lean 省 token × 思考链路由 × code_run 工具遮蔽的 DSH cordis 插件（单 bundle：预设）",
   "type": "module",
   "main": "lib/index.js",
