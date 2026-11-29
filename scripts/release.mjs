@@ -107,12 +107,13 @@ run('git', ['commit', '-m', 'chore(release): ' + version]);
 console.log('[release] 已提交版本号变更');
 
 console.log('[release] 发布到官方 registry');
-// npm 拒绝把 latest 隐式指回更低版本；显式声明 tag 才能切换版本线。
-// 平时不需要 --tag，保持 npm 的默认行为（latest）。
+// 始终显式声明 tag。npm 在「新版本低于历史最高版本」时会拒绝隐式 latest
+// （例如 2.2.x 之后切回 0.2.x 线，即使 latest 已经指向 0.2.3 也照样报错），
+// 显式传 --tag latest 才能让版本线正常推进。
 const tagIndex = argv.indexOf('--tag');
-const publishTag = tagIndex >= 0 ? argv[tagIndex + 1] : argv.includes('--allow-downgrade') ? 'latest' : undefined;
-if (tagIndex >= 0 && !publishTag) fail('--tag 后面必须跟 tag 名称');
-npm(publishTag ? ['publish', '--registry', REGISTRY, '--tag', publishTag] : ['publish', '--registry', REGISTRY]);
+const publishTag = tagIndex >= 0 ? argv[tagIndex + 1] : 'latest';
+if (!publishTag) fail('--tag 后面必须跟 tag 名称');
+npm(['publish', '--registry', REGISTRY, '--tag', publishTag]);
 
 console.log('[release] 等待 registry 可见（最长 5 分钟）');
 const deadline = Date.now() + VISIBILITY_TIMEOUT_MS;
