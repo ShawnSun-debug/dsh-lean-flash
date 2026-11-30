@@ -1,6 +1,21 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.9）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.10）。
+
+## 0.2.10 (2026-11-30)
+
+### 变更
+
+- **参数说明瘦身**。实测当前工具面 17 个工具共 14,741 字符：名称 135、`description` 5,516、`parameters` **9,090（61.7%）**——描述侧此前已削过，参数 schema 才是主体，于是新增 `SLIM_PARAMS` 覆盖表，对最大的两个工具压参数说明：`pwsh` −583 字符（命令示例、timeout、workdir、后台运行等说明压成一句）、`subagent` −477 字符（prompt 改为「完整自包含、不共享上下文」，provider/model 的依赖关系保留）。
+- 合计 **−1,060 字符**。覆盖表只替换 `properties` 里的 `description` 文本，`required`、属性集合、`enum`、`type` 一律不动，并新增两条测试守护这条边界（另含「没有 properties 时零改动」）。
+
+### 核实
+
+- OI-11 的两项疑点经实测判定**不成立**，不需要改代码：快照写盘是逐条同步调用（`usage-ledger.js:510`），文件修改时间与最后一条记录仅差数秒，不存在未落盘的尾巴；`dispose()` 中已调用 `adapter.dispose()`（:690）并释放 `trackerOff`（:694-695），监听器无泄漏。账本内共 23 个会话（含子代理会话），`totals` 因此混合了主/子代理流量——属已知口径，非缺陷。
+
+### 测试
+
+- 全量 300 项、299 通过、0 失败、1 skip；`build --check` 与 `doctor` 均通过。
 
 ## 0.2.9 (2026-11-30)
 

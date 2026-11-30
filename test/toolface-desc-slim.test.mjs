@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import {
   DESC_SLIM_ENV,
   SLIM_DESCRIPTIONS,
+  SLIM_PARAMS,
   isDescSlimEnabled,
   slimDefinition,
   slimDefinitions,
@@ -252,4 +253,55 @@ test('masked core tools are denied model-direct but still reachable from inside 
   });
   assert.equal(nested.results[0].result.isError, false, 'a program-nested call is allowed');
   assert.deepEqual(forwarded, ['present'], 'masking does not remove the capability');
+});
+
+test('参数说明覆盖只改文字：required / 属性集合 / enum / type 一律不变', () => {
+  const original = {
+    name: 'pwsh',
+    description: 'long description',
+    parameters: {
+      type: 'object',
+      required: ['command'],
+      properties: {
+        command: { type: 'string', description: 'The PowerShell command to execute.' },
+        sandbox_permissions: {
+          type: 'string',
+          enum: ['workspace-write', 'danger-full-access'],
+          description:
+            'The narrowest wider sandbox mode for a one-shot retry of the exact command or file operation the sandbox just denied; the retry asks the user for approval and the justification is required with it.',
+        },
+        timeoutMs: {
+          type: 'number',
+          description:
+            'Timeout in milliseconds. The executor applies its configured default and cap; on expiry the command moves to the background as a job instead of being killed.',
+        },
+      },
+    },
+  };
+
+  const slim = slimDefinition(original);
+
+  // 说明被换成表中的短文本
+  assert.equal(slim.parameters.properties.timeoutMs.description, SLIM_PARAMS.pwsh.timeoutMs);
+  assert.equal(slim.parameters.properties.sandbox_permissions.description, SLIM_PARAMS.pwsh.sandbox_permissions);
+  // 未列入覆盖表的参数原样保留
+  assert.equal(slim.parameters.properties.command.description, 'The PowerShell command to execute.');
+  // 结构逐项不变
+  assert.deepEqual(slim.parameters.required, original.parameters.required);
+  assert.deepEqual(slim.parameters.properties.sandbox_permissions.enum, ['workspace-write', 'danger-full-access']);
+  assert.equal(slim.parameters.properties.timeoutMs.type, 'number');
+  assert.deepEqual(Object.keys(slim.parameters.properties), Object.keys(original.parameters.properties));
+  // 输入不被修改
+  assert.match(original.parameters.properties.timeoutMs.description, /Timeout in milliseconds/);
+  // 且参数部分确实变短（描述字段本身另受 SLIM_DESCRIPTIONS 约束，不在本条断言范围）
+  assert.ok(JSON.stringify(slim.parameters).length < JSON.stringify(original.parameters).length);
+});
+
+test('参数覆盖对没有 properties 的定义失效为零改动', () => {
+  const noParams = { name: 'pwsh', description: 'd' };
+  assert.doesNotThrow(() => slimDefinition(noParams));
+  const weird = { name: 'pwsh', description: 'd', parameters: { type: 'object' } };
+  const out = slimDefinition(weird);
+  assert.equal(out.parameters.type, 'object', '结构原样');
+  assert.equal(out.parameters.properties, undefined, '不会凭空造出 properties');
 });

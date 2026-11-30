@@ -1,6 +1,21 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.9).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.10).
+
+## 0.2.10 (2026-11-30)
+
+### Changed
+
+- **Parameter descriptions were slimmed.** The current surface measures 14,741 characters across 17 tools: names 135, `description` 5,516 and `parameters` **9,090 (61.7%)**. Descriptions had already been trimmed, so the parameter schemas were the remaining body; a new `SLIM_PARAMS` table now trims the two largest tools — `pwsh` by 583 characters (command examples, timeout, workdir and background-running prose collapsed to a sentence) and `subagent` by 477 characters (prompt reframed as "complete and self-contained, shares no context", with the provider/model dependency kept).
+- **1,060 characters** in total. The table only replaces `description` text inside `properties`; `required`, the property set, `enum` and `type` are never touched, and two new tests guard that boundary (plus "zero change when there is no `properties`").
+
+### Verified
+
+- The two OI-11 suspicions were measured and do **not** hold, so no code change was needed: snapshot writes happen synchronously per record (`usage-ledger.js:510`) and the file's mtime trails the newest record by seconds, so there is no unflushed tail; `dispose()` already calls `adapter.dispose()` (:690) and releases `trackerOff` (:694-695), so no listener leaks. The ledger holds 23 sessions (subagent sessions included), which is why `totals` mixes main and subagent traffic — a known accounting detail, not a defect.
+
+### Tests
+
+- 300 tests, 299 passing, 0 failing, 1 skipped; `build --check` and `doctor` both pass.
 
 ## 0.2.9 (2026-11-30)
 
