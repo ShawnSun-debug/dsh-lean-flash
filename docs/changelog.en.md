@@ -1,6 +1,25 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.8).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.9).
+
+## 0.2.9 (2026-11-30)
+
+### Added
+
+- **The token ledger can finally answer "how much did this version save?"** Until now it only aggregated per session (`totals`) with no per-turn detail and no version dimension, so trimming a few hundred characters could only be judged by guesswork.
+  - `recent`: per-turn detail in a 200-entry ring buffer (`RECENT_CAP`), each entry carrying `at/session/turn/step/prompt/input/cacheRead/cacheWrite/output/reasoning/version`, with missing fields normalised to 0.
+  - `byVersion`: aggregates per package version — `records/prompt/input/cacheRead/cacheWrite/output/reasoning/avgPrompt/firstAt/lastAt`.
+- **Both persist across processes**: when writing the snapshot the existing file is used as a baseline — aggregates for versions other than the current one are preserved verbatim, while the current version is always recomputed from this process's memory. The two sources are mutually exclusive, so no record is counted twice; `recent` is continued from the baseline, de-duplicated by content, and capped at 200. A corrupt or legacy snapshot only warns once and starts from an empty baseline rather than blocking collection.
+- Every record now carries the package version (via the new `lib/token-ledger/package-version.js`, which avoids a `usage-ledger` ↔ `live` import cycle).
+
+### Measurements
+
+- A snapshot with 200 detail entries plus three version aggregates is 54.5 KiB; median write time **2.06 ms** over ten samples.
+
+### Tests
+
+- 12 new cases: ring cap and oldest-first eviction, `byVersion` arithmetic, field normalisation, unchanged legacy semantics, verbatim preservation of older versions, graceful degradation on corrupt or legacy snapshots, no double counting across restarts, and the upgrade scenario.
+- 298 tests, 297 passing, 0 failing, 1 skipped; `build --check` passes.
 
 ## 0.2.8 (2026-11-30)
 

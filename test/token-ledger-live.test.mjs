@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import { createLiveUsageAdapter } from 'dsh-lean-router/token-ledger/live';
 
+import { packageVersion } from '../lib/token-ledger/package-version.js';
+
 const BASE_USAGE = {
   inputTokens: 10,
   outputTokens: 3,
@@ -103,6 +105,8 @@ test('live adapter maps assistant/message usage into a Usage Record', () => {
     model: 'fixture-model',
     atMs: 1_700_000_000_007,
     usage: usage(),
+    // 每条记录自带当前包版本（跨进程 byVersion 聚合依赖它，缺省回退包版本的兜底不再被依赖）
+    version: packageVersion(),
   }]);
   assert.deepEqual(logger.warnings, []);
 });

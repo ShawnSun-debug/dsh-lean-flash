@@ -1,6 +1,25 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.8）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.9）。
+
+## 0.2.9 (2026-11-30)
+
+### 新增
+
+- **token 账本能回答「这一版到底省了多少」了**。此前只有按会话聚合的 `totals`，没有任何逐轮明细，也没有版本维度——削了几百字符到底有没有用，只能靠猜。
+  - `recent`：逐轮明细，200 条环形缓冲（`RECENT_CAP`），每条含 `at`/会话 id/`turn`/`step`/`prompt`/`input`/`cacheRead`/`cacheWrite`/`output`/`reasoning`/`version`，缺字段归一化为 0。
+  - `byVersion`：按包版本聚合 `records/prompt/input/cacheRead/cacheWrite/output/reasoning/avgPrompt/firstAt/lastAt`。
+- **两者都跨进程持久化**：写快照时以磁盘上已有快照为基线，非当前版本的聚合**逐字保留**，当前版本一律由本进程内存重算——两个来源互斥，同一条记录不可能既算旧基线又算当前版本；`recent` 从基线续接并按内容去重，合并后封顶 200。快照损坏或为老格式时只告警一次并从空基线开始，不阻断采集。
+- 每条记录带上包版本（抽出 `lib/token-ledger/package-version.js`，避免 `usage-ledger` 与 `live` 循环依赖）。
+
+### 实测
+
+- 200 条明细 + 3 个版本聚合的快照 54.5 KiB；单次写盘中位 **2.06 ms**（10 次取样）。
+
+### 测试
+
+- 新增 12 项：环形上限与丢最旧、`byVersion` 计算、字段归一化、老字段语义不变、旧版本聚合原样保留、损坏/老格式快照降级、重启不重复计数、升级场景。
+- 全量 298 项、297 通过、0 失败、1 skip；`build --check` 通过。
 
 ## 0.2.8 (2026-11-30)
 
