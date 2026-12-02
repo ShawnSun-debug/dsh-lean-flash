@@ -1,0 +1,1070 @@
+{
+  "snaps": [
+    {
+      "seq": 10,
+      "file": "snap-01-seq10.txt",
+      "len": 5801,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "react",
+      "rounds": null,
+      "memLen": 1278,
+      "ckpt": null
+    },
+    {
+      "seq": 30,
+      "file": "snap-02-seq30.txt",
+      "len": 6098,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "react",
+      "rounds": 1,
+      "memLen": 1278,
+      "ckpt": null
+    },
+    {
+      "seq": 129,
+      "file": "snap-03-seq129.txt",
+      "len": 2563,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 1,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 144,
+      "file": "snap-04-seq144.txt",
+      "len": 2747,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 2,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 635,
+      "file": "snap-05-seq635.txt",
+      "len": 3008,
+      "band": "hands-on production",
+      "diligence": "10",
+      "gate": "weak",
+      "rounds": 2,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 659,
+      "file": "snap-06-seq659.txt",
+      "len": 3113,
+      "band": "hands-on production",
+      "diligence": "10",
+      "gate": "weak",
+      "rounds": 3,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 705,
+      "file": "snap-07-seq705.txt",
+      "len": 2941,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 3,
+      "memLen": 1004,
+      "ckpt": null
+    },
+    {
+      "seq": 734,
+      "file": "snap-08-seq734.txt",
+      "len": 3134,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 4,
+      "memLen": 1004,
+      "ckpt": null
+    },
+    {
+      "seq": 821,
+      "file": "snap-09-seq821.txt",
+      "len": 3234,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 4,
+      "memLen": 1104,
+      "ckpt": null
+    },
+    {
+      "seq": 831,
+      "file": "snap-10-seq831.txt",
+      "len": 3440,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 4,
+      "memLen": 1310,
+      "ckpt": null
+    },
+    {
+      "seq": 840,
+      "file": "snap-11-seq840.txt",
+      "len": 3507,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 5,
+      "memLen": 1310,
+      "ckpt": null
+    },
+    {
+      "seq": 951,
+      "file": "snap-12-seq951.txt",
+      "len": 3541,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 5,
+      "memLen": 1344,
+      "ckpt": null
+    },
+    {
+      "seq": 960,
+      "file": "snap-13-seq960.txt",
+      "len": 3449,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 5,
+      "memLen": 1344,
+      "ckpt": null
+    },
+    {
+      "seq": 976,
+      "file": "snap-14-seq976.txt",
+      "len": 3126,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 5,
+      "memLen": 1021,
+      "ckpt": null
+    },
+    {
+      "seq": 986,
+      "file": "snap-15-seq986.txt",
+      "len": 3064,
+      "band": "hands-on production",
+      "diligence": null,
+      "gate": "weak",
+      "rounds": 5,
+      "memLen": 1021,
+      "ckpt": null
+    },
+    {
+      "seq": 1082,
+      "file": "snap-16-seq1082.txt",
+      "len": 3136,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1100,
+      "ckpt": null
+    },
+    {
+      "seq": 1099,
+      "file": "snap-17-seq1099.txt",
+      "len": 3151,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1100,
+      "ckpt": null
+    },
+    {
+      "seq": 1296,
+      "file": "snap-18-seq1296.txt",
+      "len": 2966,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 1306,
+      "file": "snap-19-seq1306.txt",
+      "len": 2873,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 1429,
+      "file": "snap-20-seq1429.txt",
+      "len": 2823,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 865,
+      "ckpt": null
+    },
+    {
+      "seq": 1457,
+      "file": "snap-21-seq1457.txt",
+      "len": 2873,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 1469,
+      "file": "snap-22-seq1469.txt",
+      "len": 2847,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 1521,
+      "file": "snap-23-seq1521.txt",
+      "len": 2605,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 3,
+      "memLen": 915,
+      "ckpt": null
+    },
+    {
+      "seq": 1547,
+      "file": "snap-24-seq1547.txt",
+      "len": 3071,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 3,
+      "memLen": 1381,
+      "ckpt": null
+    },
+    {
+      "seq": 1555,
+      "file": "snap-25-seq1555.txt",
+      "len": 3179,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 4,
+      "memLen": 1381,
+      "ckpt": null
+    },
+    {
+      "seq": 1588,
+      "file": "snap-26-seq1588.txt",
+      "len": 3589,
+      "band": "inspect-and-plan",
+      "diligence": "20",
+      "gate": null,
+      "rounds": 4,
+      "memLen": 1530,
+      "ckpt": null
+    },
+    {
+      "seq": 1600,
+      "file": "snap-27-seq1600.txt",
+      "len": 3677,
+      "band": "inspect-and-plan",
+      "diligence": "20",
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1530,
+      "ckpt": null
+    },
+    {
+      "seq": 1757,
+      "file": "snap-28-seq1757.txt",
+      "len": 3839,
+      "band": "inspect-and-plan",
+      "diligence": "20",
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1530,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 1966,
+      "file": "snap-29-seq1966.txt",
+      "len": 2927,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1041,
+      "ckpt": null
+    },
+    {
+      "seq": 1976,
+      "file": "snap-30-seq1976.txt",
+      "len": 2943,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": 5,
+      "memLen": 1041,
+      "ckpt": null
+    },
+    {
+      "seq": 2084,
+      "file": "snap-31-seq2084.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 2292,
+      "file": "snap-32-seq2292.txt",
+      "len": 1460,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 2670,
+      "file": "snap-33-seq2670.txt",
+      "len": 1622,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 2764,
+      "file": "snap-34-seq2764.txt",
+      "len": 1460,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 2899,
+      "file": "snap-35-seq2899.txt",
+      "len": 1375,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 3058,
+      "file": "snap-36-seq3058.txt",
+      "len": 1537,
+      "band": "inspect-and-plan",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 3181,
+      "file": "snap-37-seq3181.txt",
+      "len": 1636,
+      "band": "inspect-and-plan",
+      "diligence": "30",
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 3362,
+      "file": "snap-38-seq3362.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 3990,
+      "file": "snap-39-seq3990.txt",
+      "len": 1527,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 4062,
+      "file": "snap-40-seq4062.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 4254,
+      "file": "snap-41-seq4254.txt",
+      "len": 1527,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 4267,
+      "file": "snap-42-seq4267.txt",
+      "len": 1116,
+      "band": "(none)",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 4304,
+      "file": "snap-43-seq4304.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 4396,
+      "file": "snap-44-seq4396.txt",
+      "len": 954,
+      "band": "(none)",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 4500,
+      "file": "snap-45-seq4500.txt",
+      "len": 1116,
+      "band": "(none)",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 4522,
+      "file": "snap-46-seq4522.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 4863,
+      "file": "snap-47-seq4863.txt",
+      "len": 1527,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": "Task progress checkpoint: Save changes to the current goal’s"
+    },
+    {
+      "seq": 4938,
+      "file": "snap-48-seq4938.txt",
+      "len": 1365,
+      "band": "self-routed",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 5031,
+      "file": "snap-49-seq5031.txt",
+      "len": 954,
+      "band": "(none)",
+      "diligence": null,
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    },
+    {
+      "seq": 5085,
+      "file": "snap-50-seq5085.txt",
+      "len": 1626,
+      "band": "self-routed",
+      "diligence": "40",
+      "gate": null,
+      "rounds": null,
+      "memLen": 0,
+      "ckpt": null
+    }
+  ],
+  "rows": [
+    {
+      "i": 1,
+      "from": 10,
+      "to": 30,
+      "dLen": 297,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "HOST-static",
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 2,
+      "from": 30,
+      "to": 129,
+      "dLen": -3535,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory",
+        "OURS"
+      ]
+    },
+    {
+      "i": 3,
+      "from": 129,
+      "to": 144,
+      "dLen": 184,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 4,
+      "from": 144,
+      "to": 635,
+      "dLen": 261,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 5,
+      "from": 635,
+      "to": 659,
+      "dLen": 105,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 6,
+      "from": 659,
+      "to": 705,
+      "dLen": -172,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory",
+        "OURS"
+      ]
+    },
+    {
+      "i": 7,
+      "from": 705,
+      "to": 734,
+      "dLen": 193,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 8,
+      "from": 734,
+      "to": 821,
+      "dLen": 100,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 9,
+      "from": 821,
+      "to": 831,
+      "dLen": 206,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 10,
+      "from": 831,
+      "to": 840,
+      "dLen": 67,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 11,
+      "from": 840,
+      "to": 951,
+      "dLen": 34,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 12,
+      "from": 951,
+      "to": 960,
+      "dLen": -92,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 13,
+      "from": 960,
+      "to": 976,
+      "dLen": -323,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 14,
+      "from": 976,
+      "to": 986,
+      "dLen": -62,
+      "band": "hands-on production->hands-on production",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 15,
+      "from": 986,
+      "to": 1082,
+      "dLen": 72,
+      "band": "hands-on production->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory",
+        "OURS"
+      ]
+    },
+    {
+      "i": 16,
+      "from": 1082,
+      "to": 1099,
+      "dLen": 15,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 17,
+      "from": 1099,
+      "to": 1296,
+      "dLen": -185,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 18,
+      "from": 1296,
+      "to": 1306,
+      "dLen": -93,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 19,
+      "from": 1306,
+      "to": 1429,
+      "dLen": -50,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 20,
+      "from": 1429,
+      "to": 1457,
+      "dLen": 50,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 21,
+      "from": 1457,
+      "to": 1469,
+      "dLen": -26,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 22,
+      "from": 1469,
+      "to": 1521,
+      "dLen": -242,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 23,
+      "from": 1521,
+      "to": 1547,
+      "dLen": 466,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory"
+      ]
+    },
+    {
+      "i": 24,
+      "from": 1547,
+      "to": 1555,
+      "dLen": 108,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 25,
+      "from": 1555,
+      "to": 1588,
+      "dLen": 410,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory",
+        "OURS"
+      ]
+    },
+    {
+      "i": 26,
+      "from": 1588,
+      "to": 1600,
+      "dLen": 88,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 27,
+      "from": 1600,
+      "to": 1757,
+      "dLen": 162,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 28,
+      "from": 1757,
+      "to": 1966,
+      "dLen": -912,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-memory",
+        "CKPT?",
+        "OURS"
+      ]
+    },
+    {
+      "i": 29,
+      "from": 1966,
+      "to": 1976,
+      "dLen": 16,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "MNEME-shortctx"
+      ]
+    },
+    {
+      "i": 30,
+      "from": 1976,
+      "to": 2084,
+      "dLen": -1578,
+      "band": "inspect-and-plan->self-routed",
+      "srcs": [
+        "MNEME-settings",
+        "MNEME-shortctx",
+        "MNEME-memory",
+        "OURS"
+      ]
+    },
+    {
+      "i": 31,
+      "from": 2084,
+      "to": 2292,
+      "dLen": 95,
+      "band": "self-routed->inspect-and-plan",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 32,
+      "from": 2292,
+      "to": 2670,
+      "dLen": 162,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 33,
+      "from": 2670,
+      "to": 2764,
+      "dLen": -162,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 34,
+      "from": 2764,
+      "to": 2899,
+      "dLen": -85,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 35,
+      "from": 2899,
+      "to": 3058,
+      "dLen": 162,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 36,
+      "from": 3058,
+      "to": 3181,
+      "dLen": 99,
+      "band": "inspect-and-plan->inspect-and-plan",
+      "srcs": [
+        "CKPT?",
+        "OURS"
+      ]
+    },
+    {
+      "i": 37,
+      "from": 3181,
+      "to": 3362,
+      "dLen": -271,
+      "band": "inspect-and-plan->self-routed",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 38,
+      "from": 3362,
+      "to": 3990,
+      "dLen": 162,
+      "band": "self-routed->self-routed",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 39,
+      "from": 3990,
+      "to": 4062,
+      "dLen": -162,
+      "band": "self-routed->self-routed",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 40,
+      "from": 4062,
+      "to": 4254,
+      "dLen": 162,
+      "band": "self-routed->self-routed",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 41,
+      "from": 4254,
+      "to": 4267,
+      "dLen": -411,
+      "band": "self-routed->(none)",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 42,
+      "from": 4267,
+      "to": 4304,
+      "dLen": 249,
+      "band": "(none)->self-routed",
+      "srcs": [
+        "CKPT?",
+        "OURS"
+      ]
+    },
+    {
+      "i": 43,
+      "from": 4304,
+      "to": 4396,
+      "dLen": -411,
+      "band": "self-routed->(none)",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 44,
+      "from": 4396,
+      "to": 4500,
+      "dLen": 162,
+      "band": "(none)->(none)",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 45,
+      "from": 4500,
+      "to": 4522,
+      "dLen": 249,
+      "band": "(none)->self-routed",
+      "srcs": [
+        "CKPT?",
+        "OURS"
+      ]
+    },
+    {
+      "i": 46,
+      "from": 4522,
+      "to": 4863,
+      "dLen": 162,
+      "band": "self-routed->self-routed",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 47,
+      "from": 4863,
+      "to": 4938,
+      "dLen": -162,
+      "band": "self-routed->self-routed",
+      "srcs": [
+        "CKPT?"
+      ]
+    },
+    {
+      "i": 48,
+      "from": 4938,
+      "to": 5031,
+      "dLen": -411,
+      "band": "self-routed->(none)",
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 49,
+      "from": 5031,
+      "to": 5085,
+      "dLen": 672,
+      "band": "(none)->self-routed",
+      "srcs": [
+        "OURS"
+      ]
+    }
+  ],
+  "oursOnly": [
+    4,
+    31,
+    34,
+    37,
+    41,
+    43,
+    48,
+    49
+  ],
+  "liveOursOnly": 2
+}

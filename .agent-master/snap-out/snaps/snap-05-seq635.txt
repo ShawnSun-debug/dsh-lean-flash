@@ -1,0 +1,39 @@
+
+The following information describes your current session. It replaces earlier versions of this context, including any retained in conversation summaries.
+
+[用户设置] 来自 dsh-mneme 的用户画像与规则：
+- 规则：每一次问问题调用ask_user_question工具
+
+[短期上下文] 最近对话（共 2 轮）：
+Q: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code run的工具定义还是什么办法
+A: 我会把它当作一次“token 预算 vs 工具能力可见性”的架构推演，而不是直接删工具。先加载架构设计方法并检查现有 `.arch` 与 issue #1，再基于当前实测给你一个可决策的 A/B 权衡。
+
+Q: 继续
+A: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 token 账本与任务回放，`code_run` 的 description/schema 也没有真正裁剪；现有 8192/4096/1024 只是码点阈值，不能证明总 token 下降。下一步先把决策和候选机制写入架构图，再生成可视化候选报告。
+
+[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：
+- [decision] 2026-11-15 用户选择暂停 P0 goal（重要性 3）：用户在弹窗中选择了「暂停 goal（推荐）」选项，意图是停止自动轮、P0 保持 paused，之后说「继续」再 resume；但因非顶层人类轮，该选择未能实际生效。
+- [project] 2026-11-22 dsh-lean-router 仓库位置与仓库名（重要性 4）：dsh-lean-router 项目本地路径为 D:\Agent Workspace\dsh-lean-router，GitHub 仓库为 ShawnSun-debug/dsh-lean-router；任务地图是 issue #1，入口永远是地图 #1，新会话说“继续 wayfinder”或点名 #2 即可接续。
+- [decision] 2026-11-22 领域文档采用单上下文布局（重要性 3）：docs/agents/domain.md 规定单上下文布局：根 GLOSSARY.md + docs/adr/，仓库当前两者都不存在，缺失时静默继续、由 /domain-modeling 惰性创建；仅当仓库变成多包仓库时才改多上下文布局。
+- [decision] 2026-11-16 --cli 放在单实例守卫之前（重要性 4）：为避免 GUI 窗口开着时 `dsh` 被单实例守卫当成第二个实例抬到前台后退出，--cli 分支被放在单实例守卫之前；实测 GUI 运行期间 dist\dsh.cmd --version 仍返回 0.2.2-rc.3、exit=0，GUI 继续运行且 strays=0。
+- [decision] 2026-11-17 #3 重抓基线待用户定方向，暂用旧基线（重要性 4）：票 #3（重抓官方最新版截图基线 1296×828 @100%）卡住：官方客户端 pid 62112 正开着且窗口承载当前会话，助手没驱动它，问「我自己截/你来驱动/先不管」10 分钟未回，于是按先用旧基线跑闸门继续；不解决则 #7 追的是可能已漂移的目标。
+
+Current working directory: "D:\\Agent Workspace\\dsh-lean-router".
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are enabled in this session: operations that require approval may ask through the configured answerers; without an available answerer, the request fails closed.
+
+You are the root agent. Your name is "lead".
+
+To message other agents, use send_message({ agent: "<agent-name>", message: "..." }).
+Use list_agents({}) to find your collaborator agents and their names.
+
+Current DeepSeek Harness implementation checkout: "C:\\Users\\charl\\AppData\\Roaming\\dsh-tauri\\dependencies\\dsh\\deepseek-harness-pkg-windows.asar\\".
+
+Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:3080".
+
+Near-field guide (hands-on production): you are working a build task. Produce the next working increment now; verify by running it before claiming progress. Recall what you have already done in this session and continue from there; do not repeat completed steps. Converge on the deliverable; do not expand scope. Return to the task at hand whenever you notice drift.
+Diligence self-check (turn 10): before your next action, confirm you still hold the deliverable, the remaining steps, and the freshest evidence; re-derive whichever is unclear from this session, then continue with full attention. Do not repeat completed steps.
+Skill gate (band=weak):
+No skill clearly matches this task.

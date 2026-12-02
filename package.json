@@ -1,13 +1,12 @@
 {
-  "name": "dsh-lean-router",
-  "version": "0.2.10",
-  "description": "lean 省 token × 思考链路由 × code_run 工具遮蔽的 DSH cordis 插件（单 bundle：预设）",
+  "name": "dsh-lean-flash",
+  "version": "0.1.0",
+  "description": "lean 省 token × 精简上下文注入 × code_run 工具遮蔽的 DSH cordis 插件（单 bundle：预设）",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
     ".": "./lib/index.js",
     "./package.json": "./package.json",
-    "./router": "./lib/router.js",
     "./toolface": "./lib/toolface/index.js",
     "./lean/delivery-gate": "./lib/lean/delivery-gate.js",
     "./lean/history-downgrade": "./lib/lean/history-downgrade.js",
@@ -32,7 +31,7 @@
   "author": "ShawnSun-debug",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ShawnSun-Debug/dsh-lean-router.git"
+    "url": "git+https://github.com/ShawnSun-Debug/dsh-lean-flash.git"
   },
   "engines": {
     "dsh": ">=0.2.1-rc.5 <0.2.4-0"
@@ -52,7 +51,7 @@
     "dsh",
     "agent-preset",
     "lean",
-    "router",
+    "flash",
     "codemode"
   ],
   "dependencies": {

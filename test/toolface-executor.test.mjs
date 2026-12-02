@@ -179,7 +179,7 @@ test('missing dependency: the stub delegate raises the install hint on first cal
 test('missing dependency: loadNativeExecutorModule rejects instead of breaking the import', async () => {
   // Deterministic: point the lazy loader at a specifier that cannot resolve
   // (the real dependency is installed once node_modules exists).
-  await assert.rejects(() => loadNativeExecutorModule('dsh-lean-router/__missing_native_executor__'), (error) => {
+  await assert.rejects(() => loadNativeExecutorModule('dsh-lean-flash/__missing_native_executor__'), (error) => {
     assert.ok(error instanceof Error);
     return true;
   });
@@ -187,7 +187,7 @@ test('missing dependency: loadNativeExecutorModule rejects instead of breaking t
 
 test('the install-hint error carries the package name and the underlying cause', () => {
   const err = nativeDependencyMissingError(new Error('boom'));
-  assert.match(err.message, /dsh-lean-router\/toolface/);
+  assert.match(err.message, /dsh-lean-flash\/toolface/);
   assert.match(err.message, /@deepseek-ai\/dsh-tool-executor-native/);
   assert.match(err.message, /boom/);
 });

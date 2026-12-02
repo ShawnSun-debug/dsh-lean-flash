@@ -1,15 +1,14 @@
-# dsh-lean-router frag-preset.patch.yml - master 集成产物（票 03/04/05/06 preset 行收敛）
+# dsh-lean-flash frag-preset.patch.yml - master 集成产物（票 03/04/05/06 preset 行收敛）
 # 唯一生效 owner：cordis patch 键级整体替换 + 本片在 FRAGMENTS 最后 → apply 时以本片为准。
 # frag-lean / frag-toolface 的同 id 覆写保留原文件（其自测不动），apply 时被本片覆盖。
-# persona suffix = LEAN_PERSONA_SUFFIX（lean 13 纪律 + 3 软门 + 自检钩）拼接 ROUTER_PROMPT（首轮 [router] 分类指令），
-# 由 lib/lean/persona-text.js 与 lib/router.js 同源生成；改动模块后重跑本脚本 + npm run build 即同步。
-# v1 裁定（master）：三带 persona 不常驻 suffix，走 pre-step 近场引导分流；balance 预设行 v1 不拼路由指令（见票 08）。
-- id: preset-lean-router
+# persona suffix = LEAN_PERSONA_SUFFIX（lean 13 纪律 + 3 软门 + 自检钩），
+# 由 lib/lean/persona-text.js 同源生成；改动模块后重跑本脚本 + npm run build 即同步。
+- id: preset-lean-flash
   name: '@deepseek-ai/dsh-agent-preset'
   config:
-    id: lean-router
-    name: Lean router
-    description: "lean 省 token × 思考链路由 × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
+    id: lean-flash
+    name: Lean flash
+    description: "lean 省 token × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
       - id: persona
@@ -71,12 +70,6 @@
 
             SELF-CHECK HOOKS (questions answered to yourself; speak up only when a check fails)
             - Close-the-book: could I redo the last step with the AI closed? If I would have to look it up, fetch it from the source of truth now instead of trusting recall.
-
-            Routing: before acting on any new task, classify it - (build) create something new end-to-end, or (fix) diagnose and repair something broken - then adopt the matching style: build -> hands-on production; fix -> inspect-and-plan.
-            The first real user message of the session may carry an explicit directive like [router] band=spec|react|weak|auto task=<one line>; treat it as the routing decision for the session.
-            Recall what you have already done in this session and continue from there; do not repeat completed steps.
-            Converge on the deliverable; do not expand scope.
-            Return to the task at hand whenever you notice drift.
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -136,13 +129,13 @@
           toolResultPruner: true
         config:
           # FLASH TUNING（上游注释原文）：该路由声明 1,000,000 窗口，dsh 默认 0.8 要到 800k 才压缩。
-          # 本预设取 0.25（250k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
+          # 本预设取 0.33（330k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
           # 的上下文峰值中位 20k、p90 34k、最大 126k —— 250k 从未触发，这颗旋钮目前是
           # 安全网而不是降本手段；真正压上下文的是 tool-result-pruner。
           - id: compaction-basic
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
-              thresholdRatio: 0.25
+              thresholdRatio: 0.33
               retainTokens: 20000
               compactionRetries: 1
               auto: true
@@ -230,21 +223,21 @@
       # live Usage 账本：订阅 session/event 采集带 usage 的 assistant/message，注册 /token-report 命令。
       # 必须留在 preset 的 plugins 内（与 command-goal 同层）才拿得到 ctx.commands；实现 = lib/lean/usage-ledger.js。
       - id: lean-usage-ledger
-        name: 'dsh-lean-router/lean/usage-ledger'
+        name: 'dsh-lean-flash/lean/usage-ledger'
         config:
           enabled: true
       # 旧工具结果降级：agent/pre-step（waterfall，历史定稿前）把未降级 tool/result 攒到 >32 条时
-      # 批量换成一行占位符，最近 6 条永远保留原样；DSH_LEAN_ROUTER_DOWNGRADE=0 可关。
+      # 批量换成一行占位符，最近 6 条永远保留原样；DSH_LEAN_FLASH_DOWNGRADE=0 可关。
       # 失败安全：钩子体全包 try/catch，异常只 warn 一次、绝不阻断 step；实现 = lib/lean/history-downgrade.js。
       - id: lean-history-downgrade
-        name: 'dsh-lean-router/lean/history-downgrade'
+        name: 'dsh-lean-flash/lean/history-downgrade'
         config:
           enabled: true
 
-# ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
+# ============ 新增行：preset-lean-flash-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 
       - id: toolface
-        name: 'dsh-lean-router/toolface'
+        name: 'dsh-lean-flash/toolface'
         config:
           # 与上游 dsh-codemode 0.3.x 的 codemode 行同形（默认值显式写出）
           # 遮蔽名前缀：MCP 工具名 mcp__server__tool

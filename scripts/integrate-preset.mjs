@@ -1,12 +1,11 @@
 // scripts/integrate-preset.mjs - master 集成：生成 frag-preset.patch.yml（preset 行并集快照，最后声明者生效）
 // 裁定依据：cordis patch 对 preset 行是键级整体替换，frag-lean 与 frag-toolface 的同 id 裸覆写会互相清场；
 // 本片把 base 12 行 + lean 层行（frag-lean 覆写块）+ toolface 行（frag-toolface）收敛为并集，排在 FRAGMENTS 最后。
-// persona suffix 由 lib/lean/persona-text.js 与 lib/router.js 同源生成（改模块后重跑本脚本 + npm run build 即同步）。
+// persona suffix 由 lib/lean/persona-text.js 同源生成（改模块后重跑本脚本 + npm run build 即同步）。
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LEAN_PERSONA_SUFFIX, ROUTER_SLOT_COMMENT } from '../lib/lean/persona-text.js';
-import { ROUTER_PROMPT } from '../lib/router.js';
+import { LEAN_PERSONA_SUFFIX } from '../lib/lean/persona-text.js';
 
 const ROOT = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
 
@@ -33,8 +32,8 @@ function rowsOf(blockLines) {
 
 // 1) frag-lean 的 preset 覆写块（wrapper + 行）
 const leanTop = topLevelSlices(readFileSync(join(ROOT, 'presets/base/frag-lean.patch.yml'), 'utf8'));
-const ov = leanTop.slices.find(s => /^- id: preset-lean-router$/.test(s.head));
-if (!ov) throw new Error('frag-lean 未找到 preset-lean-router 覆写块');
+const ov = leanTop.slices.find(s => /^- id: preset-lean-flash$/.test(s.head));
+if (!ov) throw new Error('frag-lean 未找到 preset-lean-flash 覆写块');
 const ovLines = leanTop.ls.slice(ov.start, ov.end);
 const pluginsIdx = ovLines.findIndex(l => /^    plugins:\s*$/.test(l));
 if (pluginsIdx < 0) throw new Error('覆写块未找到 plugins: 行');
@@ -43,17 +42,15 @@ const ovRows = rowsOf(ovLines);
 
 // 2) frag-toolface 的 toolface 行
 const tfTop = topLevelSlices(readFileSync(join(ROOT, 'presets/base/frag-toolface.patch.yml'), 'utf8'));
-const tfOv = tfTop.slices.find(s => /^- id: preset-lean-router$/.test(s.head));
+const tfOv = tfTop.slices.find(s => /^- id: preset-lean-flash$/.test(s.head));
 if (!tfOv) throw new Error('frag-toolface 未找到 preset 行块');
 const tfRow = rowsOf(leanTop.ls.slice(0, 0).concat(leanTop.ls.slice(0, 0))).length === 0 ? null : null;
 const tfRowsAll = rowsOf(tfTop.ls.slice(tfOv.start, tfOv.end));
 const toolfaceRow = tfRowsAll.find(r => r.id === 'toolface');
 if (!toolfaceRow) throw new Error('frag-toolface 未找到 toolface 行');
 
-// 3) persona suffix 同源组合
-if (!LEAN_PERSONA_SUFFIX.includes(ROUTER_SLOT_COMMENT)) throw new Error('LEAN_PERSONA_SUFFIX 缺 ROUTER_SLOT_COMMENT 占位');
-const routerText = Array.isArray(ROUTER_PROMPT) ? ROUTER_PROMPT.join('\n') : String(ROUTER_PROMPT);
-const composed = LEAN_PERSONA_SUFFIX.split(ROUTER_SLOT_COMMENT).join(routerText);
+// 3) persona suffix 同源
+const composed = LEAN_PERSONA_SUFFIX;
 
 // 4) 替换 persona 行 suffix 块（prefix 等其余键逐字保留）
 const personaRow = ovRows.find(r => r.id === 'persona');
@@ -70,23 +67,22 @@ const newPersona = pr.slice(0, sufIdx + 1).concat(composed.split('\n').map(l => 
 // 5) 并集 = 覆写块全部行（persona 换 composed）+ toolface 行收尾
 // 不挂 ptc-runtime（1.0.3 实测修正）：官方已在宿主层 dsh-base/cordis.patch.yml L407-408 挂过
 // 这个服务插件；preset 是独立 scope，再挂一次会激活失败，导致整条 preset 不注册
-// （现象：lean-router 从预设列表整体消失，只剩 balance）。code_run 的 transport 依赖的
+// （现象：lean-flash 从预设列表整体消失，只剩 balance）。code_run 的 transport 依赖的
 // ctx.get('ptcRuntime') 会向宿主层查找，preset 内无需重复声明。
 const unionRows = ovRows.map(r => (r.id === 'persona' ? { id: 'persona', text: newPersona } : r)).concat([toolfaceRow]);
 const ids = unionRows.map(r => r.id);
 if (new Set(ids).size !== ids.length) throw new Error('并集行 id 重复: ' + ids.join(','));
 if (ids[ids.length - 1] !== 'toolface') throw new Error('toolface 行必须收尾');
-const leanExtra = ids.filter(x => !['persona', 'agent-instructions', 'tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search', 'tool-jobs', 'skill-filesystem', 'skill-lean-router', 'tool-skill', 'command-goal', 'tool-goal', 'toolface'].includes(x));
+const leanExtra = ids.filter(x => !['persona', 'agent-instructions', 'tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search', 'tool-jobs', 'skill-filesystem', 'skill-lean-flash', 'tool-skill', 'command-goal', 'tool-goal', 'toolface'].includes(x));
 console.log('[integrate] rows=' + ids.length + ' leanExtra=' + leanExtra.join(','));
 
 // 6) 写 frag-preset.patch.yml
 const header = [
-  '# dsh-lean-router frag-preset.patch.yml - master 集成产物（票 03/04/05/06 preset 行收敛）',
+  '# dsh-lean-flash frag-preset.patch.yml - master 集成产物（票 03/04/05/06 preset 行收敛）',
   '# 唯一生效 owner：cordis patch 键级整体替换 + 本片在 FRAGMENTS 最后 → apply 时以本片为准。',
   '# frag-lean / frag-toolface 的同 id 覆写保留原文件（其自测不动），apply 时被本片覆盖。',
-  '# persona suffix = LEAN_PERSONA_SUFFIX（lean 13 纪律 + 3 软门 + 自检钩）拼接 ROUTER_PROMPT（首轮 [router] 分类指令），',
-  '# 由 lib/lean/persona-text.js 与 lib/router.js 同源生成；改动模块后重跑本脚本 + npm run build 即同步。',
-  '# v1 裁定（master）：三带 persona 不常驻 suffix，走 pre-step 近场引导分流；balance 预设行 v1 不拼路由指令（见票 08）。',
+  '# persona suffix = LEAN_PERSONA_SUFFIX（lean 13 纪律 + 3 软门 + 自检钩），',
+  '# 由 lib/lean/persona-text.js 同源生成；改动模块后重跑本脚本 + npm run build 即同步。',
 ].join('\n');
 const out = header + '\n' + wrapper.join('\n') + '\n' + unionRows.map(r => r.text.join('\n')).join('\n') + '\n';
 writeFileSync(join(ROOT, 'presets/base/frag-preset.patch.yml'), out, 'utf8');
@@ -95,8 +91,8 @@ console.log('[integrate] frag-preset.patch.yml bytes=' + Buffer.byteLength(out))
 // 7) build-bundle.mjs 的 FRAGMENTS 追加本片（保持最后）
 const bbPath = join(ROOT, 'scripts/build-bundle.mjs');
 const bb = readFileSync(bbPath, 'utf8');
-const fromFrag = 'const FRAGMENTS = ["frag-lean.patch.yml", "frag-toolface.patch.yml", "frag-router.patch.yml"];';
-const toFrag = 'const FRAGMENTS = ["frag-lean.patch.yml", "frag-toolface.patch.yml", "frag-router.patch.yml", "frag-preset.patch.yml"];';
+const fromFrag = 'const FRAGMENTS = ["frag-lean.patch.yml", "frag-toolface.patch.yml"];';
+const toFrag = 'const FRAGMENTS = ["frag-lean.patch.yml", "frag-toolface.patch.yml", "frag-preset.patch.yml"];';
 if (bb.includes(toFrag)) {
   console.log('[integrate] FRAGMENTS already includes frag-preset (skip, idempotent)');
 } else if (bb.includes(fromFrag)) {

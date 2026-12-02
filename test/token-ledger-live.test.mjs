@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createLiveUsageAdapter } from 'dsh-lean-router/token-ledger/live';
+import { createLiveUsageAdapter } from 'dsh-lean-flash/token-ledger/live';
 
 import { packageVersion } from '../lib/token-ledger/package-version.js';
 

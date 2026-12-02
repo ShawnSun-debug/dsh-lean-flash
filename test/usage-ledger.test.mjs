@@ -5,9 +5,9 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
-import { apply, __internals } from 'dsh-lean-router/lean/usage-ledger';
+import { apply, __internals } from 'dsh-lean-flash/lean/usage-ledger';
 
-// 快照默认落在 <DSH_HOME>/storages/lean-router/：把 DSH_HOME 指到临时目录，
+// 快照默认落在 <DSH_HOME>/storages/lean-flash/：把 DSH_HOME 指到临时目录，
 // 免得测试往真实 home 写文件（node --test 每个测试文件独立进程，互不影响）。
 const TEST_HOME = mkdtempSync(join(tmpdir(), 'dsh-usage-ledger-home-'));
 process.env.DSH_HOME = TEST_HOME;
@@ -96,7 +96,7 @@ function invocation(sessionId, rawInput = '') {
 function tempSnapshotPath(t) {
   const dir = mkdtempSync(join(tmpdir(), 'dsh-usage-ledger-snapshot-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  return join(dir, 'storages', 'lean-router', 'token-report.json');
+  return join(dir, 'storages', 'lean-flash', 'token-report.json');
 }
 
 function readSnapshot(file) {
@@ -226,19 +226,19 @@ test('宿主 dispose 后卸载适配器与跟踪订阅，重复卸载幂等', ()
   assert.doesNotThrow(() => ctx.emit('dispose'));
 });
 
-test('默认快照路径落在 <DSH_HOME>/storages/lean-router/token-report.json', () => {
+test('默认快照路径落在 <DSH_HOME>/storages/lean-flash/token-report.json', () => {
   assert.equal(
     __internals.resolveSnapshotPath(undefined),
-    join(TEST_HOME, 'storages', 'lean-router', 'token-report.json'),
+    join(TEST_HOME, 'storages', 'lean-flash', 'token-report.json'),
   );
-  assert.equal(__internals.resolveSnapshotPath('  '), join(TEST_HOME, 'storages', 'lean-router', 'token-report.json'));
+  assert.equal(__internals.resolveSnapshotPath('  '), join(TEST_HOME, 'storages', 'lean-flash', 'token-report.json'));
   assert.equal(__internals.resolveSnapshotPath('relative/report.json'), resolve('relative/report.json'));
   assert.deepEqual(
     __internals.resolveConfig(undefined),
     {
       enabled: true,
       snapshot: true,
-      snapshotPath: join(TEST_HOME, 'storages', 'lean-router', 'token-report.json'),
+      snapshotPath: join(TEST_HOME, 'storages', 'lean-flash', 'token-report.json'),
     },
   );
   const customPath = join(TEST_HOME, 'custom-report.json');

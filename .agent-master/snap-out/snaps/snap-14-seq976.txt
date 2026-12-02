@@ -1,0 +1,47 @@
+
+The following information describes your current session. It replaces earlier versions of this context, including any retained in conversation summaries.
+
+[用户设置] 来自 dsh-mneme 的用户画像与规则：
+- 规则：每一次问问题调用ask_user_question工具
+
+[短期上下文] 最近对话（共 5 轮）：
+Q: 继续
+A: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 token 账本与任务回放，`code_run` 的 description/schema 也没有真正裁剪；现有 8192/4096/1024 只是码点阈值，不能证明总 token 下降。下一步先把决策和候选机制写入架构图，再生成可视化候选报告。
+
+Q: 继续
+A: 修复提交 `70459aa` 已返回，相关测试 10/10、完整套件 166 通过/1 跳过。我先核对新提交是否覆盖全部审查点，再跑一次合并验收；通过后更新架构节点快照并给你最终交付摘要。
+
+Q: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考
+A: 我把这条需求理解为“思考风格约束”：让 lean router 输出以 `we need…` 或 `I'm doing…` 组织的推理与行动叙述，落点会在 persona 或近场引导文本。先看现有架构图和 router 文本结构，再给你一个可决策的句式权重衡。
+
+Q: 下一步是什么
+A: 下一步取决于你想先“把账做实”还是先“拿到可测的节省”。我先确认未决项和分支状态，再给你两条路线的对比。
+
+Q: 合并吧
+A: 把 `feat/live-usage-adapter` 合入 `main`，并在合并后跑一次全量测试与 `verify`，确认 181 项基线没有回退。
+
+[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：
+- [decision] 2026-11-17 停用图片 OCR 生成 PDF 的路径（重要性 4）：用户说「没事了有pdf」，因此从图片 OCR 生成 PDF 的路径停止，助手不再处理那批已上传的 PNG 图片。
+- [decision] 2026-11-16 每轮活动摘要行的实现方式（重要性 4）：活动摘要行不用写死文案：TranscriptItem::Tool 增加 turn 字段，turn/end 时把该轮工具名去重归类，code/script→运行了代码、pwsh/bash/shell→执行了命令、image→已读取图片、grep/glob→已检索文件、read/write/edit→已读写文件，按官方顺序用「，」连接，并在前面配手绘的 Hash 字形（两竖两横）。
+- [pitfall] 2026-11-17 上传大小上限必须走模块级全局 _MAX_DOCX_UPLOAD_BYTES（重要性 4）：新的共享上传读取器必须用 read_upload_bytes(..., max_bytes=_MAX_DOCX_UPLOAD_BYTES) 这个模块级全局，因为既有 DOCX 测试 monkeypatch 该全局；第一版没走全局导致 test_import_docx_rejects_oversized_upload 立即变红。
+- [pitfall] 2026-11-29 PowerShell 下用 npm.cmd 而非 npm.ps1（重要性 3）：在 dsh-lean-router 的 PowerShell 环境跑测试要用 npm.cmd，npm.ps1 可能因 npmNodeDir 为空失败；Node 26 的 npm 测试汇总行用 ℹ 前缀，用 Select-String 筛 '^#' 拿不到计数。
+- [pitfall] 2026-11-29 Windows npm.ps1 包装器故障（重要性 4）：在 PowerShell 中执行 npm test 时，C:\Users\charl\AppData\Local\deepseek-harness\bin\npm.ps1:69 因 npmNodeDir 为空导致 Join-Path 报错并在测试启动前退出；改用 npm.cmd test 可执行同一测试脚本。
+
+Current working directory: "D:\\Agent Workspace\\dsh-lean-router".
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are enabled in this session: operations that require approval may ask through the configured answerers; without an available answerer, the request fails closed.
+
+You are the root agent. Your name is "lead".
+
+To message other agents, use send_message({ agent: "<agent-name>", message: "..." }).
+Use list_agents({}) to find your collaborator agents and their names.
+
+Current DeepSeek Harness implementation checkout: "C:\\Users\\charl\\AppData\\Roaming\\dsh-tauri\\dependencies\\dsh\\deepseek-harness-pkg-windows.asar\\".
+
+Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:3080".
+
+Near-field guide (hands-on production): you are working a build task. Produce the next working increment now; verify by running it before claiming progress. Recall what you have already done in this session and continue from there; do not repeat completed steps. Converge on the deliverable; do not expand scope. Return to the task at hand whenever you notice drift.
+Skill gate (band=weak):
+No skill clearly matches this task.

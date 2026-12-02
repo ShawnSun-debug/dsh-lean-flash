@@ -1,0 +1,615 @@
+{
+  "share": [
+    [
+      "HOST-HEAD",
+      7554
+    ],
+    [
+      "MNEME(其他插件)",
+      35574
+    ],
+    [
+      "OTHER",
+      39250
+    ],
+    [
+      "OURS",
+      27705
+    ],
+    [
+      "SHORTCTX(其他插件)",
+      14248
+    ],
+    [
+      "TIMELINE(?)",
+      1280
+    ]
+  ],
+  "rows": [
+    {
+      "i": 1,
+      "fromSeq": 10,
+      "toSeq": 30,
+      "lenA": 5801,
+      "lenB": 6098,
+      "srcs": [
+        "HOST-HEAD",
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 2,
+      "fromSeq": 30,
+      "toSeq": 129,
+      "lenA": 6098,
+      "lenB": 2563,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS"
+      ]
+    },
+    {
+      "i": 3,
+      "fromSeq": 129,
+      "toSeq": 144,
+      "lenA": 2563,
+      "lenB": 2747,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 4,
+      "fromSeq": 144,
+      "toSeq": 635,
+      "lenA": 2747,
+      "lenB": 3008,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 5,
+      "fromSeq": 635,
+      "toSeq": 659,
+      "lenA": 3008,
+      "lenB": 3113,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 6,
+      "fromSeq": 659,
+      "toSeq": 705,
+      "lenA": 3113,
+      "lenB": 2941,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS"
+      ]
+    },
+    {
+      "i": 7,
+      "fromSeq": 705,
+      "toSeq": 734,
+      "lenA": 2941,
+      "lenB": 3134,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 8,
+      "fromSeq": 734,
+      "toSeq": 821,
+      "lenA": 3134,
+      "lenB": 3234,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 9,
+      "fromSeq": 821,
+      "toSeq": 831,
+      "lenA": 3234,
+      "lenB": 3440,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 10,
+      "fromSeq": 831,
+      "toSeq": 840,
+      "lenA": 3440,
+      "lenB": 3507,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 11,
+      "fromSeq": 840,
+      "toSeq": 951,
+      "lenA": 3507,
+      "lenB": 3541,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 12,
+      "fromSeq": 951,
+      "toSeq": 960,
+      "lenA": 3541,
+      "lenB": 3449,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 13,
+      "fromSeq": 960,
+      "toSeq": 976,
+      "lenA": 3449,
+      "lenB": 3126,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 14,
+      "fromSeq": 976,
+      "toSeq": 986,
+      "lenA": 3126,
+      "lenB": 3064,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 15,
+      "fromSeq": 986,
+      "toSeq": 1082,
+      "lenA": 3064,
+      "lenB": 3136,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS"
+      ]
+    },
+    {
+      "i": 16,
+      "fromSeq": 1082,
+      "toSeq": 1099,
+      "lenA": 3136,
+      "lenB": 3151,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 17,
+      "fromSeq": 1099,
+      "toSeq": 1296,
+      "lenA": 3151,
+      "lenB": 2966,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 18,
+      "fromSeq": 1296,
+      "toSeq": 1306,
+      "lenA": 2966,
+      "lenB": 2873,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 19,
+      "fromSeq": 1306,
+      "toSeq": 1429,
+      "lenA": 2873,
+      "lenB": 2823,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 20,
+      "fromSeq": 1429,
+      "toSeq": 1457,
+      "lenA": 2823,
+      "lenB": 2873,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 21,
+      "fromSeq": 1457,
+      "toSeq": 1469,
+      "lenA": 2873,
+      "lenB": 2847,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 22,
+      "fromSeq": 1469,
+      "toSeq": 1521,
+      "lenA": 2847,
+      "lenB": 2605,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 23,
+      "fromSeq": 1521,
+      "toSeq": 1547,
+      "lenA": 2605,
+      "lenB": 3071,
+      "srcs": [
+        "MNEME(其他插件)"
+      ]
+    },
+    {
+      "i": 24,
+      "fromSeq": 1547,
+      "toSeq": 1555,
+      "lenA": 3071,
+      "lenB": 3179,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 25,
+      "fromSeq": 1555,
+      "toSeq": 1588,
+      "lenA": 3179,
+      "lenB": 3589,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS"
+      ]
+    },
+    {
+      "i": 26,
+      "fromSeq": 1588,
+      "toSeq": 1600,
+      "lenA": 3589,
+      "lenB": 3677,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 27,
+      "fromSeq": 1600,
+      "toSeq": 1757,
+      "lenA": 3677,
+      "lenB": 3839,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 28,
+      "fromSeq": 1757,
+      "toSeq": 1966,
+      "lenA": 3839,
+      "lenB": 2927,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS",
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 29,
+      "fromSeq": 1966,
+      "toSeq": 1976,
+      "lenA": 2927,
+      "lenB": 2943,
+      "srcs": [
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 30,
+      "fromSeq": 1976,
+      "toSeq": 2084,
+      "lenA": 2943,
+      "lenB": 1365,
+      "srcs": [
+        "MNEME(其他插件)",
+        "OURS",
+        "SHORTCTX(其他插件)"
+      ]
+    },
+    {
+      "i": 31,
+      "fromSeq": 2084,
+      "toSeq": 2292,
+      "lenA": 1365,
+      "lenB": 1460,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 32,
+      "fromSeq": 2292,
+      "toSeq": 2670,
+      "lenA": 1460,
+      "lenB": 1622,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 33,
+      "fromSeq": 2670,
+      "toSeq": 2764,
+      "lenA": 1622,
+      "lenB": 1460,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 34,
+      "fromSeq": 2764,
+      "toSeq": 2899,
+      "lenA": 1460,
+      "lenB": 1375,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 35,
+      "fromSeq": 2899,
+      "toSeq": 3058,
+      "lenA": 1375,
+      "lenB": 1537,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 36,
+      "fromSeq": 3058,
+      "toSeq": 3181,
+      "lenA": 1537,
+      "lenB": 1636,
+      "srcs": [
+        "OURS",
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 37,
+      "fromSeq": 3181,
+      "toSeq": 3362,
+      "lenA": 1636,
+      "lenB": 1365,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 38,
+      "fromSeq": 3362,
+      "toSeq": 3990,
+      "lenA": 1365,
+      "lenB": 1527,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 39,
+      "fromSeq": 3990,
+      "toSeq": 4062,
+      "lenA": 1527,
+      "lenB": 1365,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 40,
+      "fromSeq": 4062,
+      "toSeq": 4254,
+      "lenA": 1365,
+      "lenB": 1527,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 41,
+      "fromSeq": 4254,
+      "toSeq": 4267,
+      "lenA": 1527,
+      "lenB": 1116,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 42,
+      "fromSeq": 4267,
+      "toSeq": 4304,
+      "lenA": 1116,
+      "lenB": 1365,
+      "srcs": [
+        "OURS",
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 43,
+      "fromSeq": 4304,
+      "toSeq": 4396,
+      "lenA": 1365,
+      "lenB": 954,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 44,
+      "fromSeq": 4396,
+      "toSeq": 4500,
+      "lenA": 954,
+      "lenB": 1116,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 45,
+      "fromSeq": 4500,
+      "toSeq": 4522,
+      "lenA": 1116,
+      "lenB": 1365,
+      "srcs": [
+        "OURS",
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 46,
+      "fromSeq": 4522,
+      "toSeq": 4863,
+      "lenA": 1365,
+      "lenB": 1527,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 47,
+      "fromSeq": 4863,
+      "toSeq": 4938,
+      "lenA": 1527,
+      "lenB": 1365,
+      "srcs": [
+        "TIMELINE(?)"
+      ]
+    },
+    {
+      "i": 48,
+      "fromSeq": 4938,
+      "toSeq": 5031,
+      "lenA": 1365,
+      "lenB": 954,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 49,
+      "fromSeq": 5031,
+      "toSeq": 5085,
+      "lenA": 954,
+      "lenB": 1626,
+      "srcs": [
+        "OURS"
+      ]
+    }
+  ],
+  "oursOnly": [
+    {
+      "i": 4,
+      "fromSeq": 144,
+      "toSeq": 635,
+      "lenA": 2747,
+      "lenB": 3008,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 31,
+      "fromSeq": 2084,
+      "toSeq": 2292,
+      "lenA": 1365,
+      "lenB": 1460,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 34,
+      "fromSeq": 2764,
+      "toSeq": 2899,
+      "lenA": 1460,
+      "lenB": 1375,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 37,
+      "fromSeq": 3181,
+      "toSeq": 3362,
+      "lenA": 1636,
+      "lenB": 1365,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 41,
+      "fromSeq": 4254,
+      "toSeq": 4267,
+      "lenA": 1527,
+      "lenB": 1116,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 43,
+      "fromSeq": 4304,
+      "toSeq": 4396,
+      "lenA": 1365,
+      "lenB": 954,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 48,
+      "fromSeq": 4938,
+      "toSeq": 5031,
+      "lenA": 1365,
+      "lenB": 954,
+      "srcs": [
+        "OURS"
+      ]
+    },
+    {
+      "i": 49,
+      "fromSeq": 5031,
+      "toSeq": 5085,
+      "lenA": 954,
+      "lenB": 1626,
+      "srcs": [
+        "OURS"
+      ]
+    }
+  ],
+  "totalChars": 126892
+}

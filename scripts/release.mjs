@@ -133,7 +133,7 @@ while (Date.now() < deadline) {
 if (!visible) fail('5 分钟内 registry 仍未可见，稍后手工 npm view 复核');
 
 console.log('[release] 下载验证');
-const dir = mkdtempSync(join(tmpdir(), 'lean-router-release-'));
+const dir = mkdtempSync(join(tmpdir(), 'lean-flash-release-'));
 writeFileSync(
   join(dir, 'package.json'),
   JSON.stringify({ name: 'release-check', private: true, type: 'module' }, null, 2),

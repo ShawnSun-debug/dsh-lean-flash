@@ -1,27 +1,27 @@
-# dsh-lean-router · frag-lean.patch.yml —— 票 03 lean 层（机制 1-4 + plan-mode v1 + 交付门 + 并发标记）
+# dsh-lean-flash · frag-lean.patch.yml —— 票 03 lean 层（机制 1-4 + plan-mode v1 + 交付门 + 并发标记）
 # 本分片由 build 脚本按固定顺序续接到顶层 YAML 块序列（scripts/build-bundle.mjs：base 后按
-# frag-lean → frag-toolface → frag-router 合并）；顶层为块序列续项，多操作形态参照上游
+# frag-lean → frag-toolface 合并）；顶层为块序列续项，多操作形态参照上游
 # flash-presets/cordis.patch.yml（多个 - insert: 块 + 裸 - id: 调优行）。
 # 合并语义依据（宿主 dsh-app-boot/lib/index.js applyPatches L506-556）：
 #   - 无 id 的 - insert: = 顶层追加新行；
 #   - 裸 - id: 行 = 按 id 寻址已有行，supplied 字段整体替换（config 整键替换，plugins 数组
-#     因此整表重声明）→ 本分片第一行用裸覆写行给主模板的 preset-lean-router 重声明完整 config；
+#     因此整表重声明）→ 本分片第一行用裸覆写行给主模板的 preset-lean-flash 重声明完整 config；
 #   - 合并复验由 master 用宿主 --dump-config 做（本票只保证分片形态与模块同源）。
 # 数据同源：persona 双档文本 = lib/lean/persona-text.js；plan-mode v1 = lib/lean/plan-mode.js；
 # 关 6 插件清单 = lib/lean/disabled.js；压缩/裁剪口径 = lib/lean/compaction.js 与 pruner.js。
 
-# ============ 裸覆写行：preset-lean-router（lean 档 13 条）============
+# ============ 裸覆写行：preset-lean-flash（lean 档 13 条）============
 
-- id: preset-lean-router
+- id: preset-lean-flash
   name: '@deepseek-ai/dsh-agent-preset'
   config:
-    id: lean-router
-    name: Lean router
-    description: "lean 省 token × 思考链路由 × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
+    id: lean-flash
+    name: Lean flash
+    description: "lean 省 token × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
       # 机制 4 · 行为纪律（persona 双档；lean 档 13 条硬规则 + 3 软门 + 自检题钩子）
-      # 上游：flash-lean-ptc-v3.patch.yml L15-60；suffix 末行留票 05 路由拼接占位。
+      # 上游：flash-lean-ptc-v3.patch.yml L15-60。
       - id: persona
         name: '@deepseek-ai/dsh-persona'
         config:
@@ -81,8 +81,6 @@
 
             SELF-CHECK HOOKS (questions answered to yourself; speak up only when a check fails)
             - Close-the-book: could I redo the last step with the AI closed? If I would have to look it up, fetch it from the source of truth now instead of trusting recall.
-
-            # [ticket-05] 路由分类指令由票 05 拼接（本行为占位：集成时替换为票 05 的 ROUTER_PROMPT 常量）
       - id: agent-instructions
         name: '@deepseek-ai/dsh-agent-instructions'
         config:
@@ -142,13 +140,13 @@
           toolResultPruner: true
         config:
           # FLASH TUNING（上游注释原文）：该路由声明 1,000,000 窗口，dsh 默认 0.8 要到 800k 才压缩。
-          # 本预设取 0.25（250k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
+          # 本预设取 0.33（330k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
           # 的上下文峰值中位 20k、p90 34k、最大 126k —— 250k 从未触发，这颗旋钮目前是
           # 安全网而不是降本手段；真正压上下文的是 tool-result-pruner。
           - id: compaction-basic
             name: '@deepseek-ai/dsh-compaction-basic'
             config:
-              thresholdRatio: 0.25
+              thresholdRatio: 0.33
               retainTokens: 20000
               compactionRetries: 1
               auto: true
@@ -236,30 +234,30 @@
       # live Usage 账本：订阅 session/event 采集带 usage 的 assistant/message，注册 /token-report 命令。
       # 必须留在 preset 的 plugins 内（与 command-goal 同层）才拿得到 ctx.commands；实现 = lib/lean/usage-ledger.js。
       - id: lean-usage-ledger
-        name: 'dsh-lean-router/lean/usage-ledger'
+        name: 'dsh-lean-flash/lean/usage-ledger'
         config:
           enabled: true
       # 旧工具结果降级：agent/pre-step（waterfall，历史定稿前）把未降级 tool/result 攒到 >32 条时
-      # 批量换成一行占位符，最近 6 条永远保留原样；DSH_LEAN_ROUTER_DOWNGRADE=0 可关。
+      # 批量换成一行占位符，最近 6 条永远保留原样；DSH_LEAN_FLASH_DOWNGRADE=0 可关。
       # 失败安全：钩子体全包 try/catch，异常只 warn 一次、绝不阻断 step；实现 = lib/lean/history-downgrade.js。
       - id: lean-history-downgrade
-        name: 'dsh-lean-router/lean/history-downgrade'
+        name: 'dsh-lean-flash/lean/history-downgrade'
         config:
           enabled: true
 
-# ============ 新增行：preset-lean-router-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
+# ============ 新增行：preset-lean-flash-balance（balance 档 3 条；上游双预设形态，flash-lean-ptc-v3-balance 同构）============
 
 - insert:
-  - id: preset-lean-router-balance
+  - id: preset-lean-flash-balance
     name: '@deepseek-ai/dsh-agent-preset'
     config:
-      id: lean-router-balance
-      name: "Lean router (balance)"
+      id: lean-flash-balance
+      name: "Lean flash (balance)"
       description: "约束较弱的精简档（balance 3 条纪律），适用于需要模型发挥的场景。"
       order: 29
       plugins:
         # 机制 4 · 行为纪律（persona 双档；lean 档 13 条硬规则 + 3 软门 + 自检题钩子）
-        # 上游：flash-lean-ptc-v3.patch.yml L15-60；suffix 末行留票 05 路由拼接占位。
+        # 上游：flash-lean-ptc-v3.patch.yml L15-60。
         - id: persona
           name: '@deepseek-ai/dsh-persona'
           config:
@@ -270,8 +268,6 @@
               1. Answer in the user scope. Honour the requested language and the stated scope literally; do not read or copy files outside it.
               2. Never put secrets, tokens or private raw material into the session; reference them by path.
               3. If two attempts at the same approach fail, change approach once; if that also fails, report the blocker with the exact command and the observed output instead of continuing.
-
-              # [ticket-05] 路由分类指令由票 05 拼接（本行为占位：集成时替换为票 05 的 ROUTER_PROMPT 常量）
         - id: agent-instructions
           name: '@deepseek-ai/dsh-agent-instructions'
           config:
@@ -331,13 +327,13 @@
             toolResultPruner: true
           config:
             # FLASH TUNING（上游注释原文）：该路由声明 1,000,000 窗口，dsh 默认 0.8 要到 800k 才压缩。
-            # 本预设取 0.25（250k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
+            # 本预设取 0.33（330k 触发）/ 保留 20000 近期轮次。2026-11-09 实测：109 个运行
             # 的上下文峰值中位 20k、p90 34k、最大 126k —— 250k 从未触发，这颗旋钮目前是
             # 安全网而不是降本手段；真正压上下文的是 tool-result-pruner。
             - id: compaction-basic
               name: '@deepseek-ai/dsh-compaction-basic'
               config:
-                thresholdRatio: 0.25
+                thresholdRatio: 0.33
                 retainTokens: 20000
                 compactionRetries: 1
                 auto: true
@@ -424,12 +420,12 @@
           disabled: true
         # live Usage 账本（balance 档同挂）：见 lean 档同名行说明。
         - id: lean-usage-ledger
-          name: 'dsh-lean-router/lean/usage-ledger'
+          name: 'dsh-lean-flash/lean/usage-ledger'
           config:
             enabled: true
         # 旧工具结果降级（balance 档同挂）：见 lean 档同名行说明。
         - id: lean-history-downgrade
-          name: 'dsh-lean-router/lean/history-downgrade'
+          name: 'dsh-lean-flash/lean/history-downgrade'
           config:
             enabled: true
 
@@ -440,19 +436,19 @@
 
 - insert:
   - id: lean-delivery-gate
-    name: 'dsh-lean-router/lean/delivery-gate'
+    name: 'dsh-lean-flash/lean/delivery-gate'
     config:
       enabled: false
       maxRounds: 2
 
 # ============ 新增行：glob/grep 只读并发标记（加料件）============
-# 默认开启；关闭优先级从高到低：DSH_LEAN_ROUTER_CONCURRENCY=0（兼容 DSH_FLASH_PRESETS_CONCURRENCY=0）
+# 默认开启；关闭优先级从高到低：DSH_LEAN_FLASH_CONCURRENCY=0（兼容 DSH_FLASH_PRESETS_CONCURRENCY=0）
 # > 本行 config.toolConcurrency.enabled=false > 默认开启。插件实现 = lib/lean/tool-concurrency.js；
 # 插件行 name 为包内子路径，需 package.json exports 增加 ./lean/tool-concurrency（master 集成）。
 
 - insert:
   - id: lean-concurrency
-    name: 'dsh-lean-router/lean/tool-concurrency'
+    name: 'dsh-lean-flash/lean/tool-concurrency'
     config:
       toolConcurrency:
         enabled: true

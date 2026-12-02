@@ -1,12 +1,8 @@
-# dsh-lean-router
+# dsh-lean-flash
 
-本上下文描述 lean-router 如何在 DeepSeek Harness 中控制路由纪律、工具可见性与 token 使用。
+本上下文描述 lean-flash 如何在 DeepSeek Harness 中控制工具可见性与 token 使用。
 
 ## Language
-
-**Routing Context**:
-一次路由决策使用的不可变输入快照，包含当前 preset、band、agent scope、工具目录与近期轮次；不包含压缩策略。
-_Avoid_: routing state, session context
 
 **Tool Surface**:
 一次模型请求实际暴露给模型的工具集合及其定义投影。

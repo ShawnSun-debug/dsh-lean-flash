@@ -1,9 +1,9 @@
-# 参照件（票 04）：验证 lean-router 预设的 Code Mode 遮蔽，形态参照上游
+# 参照件（票 04）：验证 lean-flash 预设的 Code Mode 遮蔽，形态参照上游
 # dsh-codemode 0.3.x fixtures/verify-codemode.patch.yml（main @ f9758ec1061a9a0af4f1dfefbacc19c5987b11d1）。
 #
-#   dsh --profile lean-router-verify --patch fixtures/verify-codemode.patch.yml --no-open --port 3099
+#   dsh --profile lean-flash-verify --patch fixtures/verify-codemode.patch.yml --no-open --port 3099
 #
-# 两个动作：把 lean-router 设为新会话默认预设；在宿主层挂载本地假 MCP 服务器
+# 两个动作：把 lean-flash 设为新会话默认预设；在宿主层挂载本地假 MCP 服务器
 # fixtures/fake-mcp-server.mjs（上游样本原样副本，stdio、不联网、3 个工具）。
 # 宿主层注入 mcp__fake__* 到每个会话，是对遮蔽最难的场景；预期：3 个 mcp__fake__*
 # 工具不进模型工具列表，code_run 内可经 code_tools_search 发现并调用。
@@ -12,7 +12,7 @@
 - id: agent-preset-registry
   name: '@deepseek-ai/dsh-agent-preset-registry'
   config:
-    default: lean-router
+    default: lean-flash
 
 - insert:
     - id: mcp-fake

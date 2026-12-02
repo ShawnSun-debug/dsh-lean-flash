@@ -7,7 +7,7 @@ const mod = (name) => import(new URL(name, base).href + '?v=' + Date.now());
 
 test('compaction.js 独立加载：口径常量与校验导出', async () => {
   const m = await mod('compaction.js');
-  assert.deepEqual({ ...m.LEAN_COMPACTION_CONFIG }, { thresholdRatio: 0.25, retainTokens: 20000, compactionRetries: 1, auto: true });
+  assert.deepEqual({ ...m.LEAN_COMPACTION_CONFIG }, { thresholdRatio: 0.33, retainTokens: 20000, compactionRetries: 1, auto: true });
   assert.equal(m.validateCompactionConfig(m.LEAN_COMPACTION_CONFIG), true);
   assert.equal(m.HOST_DEFAULTS.thresholdRatio, 0.8);
 });
@@ -38,13 +38,8 @@ test('persona-text.js 独立加载：lean 13 条 + 2 软门 + 自检题钩子 + 
   assert.ok(m.LEAN_PERSONA_SUFFIX.includes('PLAN:'));
   assert.ok(!m.LEAN_PERSONA_SUFFIX.includes('DELIVER:'), '交付门不得与规则 4 重复');
   // 自检题钩子：只留合卷（勤勉自检已并入规则 1）
-  assert.ok(!m.LEAN_PERSONA_SUFFIX.includes('Diligence (~every 10 turns):'), '勤勉自检不得与规则 1 重复');
   assert.ok(m.LEAN_PERSONA_SUFFIX.includes('Close-the-book:'));
-  // 票 05 拼接占位（两个 suffix 都要有；不写任何路由内容）
-  for (const s of [m.LEAN_PERSONA_SUFFIX, m.BALANCE_PERSONA_SUFFIX]) {
-    assert.ok(s.includes('# [ticket-05] 路由分类指令由票 05 拼接'), 'suffix 需含票 05 拼接占位');
-  }
-  // 不含路由内容（不出现 band/classify/router 指令字样）
+  // 路由子系统已删除：不出现 band/classify/router 指令字样
   assert.ok(!m.LEAN_PERSONA_SUFFIX.includes('band='), '不得自行写路由内容');
   // prefix 与上游一致
   assert.equal(m.PERSONA_PREFIX, 'You are a coding agent powered by the {{model}} model.');
@@ -109,4 +104,13 @@ test('barrel index.js 汇总加载且不崩（零宿主静态依赖）', async (
   const m = await mod('index.js');
   assert.equal(Object.keys(m).length >= 25, true, 'barrel 导出应覆盖全部子模块');
   assert.ok(m.LEAN_PERSONA_SUFFIX && m.PRUNE_MARKER && m.deliveryGateApply && m.installToolConcurrency);
+});
+
+test('persona suffix 不含路由/引导注入（路由子系统已删除）', async () => {
+  const m = await mod('index.js');
+  for (const s of [m.LEAN_PERSONA_SUFFIX, m.BALANCE_PERSONA_SUFFIX]) {
+    for (const banned of ['[router] band=', 'Routing:', 'Near-field guide', 'Diligence self-check', 'GUIDE_TAIL', 'ROUTER_PROMPT']) {
+      assert.ok(!s.includes(banned), 'suffix 不得含路由内容: ' + banned);
+    }
+  }
 });

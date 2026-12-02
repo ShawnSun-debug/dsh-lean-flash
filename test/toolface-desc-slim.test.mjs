@@ -156,7 +156,7 @@ test('the slimmed catalog is at least 55% smaller, and pwsh fits its 1300-char c
   }
 });
 
-test('DSH_LEAN_ROUTER_DESC_SLIM=0 disables every rewrite', () => {
+test('DSH_LEAN_FLASH_DESC_SLIM=0 disables every rewrite', () => {
   const original = definition('pwsh');
   withEnv(DESC_SLIM_ENV, '0', () => {
     assert.equal(isDescSlimEnabled(), false);
@@ -183,7 +183,7 @@ test('the four low-frequency core tools are masked by default; the loop tools ar
   assert.equal(isMaskedName('present', configured), true, 'core names still hide alongside them');
 });
 
-test('DSH_LEAN_ROUTER_MASK_CORE=0 keeps the four core tools visible', () => {
+test('DSH_LEAN_FLASH_MASK_CORE=0 keeps the four core tools visible', () => {
   withEnv(CORE_MASK_ENV, '0', () => {
     const options = normalizeConfig({});
     for (const name of DEFAULT_HIDDEN_CORE_TOOLS) {

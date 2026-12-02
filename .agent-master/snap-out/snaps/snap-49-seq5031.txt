@@ -1,0 +1,17 @@
+
+The following information describes your current session. It replaces earlier versions of this context, including any retained in conversation summaries.
+
+Current working directory: "D:\\Agent Workspace\\dsh-lean-router".
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are enabled in this session: operations that require approval may ask through the configured answerers; without an available answerer, the request fails closed.
+
+You are the root agent. Your name is "lead".
+
+To message other agents, use send_message({ agent: "<agent-name>", message: "..." }).
+Use list_agents({}) to find your collaborator agents and their names.
+
+Current DeepSeek Harness implementation checkout: "C:\\Users\\charl\\AppData\\Roaming\\dsh-tauri\\dependencies\\dsh\\deepseek-harness-pkg-windows.asar\\".
+
+Current DeepSeek Harness Web GUI URL: "http://127.0.0.1:3080".

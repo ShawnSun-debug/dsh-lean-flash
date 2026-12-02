@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Context } from '@deepseek-ai/cordis';
-import * as plugin from 'dsh-lean-router/lean/usage-ledger';
+import * as plugin from 'dsh-lean-flash/lean/usage-ledger';
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 20));
 

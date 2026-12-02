@@ -1,6 +1,24 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.2.10）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.1.0）。
+
+## 0.1.0 (2026-11-30)
+
+新包名 `dsh-lean-flash` 的起点。此前以 `dsh-lean-router` 发布到 0.2.10，旧包不再更新。
+
+### 破坏性变更
+
+- **项目更名为 `dsh-lean-flash`**：npm 包名、preset id（`preset-lean-flash`）、插件名、环境变量前缀（`DSH_LEAN_FLASH_*`）、存储路径（`storages/lean-flash/`）一并变更。env 前缀变化意味着旧的自定义开关不再生效。
+- **彻底删除 router 子系统**：band 分类、近场引导、`/band` 命令、勤勉提醒全部移除，persona 里的 `Routing:` 段与「首条用户消息可能带 `[router] band=`」一并删除。共 39 个文件、+139/−1516 行，测试从 300 项降到 272 项（删掉 3 个 router 测试文件的 29 个用例，新增 1 个禁止注入守卫）。保留 `lean`（history-budget / history-downgrade / usage-ledger）与 `toolface`（desc-slim / rules / executor）。
+
+### 变更
+
+- **上下文压缩阈值从 25% 提高到 33%**（`thresholdRatio: 0.25 → 0.33`），`retainTokens: 20000` 保持不变——压缩更晚、更不激进。
+- 承接 0.2.10 的参数说明瘦身（`SLIM_PARAMS`）。
+
+### 迁移
+
+- 安装新包前必须从 profile 移除旧的 `dsh-lean-router` 依赖，否则两套插件会同时加载。
 
 ## 0.2.10 (2026-11-30)
 

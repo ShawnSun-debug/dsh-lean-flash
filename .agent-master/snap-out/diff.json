@@ -1,0 +1,1398 @@
+[
+  {
+    "i": 0,
+    "from": {
+      "seq": 10,
+      "file": "snap-01-seq10.txt",
+      "len": 5801
+    },
+    "to": {
+      "seq": 30,
+      "file": "snap-02-seq30.txt",
+      "len": 6098
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "The following information describes your current session",
+        "kind": "REMOVED",
+        "from": "The following information describes your current session:",
+        "to": "(absent)"
+      },
+      {
+        "key": "The following information describes your current session. It",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "The following information describes your current session. It replaces earlier ve"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 1 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 1 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code "
+      }
+    ]
+  },
+  {
+    "i": 1,
+    "from": {
+      "seq": 30,
+      "file": "snap-02-seq30.txt",
+      "len": 6098
+    },
+    "to": {
+      "seq": 129,
+      "file": "snap-03-seq129.txt",
+      "len": 2563
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-22 lean-router 静态",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa"
+      },
+      {
+        "key": "Near-field guide (hands-on production)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (hands-on production): you are working a build task. Produce th",
+        "to": "Near-field guide (hands-on production): you are working a build task. Produce th"
+      }
+    ]
+  },
+  {
+    "i": 2,
+    "from": {
+      "seq": 129,
+      "file": "snap-03-seq129.txt",
+      "len": 2563
+    },
+    "to": {
+      "seq": 144,
+      "file": "snap-04-seq144.txt",
+      "len": 2747
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 1 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 1 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code ",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 2 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 2 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code "
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 继续\nA: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 token 账本与任务回放，`code_r"
+      }
+    ]
+  },
+  {
+    "i": 3,
+    "from": {
+      "seq": 144,
+      "file": "snap-04-seq144.txt",
+      "len": 2747
+    },
+    "to": {
+      "seq": 635,
+      "file": "snap-05-seq635.txt",
+      "len": 3008
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (hands-on production)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (hands-on production): you are working a build task. Produce th",
+        "to": "Near-field guide (hands-on production): you are working a build task. Produce th"
+      }
+    ]
+  },
+  {
+    "i": 4,
+    "from": {
+      "seq": 635,
+      "file": "snap-05-seq635.txt",
+      "len": 3008
+    },
+    "to": {
+      "seq": 659,
+      "file": "snap-06-seq659.txt",
+      "len": 3113
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 2 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 2 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "CHANGED",
+        "from": "Q: 继续\nA: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 token 账本与任务回放，`code_r",
+        "to": "Q: 继续\nA: 修复提交 `70459aa` 已返回，相关测试 10/10、完整套件 166 通过/1 跳过。我先核对新提交是否覆盖全部审查点，再跑一次合并验"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 3 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 3 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code "
+      }
+    ]
+  },
+  {
+    "i": 5,
+    "from": {
+      "seq": 659,
+      "file": "snap-06-seq659.txt",
+      "len": 3113
+    },
+    "to": {
+      "seq": 705,
+      "file": "snap-07-seq705.txt",
+      "len": 2941
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [project] 2026-11-29 2.0.0 架构范围（重要性"
+      },
+      {
+        "key": "Near-field guide (hands-on production)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (hands-on production): you are working a build task. Produce th",
+        "to": "Near-field guide (hands-on production): you are working a build task. Produce th"
+      }
+    ]
+  },
+  {
+    "i": 6,
+    "from": {
+      "seq": 705,
+      "file": "snap-07-seq705.txt",
+      "len": 2941
+    },
+    "to": {
+      "seq": 734,
+      "file": "snap-08-seq734.txt",
+      "len": 3134
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 3 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 3 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code ",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 4 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 4 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code "
+      },
+      {
+        "key": "Q: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考\nA: 我把这条需求理解为“思考风格约束”：让"
+      }
+    ]
+  },
+  {
+    "i": 7,
+    "from": {
+      "seq": 734,
+      "file": "snap-08-seq734.txt",
+      "len": 3134
+    },
+    "to": {
+      "seq": 821,
+      "file": "snap-09-seq821.txt",
+      "len": 3234
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [project] 2026-11-29 2.0.0 架构范围（重要性",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-29 思考句式按 band 分流"
+      }
+    ]
+  },
+  {
+    "i": 8,
+    "from": {
+      "seq": 821,
+      "file": "snap-09-seq821.txt",
+      "len": 3234
+    },
+    "to": {
+      "seq": 831,
+      "file": "snap-10-seq831.txt",
+      "len": 3440
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-29 思考句式按 band 分流",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-18 2026-11-18 交接文"
+      },
+      {
+        "key": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 30",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 300，原 360 字符；全文用 memor"
+      }
+    ]
+  },
+  {
+    "i": 9,
+    "from": {
+      "seq": 831,
+      "file": "snap-10-seq831.txt",
+      "len": 3440
+    },
+    "to": {
+      "seq": 840,
+      "file": "snap-11-seq840.txt",
+      "len": 3507
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 4 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 4 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code ",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code "
+      },
+      {
+        "key": "Q: 下一步是什么",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 下一步是什么\nA: 下一步取决于你想先“把账做实”还是先“拿到可测的节省”。我先确认未决项和分支状态，再给你两条路线的对比。"
+      }
+    ]
+  },
+  {
+    "i": 10,
+    "from": {
+      "seq": 840,
+      "file": "snap-11-seq840.txt",
+      "len": 3507
+    },
+    "to": {
+      "seq": 951,
+      "file": "snap-12-seq951.txt",
+      "len": 3541
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-18 2026-11-18 交接文",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [pitfall] 2026-11-17 imports.py 合并热"
+      },
+      {
+        "key": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 30",
+        "kind": "REMOVED",
+        "from": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 300，原 360 字符；全文用 memor",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 11,
+    "from": {
+      "seq": 951,
+      "file": "snap-12-seq951.txt",
+      "len": 3541
+    },
+    "to": {
+      "seq": 960,
+      "file": "snap-13-seq960.txt",
+      "len": 3449
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: /arch-grower 帮我推演这个想法，我想要lean router更省token无论通过继续减少code ",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 "
+      },
+      {
+        "key": "Q: 合并吧",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 合并吧\nA: 把 `feat/live-usage-adapter` 合入 `main`，并在合并后跑一次全量测试与 `verify`，确认 181 项基"
+      }
+    ]
+  },
+  {
+    "i": 12,
+    "from": {
+      "seq": 960,
+      "file": "snap-13-seq960.txt",
+      "len": 3449
+    },
+    "to": {
+      "seq": 976,
+      "file": "snap-14-seq976.txt",
+      "len": 3126
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [pitfall] 2026-11-17 imports.py 合并热",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-17 停用图片 OCR 生成 P"
+      }
+    ]
+  },
+  {
+    "i": 13,
+    "from": {
+      "seq": 976,
+      "file": "snap-14-seq976.txt",
+      "len": 3126
+    },
+    "to": {
+      "seq": 986,
+      "file": "snap-15-seq986.txt",
+      "len": 3064
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 已确定“运行期总 token 优先”，静态瘦身只作为快赢。子代理确认了两个关键缺口：当前没有请求级 ",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 修复提交 `70459aa` 已返回，相关测试 10/10、完整套件 166 通过/1 跳过。我先核"
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "REMOVED",
+        "from": "Q: 继续\nA: 修复提交 `70459aa` 已返回，相关测试 10/10、完整套件 166 通过/1 跳过。我先核对新提交是否覆盖全部审查点，再跑一次合并验",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 没事你只要上传到npm就行了，我顺便测试npm下载",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 没事你只要上传到npm就行了，我顺便测试npm下载\nA: 先确认 npm 登录状态和远端已发布版本，再决定发 2.0.0 还是 2.1.0；发布后我会用临"
+      }
+    ]
+  },
+  {
+    "i": 14,
+    "from": {
+      "seq": 986,
+      "file": "snap-15-seq986.txt",
+      "len": 3064
+    },
+    "to": {
+      "seq": 1082,
+      "file": "snap-16-seq1082.txt",
+      "len": 3136
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-17 停用图片 OCR 生成 P",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [constraint] 2026-11-15 T8 E2E 必须重启"
+      },
+      {
+        "key": "Near-field guide (hands-on production)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (hands-on production): you are working a build task. Produce th",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 15,
+    "from": {
+      "seq": 1082,
+      "file": "snap-16-seq1082.txt",
+      "len": 3136
+    },
+    "to": {
+      "seq": 1099,
+      "file": "snap-17-seq1099.txt",
+      "len": 3151
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 修复提交 `70459aa` 已返回，相关测试 10/10、完整套件 166 通过/1 跳过。我先核",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考\nA"
+      },
+      {
+        "key": "Q: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考",
+        "kind": "REMOVED",
+        "from": "Q: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考\nA: 我把这条需求理解为“思考风格约束”：让",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 现在暂时重启不了，我们继续优化吧",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 现在暂时重启不了，我们继续优化吧\nA: 既然重启不了，就先做不需要重启、能静态验证的那一类：`code_run` 常驻工具面瘦身，或发现工具默认返回完整 "
+      }
+    ]
+  },
+  {
+    "i": 16,
+    "from": {
+      "seq": 1099,
+      "file": "snap-17-seq1099.txt",
+      "len": 3151
+    },
+    "to": {
+      "seq": 1296,
+      "file": "snap-18-seq1296.txt",
+      "len": 2966
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [constraint] 2026-11-15 T8 E2E 必须重启",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa"
+      }
+    ]
+  },
+  {
+    "i": 17,
+    "from": {
+      "seq": 1296,
+      "file": "snap-18-seq1296.txt",
+      "len": 2966
+    },
+    "to": {
+      "seq": 1306,
+      "file": "snap-19-seq1306.txt",
+      "len": 2873
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: /arch-grower 然后我想让lean router以we need或者 I'm doing的方式思考\nA",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: 下一步是什么\nA: 下一步取决于你想先“把账做实”还是先“拿到可测的节省”。我先确认未决项和分支状态，再给你两条"
+      },
+      {
+        "key": "Q: 下一步是什么",
+        "kind": "REMOVED",
+        "from": "Q: 下一步是什么\nA: 下一步取决于你想先“把账做实”还是先“拿到可测的节省”。我先确认未决项和分支状态，再给你两条路线的对比。",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到压缩路径。我用超过阈值的样本重测一次，确认"
+      }
+    ]
+  },
+  {
+    "i": 18,
+    "from": {
+      "seq": 1306,
+      "file": "snap-19-seq1306.txt",
+      "len": 2873
+    },
+    "to": {
+      "seq": 1429,
+      "file": "snap-20-seq1429.txt",
+      "len": 2823
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-22 Round 51 retro"
+      }
+    ]
+  },
+  {
+    "i": 19,
+    "from": {
+      "seq": 1429,
+      "file": "snap-20-seq1429.txt",
+      "len": 2823
+    },
+    "to": {
+      "seq": 1457,
+      "file": "snap-21-seq1457.txt",
+      "len": 2873
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-22 Round 51 retro",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa"
+      }
+    ]
+  },
+  {
+    "i": 20,
+    "from": {
+      "seq": 1457,
+      "file": "snap-21-seq1457.txt",
+      "len": 2873
+    },
+    "to": {
+      "seq": 1469,
+      "file": "snap-22-seq1469.txt",
+      "len": 2847
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: 下一步是什么\nA: 下一步取决于你想先“把账做实”还是先“拿到可测的节省”。我先确认未决项和分支状态，再给你两条",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: 没事你只要上传到npm就行了，我顺便测试npm下载\nA: 先确认 npm 登录状态和远端已发布版本，再决定发 2"
+      },
+      {
+        "key": "Q: 合并吧",
+        "kind": "REMOVED",
+        "from": "Q: 合并吧\nA: 把 `feat/live-usage-adapter` 合入 `main`，并在合并后跑一次全量测试与 `verify`，确认 181 项基",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 没事你只要上传到npm就行了，我顺便测试npm下载",
+        "kind": "REMOVED",
+        "from": "Q: 没事你只要上传到npm就行了，我顺便测试npm下载\nA: 先确认 npm 登录状态和远端已发布版本，再决定发 2.0.0 还是 2.1.0；发布后我会用临",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "CHANGED",
+        "from": "Q: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到压缩路径。我用超过阈值的样本重测一次，确认",
+        "to": "Q: 继续\nA: 我做一次针对本会话的回顾。本次最真实的摩擦不是代码规范，而是 arch 图操作反复不生效、发布流程全靠手工、以及子代理自报的数字需要独立复测。"
+      },
+      {
+        "key": "Q: /retro",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: /retro\nA:"
+      }
+    ]
+  },
+  {
+    "i": 21,
+    "from": {
+      "seq": 1469,
+      "file": "snap-22-seq1469.txt",
+      "len": 2847
+    },
+    "to": {
+      "seq": 1521,
+      "file": "snap-23-seq1521.txt",
+      "len": 2605
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: 没事你只要上传到npm就行了，我顺便测试npm下载\nA: 先确认 npm 登录状态和远端已发布版本，再决定发 2",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 现在暂时重启不了，我们继续优化吧",
+        "kind": "REMOVED",
+        "from": "Q: 现在暂时重启不了，我们继续优化吧\nA: 既然重启不了，就先做不需要重启、能静态验证的那一类：`code_run` 常驻工具面瘦身，或发现工具默认返回完整 ",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 3 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 3 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到"
+      }
+    ]
+  },
+  {
+    "i": 22,
+    "from": {
+      "seq": 1521,
+      "file": "snap-23-seq1521.txt",
+      "len": 2605
+    },
+    "to": {
+      "seq": 1547,
+      "file": "snap-24-seq1547.txt",
+      "len": 3071
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-15 用户选择暂停 P0 goa",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-29 下一步主线选定接 live"
+      },
+      {
+        "key": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 30",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 300，原 360 字符；全文用 memor"
+      }
+    ]
+  },
+  {
+    "i": 23,
+    "from": {
+      "seq": 1547,
+      "file": "snap-24-seq1547.txt",
+      "len": 3071
+    },
+    "to": {
+      "seq": 1555,
+      "file": "snap-25-seq1555.txt",
+      "len": 3179
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 3 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 3 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 4 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 4 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到"
+      },
+      {
+        "key": "Q: 下一步是什么",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 下一步是什么\nA: 当前有三个未完成面：17 个提交只在本地、账本还没挂到 preset、储备区还有懒取 Schema。我建议先推送——它零风险，而且是新"
+      }
+    ]
+  },
+  {
+    "i": 24,
+    "from": {
+      "seq": 1555,
+      "file": "snap-25-seq1555.txt",
+      "len": 3179
+    },
+    "to": {
+      "seq": 1588,
+      "file": "snap-26-seq1588.txt",
+      "len": 3589
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [decision] 2026-11-29 下一步主线选定接 live",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [project] 2026-11-15 Craft Anything"
+      },
+      {
+        "key": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 30",
+        "kind": "REMOVED",
+        "from": "（已否决旧信息：己方窗口右侧与底部各有一条约 10px 实心蓝带（#005BA9），不是滚动条：-…〔已截断：上限 300，原 360 字符；全文用 memor",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 25,
+    "from": {
+      "seq": 1588,
+      "file": "snap-26-seq1588.txt",
+      "len": 3589
+    },
+    "to": {
+      "seq": 1600,
+      "file": "snap-27-seq1600.txt",
+      "len": 3677
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 4 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 4 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到"
+      },
+      {
+        "key": "Q: ok",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: ok\nA: 我把 “ok” 理解为同意做挂载账本。先确认 preset 的挂载点与 `createLiveUsageAdapter` 需要的宿主依赖，再决"
+      }
+    ]
+  },
+  {
+    "i": 26,
+    "from": {
+      "seq": 1600,
+      "file": "snap-27-seq1600.txt",
+      "len": 3677
+    },
+    "to": {
+      "seq": 1757,
+      "file": "snap-28-seq1757.txt",
+      "len": 3839
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 27,
+    "from": {
+      "seq": 1757,
+      "file": "snap-28-seq1757.txt",
+      "len": 3839
+    },
+    "to": {
+      "seq": 1966,
+      "file": "snap-29-seq1966.txt",
+      "len": 2927
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "CHANGED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [project] 2026-11-15 Craft Anything",
+        "to": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-29 dsh-lean-route"
+      },
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 28,
+    "from": {
+      "seq": 1966,
+      "file": "snap-29-seq1966.txt",
+      "len": 2927
+    },
+    "to": {
+      "seq": 1976,
+      "file": "snap-30-seq1976.txt",
+      "len": 2943
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "CHANGED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: 继续\nA: 独立样本只有 941 字符，低于 2000 阈值，所以原样返回——这本身说明阈值门生效了，但没验证到",
+        "to": "[短期上下文] 最近对话（共 5 轮）：\nQ: /retro\nA:"
+      },
+      {
+        "key": "Q: /retro",
+        "kind": "REMOVED",
+        "from": "Q: /retro\nA:",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 那就发布2.2.0",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Q: 那就发布2.2.0\nA: 发布 2.2.0 走新流程：先补好中英 changelog 并提交（脚本要求工作树干净且两份文件都有 `## 2.2.0`），再"
+      }
+    ]
+  },
+  {
+    "i": 29,
+    "from": {
+      "seq": 1976,
+      "file": "snap-30-seq1976.txt",
+      "len": 2943
+    },
+    "to": {
+      "seq": 2084,
+      "file": "snap-31-seq2084.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "[用户设置] 来自 dsh-mneme 的用户画像与规则：",
+        "kind": "REMOVED",
+        "from": "[用户设置] 来自 dsh-mneme 的用户画像与规则：\n- 规则：每一次问问题调用ask_user_question工具",
+        "to": "(absent)"
+      },
+      {
+        "key": "[短期上下文] 最近对话（共 5 轮）：",
+        "kind": "REMOVED",
+        "from": "[短期上下文] 最近对话（共 5 轮）：\nQ: /retro\nA:",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 继续",
+        "kind": "REMOVED",
+        "from": "Q: 继续\nA: 我做一次针对本会话的回顾。本次最真实的摩擦不是代码规范，而是 arch 图操作反复不生效、发布流程全靠手工、以及子代理自报的数字需要独立复测。",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 下一步是什么",
+        "kind": "REMOVED",
+        "from": "Q: 下一步是什么\nA: 当前有三个未完成面：17 个提交只在本地、账本还没挂到 preset、储备区还有懒取 Schema。我建议先推送——它零风险，而且是新",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: ok",
+        "kind": "REMOVED",
+        "from": "Q: ok\nA: 我把 “ok” 理解为同意做挂载账本。先确认 preset 的挂载点与 `createLiveUsageAdapter` 需要的宿主依赖，再决",
+        "to": "(absent)"
+      },
+      {
+        "key": "Q: 那就发布2.2.0",
+        "kind": "REMOVED",
+        "from": "Q: 那就发布2.2.0\nA: 发布 2.2.0 走新流程：先补好中英 changelog 并提交（脚本要求工作树干净且两份文件都有 `## 2.2.0`），再",
+        "to": "(absent)"
+      },
+      {
+        "key": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：",
+        "kind": "REMOVED",
+        "from": "[记忆库] 来自 dsh-mneme 的跨会话记忆（用户偏好与高优先级项目/决策）：\n- [history] 2026-11-29 dsh-lean-route",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (self-routed): classify the current user message before acting "
+      }
+    ]
+  },
+  {
+    "i": 30,
+    "from": {
+      "seq": 2084,
+      "file": "snap-31-seq2084.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 2292,
+      "file": "snap-32-seq2292.txt",
+      "len": 1460
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (self-routed): classify the current user message before acting ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 31,
+    "from": {
+      "seq": 2292,
+      "file": "snap-32-seq2292.txt",
+      "len": 1460
+    },
+    "to": {
+      "seq": 2670,
+      "file": "snap-33-seq2670.txt",
+      "len": 1622
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 32,
+    "from": {
+      "seq": 2670,
+      "file": "snap-33-seq2670.txt",
+      "len": 1622
+    },
+    "to": {
+      "seq": 2764,
+      "file": "snap-34-seq2764.txt",
+      "len": 1460
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 33,
+    "from": {
+      "seq": 2764,
+      "file": "snap-34-seq2764.txt",
+      "len": 1460
+    },
+    "to": {
+      "seq": 2899,
+      "file": "snap-35-seq2899.txt",
+      "len": 1375
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 34,
+    "from": {
+      "seq": 2899,
+      "file": "snap-35-seq2899.txt",
+      "len": 1375
+    },
+    "to": {
+      "seq": 3058,
+      "file": "snap-36-seq3058.txt",
+      "len": 1537
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 35,
+    "from": {
+      "seq": 3058,
+      "file": "snap-36-seq3058.txt",
+      "len": 1537
+    },
+    "to": {
+      "seq": 3181,
+      "file": "snap-37-seq3181.txt",
+      "len": 1636
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "CHANGED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read"
+      }
+    ]
+  },
+  {
+    "i": 36,
+    "from": {
+      "seq": 3181,
+      "file": "snap-37-seq3181.txt",
+      "len": 1636
+    },
+    "to": {
+      "seq": 3362,
+      "file": "snap-38-seq3362.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (inspect-and-plan)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (inspect-and-plan): you are working a fix/inspection task. Read",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (self-routed): classify the current user message before acting "
+      }
+    ]
+  },
+  {
+    "i": 37,
+    "from": {
+      "seq": 3362,
+      "file": "snap-38-seq3362.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 3990,
+      "file": "snap-39-seq3990.txt",
+      "len": 1527
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 38,
+    "from": {
+      "seq": 3990,
+      "file": "snap-39-seq3990.txt",
+      "len": 1527
+    },
+    "to": {
+      "seq": 4062,
+      "file": "snap-40-seq4062.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 39,
+    "from": {
+      "seq": 4062,
+      "file": "snap-40-seq4062.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 4254,
+      "file": "snap-41-seq4254.txt",
+      "len": 1527
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 40,
+    "from": {
+      "seq": 4254,
+      "file": "snap-41-seq4254.txt",
+      "len": 1527
+    },
+    "to": {
+      "seq": 4267,
+      "file": "snap-42-seq4267.txt",
+      "len": 1116
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (self-routed): classify the current user message before acting ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 41,
+    "from": {
+      "seq": 4267,
+      "file": "snap-42-seq4267.txt",
+      "len": 1116
+    },
+    "to": {
+      "seq": 4304,
+      "file": "snap-43-seq4304.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (self-routed): classify the current user message before acting "
+      }
+    ]
+  },
+  {
+    "i": 42,
+    "from": {
+      "seq": 4304,
+      "file": "snap-43-seq4304.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 4396,
+      "file": "snap-44-seq4396.txt",
+      "len": 954
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (self-routed): classify the current user message before acting ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 43,
+    "from": {
+      "seq": 4396,
+      "file": "snap-44-seq4396.txt",
+      "len": 954
+    },
+    "to": {
+      "seq": 4500,
+      "file": "snap-45-seq4500.txt",
+      "len": 1116
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 44,
+    "from": {
+      "seq": 4500,
+      "file": "snap-45-seq4500.txt",
+      "len": 1116
+    },
+    "to": {
+      "seq": 4522,
+      "file": "snap-46-seq4522.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      },
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (self-routed): classify the current user message before acting "
+      }
+    ]
+  },
+  {
+    "i": 45,
+    "from": {
+      "seq": 4522,
+      "file": "snap-46-seq4522.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 4863,
+      "file": "snap-47-seq4863.txt",
+      "len": 1527
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Task progress checkpoint: Save changes to the current goal’s tree, or start one "
+      }
+    ]
+  },
+  {
+    "i": 46,
+    "from": {
+      "seq": 4863,
+      "file": "snap-47-seq4863.txt",
+      "len": 1527
+    },
+    "to": {
+      "seq": 4938,
+      "file": "snap-48-seq4938.txt",
+      "len": 1365
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Task progress checkpoint",
+        "kind": "REMOVED",
+        "from": "Task progress checkpoint: Save changes to the current goal’s tree, or start one ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 47,
+    "from": {
+      "seq": 4938,
+      "file": "snap-48-seq4938.txt",
+      "len": 1365
+    },
+    "to": {
+      "seq": 5031,
+      "file": "snap-49-seq5031.txt",
+      "len": 954
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "REMOVED",
+        "from": "Near-field guide (self-routed): classify the current user message before acting ",
+        "to": "(absent)"
+      }
+    ]
+  },
+  {
+    "i": 48,
+    "from": {
+      "seq": 5031,
+      "file": "snap-49-seq5031.txt",
+      "len": 954
+    },
+    "to": {
+      "seq": 5085,
+      "file": "snap-50-seq5085.txt",
+      "len": 1626
+    },
+    "same": false,
+    "changed": [
+      {
+        "key": "Near-field guide (self-routed)",
+        "kind": "ADDED",
+        "from": "(absent)",
+        "to": "Near-field guide (self-routed): classify the current user message before acting "
+      }
+    ]
+  }
+]

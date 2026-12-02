@@ -1,4 +1,4 @@
-// dsh-lean-router 票 history_budget —— 会话历史体积预算纯函数单测（宿主纯 node --test 可跑）
+// dsh-lean-flash 票 history_budget —— 会话历史体积预算纯函数单测（宿主纯 node --test 可跑）
 import test from "node:test";
 import assert from "node:assert/strict";
 

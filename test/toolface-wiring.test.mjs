@@ -7,7 +7,7 @@ import { apply, name as pluginName } from '../lib/toolface/index.js';
 import { markNested } from '../lib/toolface/executor.js';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const BASE_PATH = ROOT + 'presets/base/lean-router.patch.yml';
+const BASE_PATH = ROOT + 'presets/base/lean-flash.patch.yml';
 const FRAG_PATH = ROOT + 'presets/base/frag-toolface.patch.yml';
 const FIXTURE_PATH = ROOT + 'fixtures/verify-codemode.patch.yml';
 const FAKE_MCP_PATH = ROOT + 'fixtures/fake-mcp-server.mjs';
@@ -99,7 +99,7 @@ async function harness(config = {}, { globalScope = false, noDelegate = false } 
 const catalogFor = (result) => result.schemas.map(s => s.name);
 
 test('the vendored entry keeps the upstream contract shape', () => {
-  assert.equal(pluginName, 'dsh-lean-router/toolface');
+  assert.equal(pluginName, 'dsh-lean-flash/toolface');
 });
 
 test('apply registers the four discovery tools plus one transport, no reserved name', async () => {
@@ -177,7 +177,7 @@ test('missing native dependency: apply still mounts (stub executor with install 
   // No createDelegate and no nativeModule: loadNativeExecutorModule() fails in
   // the repo sandbox, apply logs a warn and mounts the install-hint stub. The
   // module load itself must not fail - that is the whole point.
-  const h = await harness({ nativeModuleSpecifier: 'dsh-lean-router/__missing_native_executor__' }, { noDelegate: true });
+  const h = await harness({ nativeModuleSpecifier: 'dsh-lean-flash/__missing_native_executor__' }, { noDelegate: true });
   assert.equal(h.registered.length, 5, 'tools registered regardless of the dependency');
   assert.ok(h.executor, 'the executor is still mounted (stub)');
   assert.throws(() => h.executor.describe([{ name: 'pwsh' }]), /dsh-tool-executor-native/);
@@ -190,7 +190,7 @@ test('missing native dependency: apply still mounts (stub executor with install 
 
 test('the log prefix is this package toolface layer, not upstream dsh-codemode', async () => {
   const { logs } = await harness();
-  assert.ok(logs.some(([level, message]) => level === 'info' && message.includes('dsh-lean-router/toolface')));
+  assert.ok(logs.some(([level, message]) => level === 'info' && message.includes('dsh-lean-flash/toolface')));
   assert.ok(!logs.some(([, message]) => message.includes('[dsh-codemode]')));
 });
 
@@ -202,8 +202,8 @@ test('frag-toolface.patch.yml is a top-level list continuation item with the too
   // 顶层（零缩进）行必须是列表项，且第一项是 preset 行的键级 override
   const topLines = frag.split('\n').filter(l => /^[^\s#]/.test(l));
   assert.equal(topLines.length, 1);
-  assert.match(topLines[0], /^- id: preset-lean-router$/);
-  assert.ok(frag.includes("name: 'dsh-lean-router/toolface'"), 'the toolface row is present');
+  assert.match(topLines[0], /^- id: preset-lean-flash$/);
+  assert.ok(frag.includes("name: 'dsh-lean-flash/toolface'"), 'the toolface row is present');
   assert.ok(frag.includes('runToolName: code_run'));
   assert.ok(!/run_code/.test(frag.replace(/#.*$/mg, '').split('run_code').join('')), void 0);
 });
@@ -214,7 +214,7 @@ test('frag rows are the base snapshot plus toolface (drift guard)', async () => 
   const idsOf = (text) => [...text.split('\n').filter(l => !l.trimStart().startsWith('#')).join('\n').matchAll(/- id: ([A-Za-z0-9_.-]+)/g)].map(m => m[1]);
   const baseIds = idsOf(base);
   const fragIds = idsOf(frag);
-  assert.equal(fragIds[0], 'preset-lean-router', 'the frag opens with the preset override, same id as the base row');
+  assert.equal(fragIds[0], 'preset-lean-flash', 'the frag opens with the preset override, same id as the base row');
   assert.equal(fragIds[fragIds.length - 1], 'toolface', 'toolface is appended last');
   assert.deepEqual(fragIds, [...baseIds, 'toolface'], 'the frag redeclares every base row in order plus toolface (snapshot override)');
   assert.equal(fragIds.filter(id => id === 'toolface').length, 1, 'exactly one toolface row');
@@ -237,7 +237,7 @@ test('the toolface row carries the ledger defaults', async () => {
 test('fixtures/verify-codemode.patch.yml is the reference overlay and the fake server ships', async () => {
   const fixture = await readFile(FIXTURE_PATH, 'utf8');
   assert.match(fixture, /dsh-agent-preset-registry/);
-  assert.match(fixture, /default: lean-router/);
+  assert.match(fixture, /default: lean-flash/);
   assert.match(fixture, /- insert:/);
   assert.match(fixture, /dsh-mcp-client/);
   assert.match(fixture, /fake-mcp-server\.mjs/);
@@ -252,7 +252,7 @@ test('the built bundle would keep base then frag order (in-memory concat, no wri
   const concat = base + frag;
   const topOps = concat.split('\n').filter(l => /^[^\s#]/.test(l));
   assert.equal(topOps[0], '- insert:', 'the base preset row leads');
-  assert.ok(topOps.some(l => l === '- id: preset-lean-router'), 'the frag override follows as a sibling op');
+  assert.ok(topOps.some(l => l === '- id: preset-lean-flash'), 'the frag override follows as a sibling op');
 });
 
 test('output compaction is wired onto the visible code_run definition (content only, value untouched)', async () => {

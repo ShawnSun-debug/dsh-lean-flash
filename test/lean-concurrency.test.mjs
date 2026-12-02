@@ -78,7 +78,7 @@ test('install：全局 + 会话作用域都标记，打出生效行；卸载撤�
 });
 
 test('install：本包与兼容环境变量任一置 0 都不动作', async () => {
-  const cases = ['DSH_LEAN_ROUTER_CONCURRENCY', 'DSH_FLASH_PRESETS_CONCURRENCY'];
+  const cases = ['DSH_LEAN_FLASH_CONCURRENCY', 'DSH_FLASH_PRESETS_CONCURRENCY'];
   for (const env of cases) {
     process.env[env] = '0';
     try {

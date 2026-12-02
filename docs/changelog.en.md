@@ -1,6 +1,24 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.2.10).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.0).
+
+## 0.1.0 (2026-11-30)
+
+The starting point under the new name `dsh-lean-flash`. It was published as `dsh-lean-router` up to 0.2.10; that package is no longer updated.
+
+### Breaking changes
+
+- **The project is renamed to `dsh-lean-flash`**: the npm package name, the preset id (`preset-lean-flash`), the plugin name, the environment-variable prefix (`DSH_LEAN_FLASH_*`) and the storage path (`storages/lean-flash/`) all change with it. Because the env prefix changed, previously set custom switches no longer apply.
+- **The router subsystem is removed entirely**: band classification, the near-field guide, the `/band` command and the diligence reminder are gone, along with the `Routing:` paragraph in the persona and the "the first user message may carry `[router] band=`" sentence. 39 files, +139/−1516 lines; the suite drops from 300 to 272 tests (29 cases in three router test files removed, one no-injection guard added). `lean` (history-budget / history-downgrade / usage-ledger) and `toolface` (desc-slim / rules / executor) are kept.
+
+### Changed
+
+- **The compaction threshold rises from 25% to 33%** (`thresholdRatio: 0.25 → 0.33`), with `retainTokens: 20000` unchanged — compaction now happens later and less aggressively.
+- Carries the parameter-description slimming from 0.2.10 (`SLIM_PARAMS`).
+
+### Migration
+
+- Before installing the new package, remove the old `dsh-lean-router` dependency from the profile, otherwise both plugin sets load at once.
 
 ## 0.2.10 (2026-11-30)
 

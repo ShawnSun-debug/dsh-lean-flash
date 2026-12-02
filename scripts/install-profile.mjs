@@ -1,4 +1,4 @@
-// dsh-lean-router - 把指定版本装进 desktop profile 的 node_modules，并同步 profile 清单版本号。
+// dsh-lean-flash - 把指定版本装进 desktop profile 的 node_modules，并同步 profile 清单版本号。
 //
 // 为什么必须用这个脚本而不是手工替换：
 //   profile 的 package.json 一旦带 UTF-8 BOM，内核 JSON.parse 会抛
@@ -12,7 +12,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, wri
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const PKG = "dsh-lean-router";
+const PKG = "dsh-lean-flash";
 const DEFAULT_PROFILE = "C:\\Users\\charl\\.dsh\\profiles\\desktop";
 const DEFAULT_REGISTRY = "https://registry.npmjs.org";
 
@@ -66,7 +66,7 @@ if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version)) fail("版本号不�
 if (!existsSync(join(profile, "package.json"))) fail("profile 不存在：" + profile);
 
 // 1) 拉包到临时目录并解压
-const stage = mkdtempSync(join(tmpdir(), "dsh-lean-router-install-"));
+const stage = mkdtempSync(join(tmpdir(), "dsh-lean-flash-install-"));
 try {
   // npm 在 Windows 上是 .cmd，Node 无法直接 spawn（EINVAL）；用拼接字符串的 execSync 绕开，
   // 同时避免 execFileSync + shell:true + 数组参数触发的 DEP0190 警告。

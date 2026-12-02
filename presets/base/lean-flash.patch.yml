@@ -1,0 +1,43 @@
+# dsh-lean-flash 预设行模板（票 02 骨架；由 scripts/build-bundle.mjs 组装成 cordis.patch.yml）
+# TODO(ticket-03 lean 层)：compaction 0.33/20000、tool-result pruner 4096/1024、关 6 插件、lean13/balance3 persona、plan-mode v1、delivery-gate、glob/grep 并发标记
+# TODO(ticket-04 工具遮蔽层)：codemode executor 遮蔽行 + code_run 传输 + meta 4 工具 + 常驻 ptc-runtime
+- insert:
+    - id: preset-lean-flash
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: lean-flash
+        name: Lean flash
+        description: "lean 省 token × code_run 遮蔽（2.0.0）"
+        order: 30
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a coding agent powered by the {{model}} model.
+              # TODO(ticket-03): suffix 填充 lean 纪律双档 + 3 软门
+              suffix: |-
+                - （骨架占位：lean 纪律由票 03 填充，安装前请勿使用本预设）
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+          - id: tool-jobs
+            name: '@deepseek-ai/dsh-tool-jobs'
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: command-goal
+            name: '@deepseek-ai/dsh-command-goal'
+          - id: tool-goal
+            name: '@deepseek-ai/dsh-tool-goal'

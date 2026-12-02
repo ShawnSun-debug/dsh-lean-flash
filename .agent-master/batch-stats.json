@@ -1,0 +1,171 @@
+{
+  "root": "C:\\Users\\charl\\.dsh\\sessions",
+  "filesTotal": 276,
+  "filesRead": 276,
+  "filesFailed": 0,
+  "unparsableLines": 0,
+  "assistantMessages": 22165,
+  "messagesWithCalls": 21353,
+  "toolCallBlocks": 22972,
+  "multiMessages": 1038,
+  "distribution": [
+    [
+      0,
+      812
+    ],
+    [
+      1,
+      20315
+    ],
+    [
+      2,
+      747
+    ],
+    [
+      3,
+      153
+    ],
+    [
+      4,
+      66
+    ],
+    [
+      5,
+      32
+    ],
+    [
+      6,
+      21
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      12,
+      1
+    ]
+  ],
+  "byPreset": [
+    [
+      "engineer-lean",
+      {
+        "messages": 13925,
+        "withCalls": 13449,
+        "multi": 22,
+        "calls": 13472
+      }
+    ],
+    [
+      "lean-router",
+      {
+        "messages": 5375,
+        "withCalls": 5157,
+        "multi": 585,
+        "calls": 6142
+      }
+    ],
+    [
+      "ptc",
+      {
+        "messages": 1118,
+        "withCalls": 1077,
+        "multi": 37,
+        "calls": 1143
+      }
+    ],
+    [
+      "standard",
+      {
+        "messages": 961,
+        "withCalls": 917,
+        "multi": 267,
+        "calls": 1300
+      }
+    ],
+    [
+      "unknown",
+      {
+        "messages": 335,
+        "withCalls": 315,
+        "multi": 31,
+        "calls": 346
+      }
+    ],
+    [
+      "lean-router-balance",
+      {
+        "messages": 180,
+        "withCalls": 177,
+        "multi": 84,
+        "calls": 277
+      }
+    ],
+    [
+      "flash-lean-ptc-v3",
+      {
+        "messages": 144,
+        "withCalls": 135,
+        "multi": 0,
+        "calls": 135
+      }
+    ],
+    [
+      "engineer",
+      {
+        "messages": 92,
+        "withCalls": 91,
+        "multi": 0,
+        "calls": 91
+      }
+    ],
+    [
+      "cordis",
+      {
+        "messages": 35,
+        "withCalls": 35,
+        "multi": 12,
+        "calls": 66
+      }
+    ]
+  ],
+  "multiSamples": [
+    {
+      "file": "session-dfd7354a-96a7-4100-b4ea-ef97d5305426",
+      "preset": "standard",
+      "calls": 3
+    },
+    {
+      "file": "57008b4c-0058-468b-bf91-3368f36fcda1",
+      "preset": "standard",
+      "calls": 2
+    },
+    {
+      "file": "57008b4c-0058-468b-bf91-3368f36fcda1",
+      "preset": "standard",
+      "calls": 2
+    },
+    {
+      "file": "57008b4c-0058-468b-bf91-3368f36fcda1",
+      "preset": "standard",
+      "calls": 2
+    },
+    {
+      "file": "57008b4c-0058-468b-bf91-3368f36fcda1",
+      "preset": "standard",
+      "calls": 2
+    }
+  ]
+}

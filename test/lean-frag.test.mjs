@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const fragPath = ROOT + 'presets/base/frag-lean.patch.yml';
-const basePath = ROOT + 'presets/base/lean-router.patch.yml';
+const basePath = ROOT + 'presets/base/lean-flash.patch.yml';
 
 test('分片存在且顶层为 YAML 块序列续项（首个非注释行为顶层列表项）', async () => {
   const frag = await readFile(fragPath, 'utf8');
@@ -18,13 +18,13 @@ test('分片存在且顶层为 YAML 块序列续项（首个非注释行为顶�
   assert.equal(frag.split('\n').filter((l) => l.startsWith('- ')).length, 4, '顶层项恰好 4 个：裸行 + balance + delivery-gate + concurrency（usage-ledger 已移入 preset plugins）');
 });
 
-test('裸覆写行重声明 preset-lean-router 完整 config（dsh-app-boot config 整键替换形态）', async () => {
+test('裸覆写行重声明 preset-lean-flash 完整 config（dsh-app-boot config 整键替换形态）', async () => {
   const frag = await readFile(fragPath, 'utf8');
-  assert.ok(frag.includes('- id: preset-lean-router\n  name: \'@deepseek-ai/dsh-agent-preset\'\n  config:'), '裸覆写行形态');
-  assert.ok(frag.includes('    id: lean-router'));
+  assert.ok(frag.includes('- id: preset-lean-flash\n  name: \'@deepseek-ai/dsh-agent-preset\'\n  config:'), '裸覆写行形态');
+  assert.ok(frag.includes('    id: lean-flash'));
   assert.ok(frag.includes('    order: 30'));
   // 口径数值（机制 1/2）
-  assert.ok(frag.includes('thresholdRatio: 0.25'));
+  assert.ok(frag.includes('thresholdRatio: 0.33'));
   assert.ok(frag.includes('retainTokens: 20000'));
   assert.ok(frag.includes('compactionRetries: 1'));
   assert.ok(frag.includes('auto: true'));
@@ -43,22 +43,23 @@ test('机制 3：六件 disabled 全在分片（五件在 delegation 组 + plugi
 
 test('balance 预设行与两个 bundle 插件行就位', async () => {
   const frag = await readFile(fragPath, 'utf8');
-  assert.ok(frag.includes('- id: preset-lean-router-balance'));
-  assert.ok(frag.includes('      id: lean-router-balance'));
+  assert.ok(frag.includes('- id: preset-lean-flash-balance'));
+  assert.ok(frag.includes('      id: lean-flash-balance'));
   assert.ok(frag.includes('      order: 29'));
   assert.ok(frag.includes('- id: lean-delivery-gate'));
-  assert.ok(frag.includes("name: 'dsh-lean-router/lean/delivery-gate'"));
+  assert.ok(frag.includes("name: 'dsh-lean-flash/lean/delivery-gate'"));
   assert.ok(frag.includes('      enabled: false'));
   assert.ok(frag.includes('- id: lean-concurrency'));
-  assert.ok(frag.includes("name: 'dsh-lean-router/lean/tool-concurrency'"));
+  assert.ok(frag.includes("name: 'dsh-lean-flash/lean/tool-concurrency'"));
   assert.ok(frag.includes('        enabled: true'));
 });
 
-test('拼接占位行在分片的两个 suffix 内（不写路由内容）', async () => {
+test('分片不再含路由占位行（票 05 已整体移除）', async () => {
   const frag = await readFile(fragPath, 'utf8');
-  const slots = frag.match(/# \[ticket-05\] 路由分类指令由票 05 拼接/g) || [];
-  assert.equal(slots.length, 2, 'lean 与 balance 两个 suffix 各一行占位');
-  assert.ok(!frag.includes('band=spec') && !frag.includes('[router] band='), '不得自行写路由内容（票 05 的）');
+  assert.equal((frag.match(/# \[ticket-05\]/g) || []).length, 0, '占位行已删除');
+  for (const banned of ['[router] band=', 'Near-field guide', 'Diligence self-check', 'GUIDE_TAIL']) {
+    assert.ok(!frag.includes(banned), '分片不得含路由内容: ' + banned);
+  }
 });
 
 test('数据同源：分片内 persona suffix / plan-mode section 与 lib/lean 模块逐字符一致', async () => {
@@ -84,7 +85,7 @@ test('数据同源：分片内 persona suffix / plan-mode section 与 lib/lean �
   const leanIdx = frag.indexOf('- id: persona');
   const leanPart = frag.slice(leanIdx, frag.indexOf('- id: agent-instructions'));
   assert.equal(extract(leanPart, 10), persona.LEAN_PERSONA_SUFFIX, 'lean suffix 与模块逐字符一致');
-  const balIdx = frag.indexOf('- id: preset-lean-router-balance');
+  const balIdx = frag.indexOf('- id: preset-lean-flash-balance');
   const balPart = frag.slice(balIdx);
   assert.equal(extract(balPart, 12), persona.BALANCE_PERSONA_SUFFIX, 'balance suffix 与模块逐字符一致');
   // plan-mode section：键缩进 14 → 内容缩进 16
@@ -122,11 +123,11 @@ test('（宿主 yaml 可用时）合并后整文件可解析且行形态符合�
   const frag = await readFile(fragPath, 'utf8');
   const doc = yaml.parse(base + (frag.endsWith('\n') ? frag : frag + '\n'), { schema: 'core' });
   assert.equal(doc.length, 6, '合并后顶层 6 项：base insert + 裸覆写 + balance + delivery-gate + concurrency + usage-ledger');
-  const override = doc.find((d) => d.id === 'preset-lean-router');
+  const override = doc.find((d) => d.id === 'preset-lean-flash');
   assert.equal(override.config.plugins.length, 21);
   const deleg = override.config.plugins.find((p) => p.id === 'delegation');
   assert.deepEqual(deleg.config.filter((c) => c.disabled === true).map((c) => c.id), ['tool-subagent-codex', 'tool-subagent-claude-code', 'workflow-ptc', 'tool-workflow', 'tool-ralph']);
-  const balance = doc.find((d) => d.insert && d.insert[0] && d.insert[0].id === 'preset-lean-router-balance');
+  const balance = doc.find((d) => d.insert && d.insert[0] && d.insert[0].id === 'preset-lean-flash-balance');
   assert.equal(balance.insert[0].config.plugins.find((p) => p.id === 'persona').config.suffix.match(/^\d+\./gm).length, 3);
   // 合并复验由 master 做（--dump-config）；本断言只保证 YAML 层可解析与行形态。
 });

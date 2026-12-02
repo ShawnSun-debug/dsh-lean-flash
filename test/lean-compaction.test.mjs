@@ -5,27 +5,27 @@ import assert from 'node:assert/strict';
 const base = new URL('../lib/lean/', import.meta.url);
 const m = await import(new URL('compaction.js', base).href + '?v=' + Date.now());
 
-test('口径照抄 flash 实测：0.25 / 20000 / 1 / auto', () => {
-  assert.deepEqual({ ...m.LEAN_COMPACTION_CONFIG }, { thresholdRatio: 0.25, retainTokens: 20000, compactionRetries: 1, auto: true });
+test('口径照抄 flash 实测：0.33 / 20000 / 1 / auto', () => {
+  assert.deepEqual({ ...m.LEAN_COMPACTION_CONFIG }, { thresholdRatio: 0.33, retainTokens: 20000, compactionRetries: 1, auto: true });
 });
 
 test('resolveCompactSpec 镜像宿主公式：thresholdTokens = floor(min(cw × ratio, pressureBudget))', () => {
   // 宿主 dsh-compaction-basic/lib/index.js L128-134
   const spec = m.resolveCompactSpec({ ...m.LEAN_COMPACTION_CONFIG }, 1000000, 8192);
   // messageBudget = 1000000 - 8192 = 991808; pressureBudget = 991808 - 65536 = 926272
-  // threshold = floor(min(1000000 × 0.25, 926272)) = 250000
-  assert.equal(spec.thresholdTokens, 250000);
+  // threshold = floor(min(1000000 × 0.33, 926272)) = 330000
+  assert.equal(spec.thresholdTokens, 330000);
   assert.equal(spec.retainTokens, 20000);
   assert.equal(spec.pressureBudgetTokens, 926272);
 });
 
-test('800k 窗口：阈值压到 200k（flash 文档「把阈值压进够得着的区间」的算例）', () => {
+test('800k 窗口：阈值压到 264k（flash 文档「把阈值压进够得着的区间」的算例）', () => {
   const spec = m.resolveCompactSpec({ ...m.LEAN_COMPACTION_CONFIG }, 800000, 8192);
-  assert.equal(spec.thresholdTokens, 200000);
+  assert.equal(spec.thresholdTokens, 264000);
 });
 
 test('retainTokens >= thresholdTokens 抛配置错误（宿主 L134 同判据）', () => {
-  assert.throws(() => m.resolveCompactSpec({ thresholdRatio: 0.25, retainTokens: 300000 }, 1000000, 0), /must be less than threshold/);
+  assert.throws(() => m.resolveCompactSpec({ thresholdRatio: 0.33, retainTokens: 400000 }, 1000000, 0), /must be less than threshold/);
 });
 
 test('窗口减去预留后不够预算时抛错（宿主 L129-131 同语义）', () => {

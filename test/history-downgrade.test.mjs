@@ -314,17 +314,17 @@ test('feature-detect：缺 surface / eventAt / deriveEventMessage / append 任�
   assert.equal(isSupportedSession({}), false);
 });
 
-test('环境变量开关：DSH_LEAN_ROUTER_DOWNGRADE=0 时不注册钩子', () => {
+test('环境变量开关：DSH_LEAN_FLASH_DOWNGRADE=0 时不注册钩子', () => {
   __internals.resetWarning();
-  const previous = process.env.DSH_LEAN_ROUTER_DOWNGRADE;
-  process.env.DSH_LEAN_ROUTER_DOWNGRADE = '0';
+  const previous = process.env.DSH_LEAN_FLASH_DOWNGRADE;
+  process.env.DSH_LEAN_FLASH_DOWNGRADE = '0';
   try {
     const { ctx, handlers } = makeCtx();
     apply(ctx, {});
     assert.equal(handlers.size, 0);
   } finally {
-    if (previous === undefined) delete process.env.DSH_LEAN_ROUTER_DOWNGRADE;
-    else process.env.DSH_LEAN_ROUTER_DOWNGRADE = previous;
+    if (previous === undefined) delete process.env.DSH_LEAN_FLASH_DOWNGRADE;
+    else process.env.DSH_LEAN_FLASH_DOWNGRADE = previous;
   }
 });
 

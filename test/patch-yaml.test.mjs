@@ -20,15 +20,15 @@ function parseFile(path) {
 test("cordis.patch.yml 可被 dsh 等价解析器装载", () => {
   const doc = parseFile(join(root, "cordis.patch.yml"));
   assert.ok(Array.isArray(doc), "顶层必须是操作数组");
-  assert.equal(doc.length, 8, "8 个顶层操作");
+  assert.equal(doc.length, 7, "8 个顶层操作");
   const rows = doc.flatMap((op) => op.insert ?? []);
-  assert.ok(rows.some((row) => row.id === "preset-lean-router"), "含 preset-lean-router 行");
+  assert.ok(rows.some((row) => row.id === "preset-lean-flash"), "含 preset-lean-flash 行");
 });
 
 test("全部 presets/base 补丁片段可解析", () => {
   const dir = join(root, "presets", "base");
   const files = readdirSync(dir).filter((f) => f.endsWith(".yml"));
-  assert.ok(files.length >= 5, "至少 5 个片段");
+  assert.ok(files.length >= 4, "至少 5 个片段");
   for (const f of files) {
     const doc = parseFile(join(dir, f));
     assert.ok(Array.isArray(doc), f + " 顶层必须是操作数组");
@@ -38,7 +38,7 @@ test("全部 presets/base 补丁片段可解析", () => {
 test("ptc-runtime 是宿主层插件，不得出现在 preset 内（1.0.3 事故回归）", () => {
   const doc = parseFile(join(root, "presets", "base", "frag-preset.patch.yml"));
   assert.ok(Array.isArray(doc), "frag 是裸行数组");
-  const preset = doc.find((p) => p.id === "preset-lean-router");
+  const preset = doc.find((p) => p.id === "preset-lean-flash");
   assert.ok(preset, "preset 行存在");
   const row = preset.config.plugins.find((p) => p.id === "ptc-runtime");
   assert.equal(row, undefined, "ptc-runtime 由宿主 dsh-base/cordis.patch.yml 挂载；放进 preset 会让整条 preset 激活失败、从预设列表消失");

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { captureRequestSnapshot, createMemoryUsageAdapter, createTokenReport } from 'dsh-lean-router/token-ledger';
+import { captureRequestSnapshot, createMemoryUsageAdapter, createTokenReport } from 'dsh-lean-flash/token-ledger';
 
 function usage(seq, inputTokens = 10) {
   return {
@@ -257,7 +257,7 @@ test('TokenReport derives successRate from explicit assertions', () => {
 });
 
 test('package exposes the token-ledger subpath', async () => {
-  const publicModule = await import('dsh-lean-router/token-ledger');
+  const publicModule = await import('dsh-lean-flash/token-ledger');
   assert.equal(typeof publicModule.createMemoryUsageAdapter, 'function');
   assert.equal(typeof publicModule.captureRequestSnapshot, 'function');
   assert.equal(typeof publicModule.createTokenReport, 'function');

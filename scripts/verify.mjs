@@ -1,4 +1,4 @@
-// dsh-lean-router - 组合自检（票 02 骨架版）
+// dsh-lean-flash - 组合自检（票 02 骨架版）
 import { check as buildCheck } from "./build-bundle.mjs";
 import { doctor } from "./doctor.mjs";
 

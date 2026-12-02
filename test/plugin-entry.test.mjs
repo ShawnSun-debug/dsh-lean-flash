@@ -1,4 +1,4 @@
-// dsh-lean-router 2.0.0 —— 包入口（lib/index.js）的 cordis 契约回归。
+// dsh-lean-flash 2.0.0 —— 包入口（lib/index.js）的 cordis 契约回归。
 // 2.0.0 起技能子系统下线，入口只剩一个合法插件形状；保留本测试是因为历史上两次真机事故都出在这里：
 //   1.0.6: inject 写成 { required: [], optional: [...] } → 被当成两个服务名，宿主行永远 PENDING。
 //   1.0.2: apply 返回普通对象 → cordis 抛 Invalid effect，整条 preset 不注册。
