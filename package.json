@@ -1,6 +1,6 @@
 {
   "name": "dsh-lean-flash",
-  "version": "0.1.0",
+  "version": "0.0.9",
   "description": "lean 省 token × 精简上下文注入 × code_run 工具遮蔽的 DSH cordis 插件（单 bundle：预设）",
   "type": "module",
   "main": "lib/index.js",
