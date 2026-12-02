@@ -94,6 +94,23 @@ try {
   const manifestPath = join(profile, "package.json");
   const manifest = readJson(manifestPath, "profile 的 package.json");
   manifest.dependencies = { ...(manifest.dependencies ?? {}), [PKG]: version };
+
+  // 宿主只加载 dsh.profile.bundles 里列出的包；不把它加进去，包装了也不会生效
+  // （改名后旧名仍留在列表里时，会表现为 "Unknown agent preset"）。
+  const profileCfg = (manifest.dsh ??= {}).profile ??= {};
+  const previous = Array.isArray(profileCfg.bundles) ? profileCfg.bundles : [];
+  // 历史遗留的同类包名（改名前的 dsh-lean-router 等）会让宿主去加载一个已删除的包，
+  // 表现为 "Unknown agent preset"；这里只清掉同前缀、且不是当前包的条目。
+  const stale = previous.filter((b) => /^dsh-lean-(router|flash)$/.test(b) && b !== PKG);
+  const bundles = previous.filter((b) => !stale.includes(b));
+  if (bundles.length !== previous.length) {
+    console.log("[install-profile] 已移除失效 bundle：" + stale.join(", "));
+  }
+  if (!bundles.includes(PKG)) {
+    bundles.push(PKG);
+    console.log("[install-profile] 已把 " + PKG + " 加入 dsh.profile.bundles");
+  }
+  profileCfg.bundles = bundles;
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");
 
   // 4) 自检：无 BOM、可解析、版本一致、插件文件存在
