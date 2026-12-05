@@ -9,7 +9,7 @@
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: lean-flash
-        name: Lean flash
+        name: Lean-Flash
         description: "lean 省 token × code_run 遮蔽（2.0.0）"
         order: 30
         plugins:
@@ -62,7 +62,7 @@
   name: '@deepseek-ai/dsh-agent-preset'
   config:
     id: lean-flash
-    name: Lean flash
+    name: Lean-Flash
     description: "lean 省 token × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:
@@ -298,7 +298,7 @@
     name: '@deepseek-ai/dsh-agent-preset'
     config:
       id: lean-flash-balance
-      name: "Lean flash (balance)"
+      name: "Lean-Flash (balance)"
       description: "约束较弱的精简档（balance 3 条纪律），适用于需要模型发挥的场景。"
       order: 29
       plugins:
@@ -581,7 +581,7 @@
   name: '@deepseek-ai/dsh-agent-preset'
   config:
     id: lean-flash
-    name: Lean flash
+    name: Lean-Flash
     description: "lean 省 token × code_run 遮蔽（lean 档：13 条纪律 + 3 软门 + 自检题钩子）。"
     order: 30
     plugins:

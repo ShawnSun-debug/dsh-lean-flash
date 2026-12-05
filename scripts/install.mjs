@@ -10,7 +10,7 @@ export async function installSteps() {
   return [
     "1) 发布后：dsh plugin --profile desktop add npm:dsh-lean-flash@" + pkg.version,
     "   本地开发：dsh plugin --profile desktop add \"link:" + ROOT + "\"",
-    "2) 重启 DSH，新会话选择 Lean flash 预设",
+    "2) 重启 DSH，新会话选择 Lean-Flash 预设",
     "3) 体检：node scripts/doctor.mjs",
     "TODO(ticket-09): 真安装器（认领边界 / --uninstall 回滚 / doctor 联动 / Windows 支持）",
   ];

@@ -15,7 +15,7 @@
 dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-flash"
 ~~~
 
-After restarting DSH, pick **Lean flash** (lean tier) or **Lean flash (balance)** (weaker-constraint tier) for new sessions.
+After restarting DSH, pick **Lean-Flash** (lean tier) or **Lean-Flash (balance)** (weaker-constraint tier) for new sessions.
 
 ### Path B: npm install (recommended)
 
@@ -33,7 +33,7 @@ To repair by hand, run `npm install` in the package directory or reinstall with 
 
 ## First use
 
-1. Choose a preset for the new session: **Lean flash** (13 rules + 3 soft gates) or **Lean flash (balance)** (3 rules).
+1. Choose a preset for the new session: **Lean-Flash** (13 rules + 3 soft gates) or **Lean-Flash (balance)** (3 rules).
 2. Commands:
    - `/compact`: trigger context compaction manually.
 3. Masking is automatic: the model's tool list only contains the preset's own tools plus `code_run`; MCP and out-of-preset tools are discovered inside a `code_run` program with `tools.code_tools_search(...)`. Calling a masked name directly is refused with a hint to search first.

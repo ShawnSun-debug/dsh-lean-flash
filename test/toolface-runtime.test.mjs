@@ -418,6 +418,27 @@ test('a failed program raises ProgramFailedError carrying the taxonomy and logs'
   );
 });
 
+test('a failed program without a logs array still raises ProgramFailedError, not a bare TypeError', async () => {
+  const { tool } = buildTransport({ runtime: fakeRuntime({ outcome: { error: { kind: 'syntax', message: 'bad program' } } }) });
+  await assert.rejects(
+    () => tool.execute(PROGRAM, EXEC),
+    (error) => {
+      assert.ok(error instanceof ProgramFailedError, `expected ProgramFailedError, got ${error?.name}: ${error?.message}`);
+      assert.match(error.message, /syntax/);
+      assert.match(error.message, /bad program/);
+      return true;
+    },
+  );
+});
+
+test('a successful program without a logs array returns an empty list rather than throwing', async () => {
+  for (const logs of [undefined, null]) {
+    const { tool } = buildTransport({ runtime: fakeRuntime({ outcome: { logs, value: { ok: true } } }) });
+    const out = await tool.execute(PROGRAM, EXEC);
+    assert.deepEqual(out, { logs: [], result: { ok: true } }, `logs=${String(logs)}`);
+  }
+});
+
 test('an agent-scoped call carries the owner retention produced, plus cwd and policy', async () => {
   const retention = { ownerFor: (agent, runtime) => agent };
   const agent = { session: 'agent-1' };

@@ -1,6 +1,17 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.0).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.1).
+
+## 0.1.1 (2026-12-03)
+
+### Fixed
+
+- **`code_run` failed with `Cannot read properties of undefined (reading 'length')`**: `lib/toolface/transport.js` read `result.logs.length` directly on a failed program, but the host omits `logs` when a program fails before it reaches the output stage. The real cause (syntax error, thrown error, cancelled sub-call) was replaced by a bare `TypeError`, so the model only ever saw a meaningless `length` error. `logs` is now normalized to an array first; the failure path rethrows a `ProgramFailedError` carrying the kind and captured output, and the success path returns an empty list when `logs` is missing. Two regression tests were added (failure without `logs`, success with missing/empty `logs`).
+- **Tests failed broadly on a Windows checkout**: the repo had no `.gitattributes`, so `core.autocrlf=true` rewrote `.yml`/`.js` to CRLF and every `\n` assertion mismatched. Added `.gitattributes` pinning `text eol=lf`.
+
+### Changed
+
+- **Preset display names are now `Lean-Flash` and `Lean-Flash (balance)`** (previously "Lean flash" / "Lean flash (balance)"). Only the user-visible names changed; the preset id (`lean-flash`), npm package name, plugin names and storage paths are untouched, so already-selected presets need no migration.
 
 ## 0.1.0 (2026-11-30)
 

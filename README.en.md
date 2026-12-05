@@ -23,11 +23,11 @@ engines: `>=0.2.1-rc.5 <0.2.4-0` (measured baseline 0.2.3-alpha.2, still compati
 dsh plugin --profile desktop add npm:dsh-lean-flash@2.0.0
 ~~~
 
-After restarting DSH, pick **Lean flash** (the lean tier) or **Lean flash (balance)** (the weaker-constraint tier) for new sessions. For local development install from a `link:` path; see [quickstart](docs/quickstart.en.md).
+After restarting DSH, pick **Lean-Flash** (the lean tier) or **Lean-Flash (balance)** (the weaker-constraint tier) for new sessions. For local development install from a `link:` path; see [quickstart](docs/quickstart.en.md).
 
 ## Usage
 
-1. Presets: **Lean flash** (13 rules + 3 soft gates) or **Lean flash (balance)** (3 rules).
+1. Presets: **Lean-Flash** (13 rules + 3 soft gates) or **Lean-Flash (balance)** (3 rules).
 2. Commands: `/compact` for manual compaction.
 3. Masking is automatic: the model's tool list only contains the preset's own tools plus `code_run`; MCP and out-of-preset tools are discovered inside a `code_run` program with `tools.code_tools_search(...)`.
 

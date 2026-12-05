@@ -15,7 +15,7 @@
 dsh plugin --profile desktop add "link:D:\path\to\dsh-lean-flash"
 ~~~
 
-重启 DSH 后，新会话在预设列表选择 **Lean flash**（lean 档）或 **Lean flash (balance)**（弱约束精简档）。
+重启 DSH 后，新会话在预设列表选择 **Lean-Flash**（lean 档）或 **Lean-Flash (balance)**（弱约束精简档）。
 
 ### 路径 B：npm 安装（推荐）
 
@@ -33,7 +33,7 @@ dsh plugin --profile desktop add npm:dsh-lean-flash@2.0.0
 
 ## 首次使用
 
-1. 新会话选择预设：**Lean flash**（13 条纪律 + 3 软门）或 **Lean flash (balance)**（3 条纪律）。
+1. 新会话选择预设：**Lean-Flash**（13 条纪律 + 3 软门）或 **Lean-Flash (balance)**（3 条纪律）。
 2. 常用命令：
    - `/compact`：手动触发上下文压缩（compaction 组）。
 3. 工具遮蔽是自动的：模型工具列表只出现预设自有工具 + `code_run`；MCP 与预设外插件工具在 `code_run` 程序内用 `tools.code_tools_search(...)` 发现后调用。直呼被遮蔽名会被拒绝并提示先搜索。

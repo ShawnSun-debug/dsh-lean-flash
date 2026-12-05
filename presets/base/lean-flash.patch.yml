@@ -6,7 +6,7 @@
       name: '@deepseek-ai/dsh-agent-preset'
       config:
         id: lean-flash
-        name: Lean flash
+        name: Lean-Flash
         description: "lean 省 token × code_run 遮蔽（2.0.0）"
         order: 30
         plugins:

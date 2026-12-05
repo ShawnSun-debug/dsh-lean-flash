@@ -1,0 +1,13 @@
+# 统一用 LF：仓库里大量测试直接断言字符串里的 \n，
+# 而 Windows 上 core.autocrlf=true 的默认检出会把 *.yml / *.js 转成 CRLF，
+# 导致断言整片失配（本地全量测试从 273 通过掉到大量 fail）。
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.tgz binary

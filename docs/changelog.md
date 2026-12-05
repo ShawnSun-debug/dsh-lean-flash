@@ -1,6 +1,17 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.1.0）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.1.1）。
+
+## 0.1.1 (2026-12-03)
+
+### 修复
+
+- **`code_run` 报 `Cannot read properties of undefined (reading 'length')`**：`lib/toolface/transport.js` 在程序失败时直接读 `result.logs.length`，而宿主在程序尚未进入输出阶段就失败时不会回传 `logs`，于是真实的失败原因（语法错误、抛错、子调用被取消）被一个裸 `TypeError` 覆盖，模型只看到一行无意义的 `length` 报错。现在先把 `logs` 归一化为数组，失败路径重新抛出携带分类与捕获输出的 `ProgramFailedError`，成功路径缺 `logs` 时返回空列表。补了两条回归测试（失败无 `logs`、成功无/空 `logs`）。
+- **Windows 检出后测试大面积失败**：仓库缺少 `.gitattributes`，`core.autocrlf=true` 会把 `.yml`/`.js` 转成 CRLF，使断言里的 `\n` 全部失配。已加 `.gitattributes` 固定 `text eol=lf`。
+
+### 变更
+
+- **预设显示名改为 `Lean-Flash` 与 `Lean-Flash (balance)`**（原「Lean flash」/「Lean flash (balance)」）。只动用户可见的名称；preset id（`lean-flash`）、npm 包名、插件名、存储路径全部不变，已选预设无需迁移。
 
 ## 0.1.0 (2026-11-30)
 
