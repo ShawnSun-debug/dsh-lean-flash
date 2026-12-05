@@ -2,6 +2,13 @@
 
 > English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.2).
 
+## 0.1.3 (2026-12-06)
+
+### Fixed
+
+- **Output blocks were joined differently from the built-in transport**: 0.1.2 corrected the `output` contract but concatenated text blocks with `\n` (`captured.join('\n')`), whereas DSH's built-in transport concatenates directly (`logs.join("")`). The same output rendered differently between the plugin and the built-in implementation. Now matches the built-in behavior exactly.
+- **Empty-output check was too broad**: 0.1.2 used `captured.join('').trim() === ''` to decide there was no meaningful output, which dropped real output when a program printed only whitespace. Reverted to counting blocks (`captured.length > 0`), matching the built-in implementation.
+
 ## 0.1.2 (2026-12-06)
 
 ### Fixed

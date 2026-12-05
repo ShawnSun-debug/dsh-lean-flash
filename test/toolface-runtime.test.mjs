@@ -412,7 +412,8 @@ test('a failed program raises ProgramFailedError carrying the taxonomy and logs'
       assert.ok(error instanceof ProgramFailedError);
       assert.match(error.message, /syntax/);
       assert.match(error.message, /bad program/);
-      assert.match(error.message, /a\nb/);
+      // 与内置 transport 一致：多个输出块直接拼接，不插入分隔符。
+      assert.match(error.message, /ab/);
       return true;
     },
   );
