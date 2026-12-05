@@ -1,6 +1,14 @@
 # 变更记录（changelog）
 
-> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.1.1）。
+> 中文为主，英文版：[changelog.en.md](./changelog.en.md)。版本号遵循 package.json（当前 0.1.2）。
+
+## 0.1.2 (2026-12-06)
+
+### 修复
+
+- **`code_run` 每次调用都报 `Cannot read properties of undefined (reading 'length')`**：根因是**结果契约理解错**，不是偶发边界。ptc-runtime 按 content blocks 回传 `result.output`（与 DSH 内置 transport 一致，整包统计 `output:` 出现 389 次、`logs:` 仅 11 次），而插件的 `transport.js` 读的是 `result.logs`，取到 `undefined` 后立刻读 `.length`，于是无论程序内容如何都抛出这行 TypeError，真实失败原因与程序输出全部丢失——连 `return "hello"` 都过不去。现在按 `output` 契约 `flatMap` 出文本块，并继续接受旧式 `logs` 数组作为兼容。
+- 0.1.1 的处理只做了「`logs` 缺失时归一化为空数组」，属于治标：它消除了裸 TypeError，但会把契约不匹配静默吞成空输出。0.1.2 修正了契约本身。
+- 顺带修掉 `transport.js` 返回对象里 `...a === undefined ? {} : {...}` 的运算符优先级歧义，改为显式括号。
 
 ## 0.1.1 (2026-12-03)
 

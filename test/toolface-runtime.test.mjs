@@ -418,6 +418,40 @@ test('a failed program raises ProgramFailedError carrying the taxonomy and logs'
   );
 });
 
+// 关键回归：运行时按真实契约回传 content blocks（output），而不是 logs 数组。
+// 修复前这里读 result.logs.length 会抛裸 TypeError，把真实失败原因吞掉。
+test('a successful program reports content blocks from output as logs', async () => {
+  const { tool } = buildTransport({
+    runtime: fakeRuntime({ outcome: { output: [{ type: 'text', text: 'hello' }], value: 'hello' } }),
+  });
+  const out = await tool.execute(PROGRAM, EXEC);
+  assert.deepEqual(out, { logs: ['hello'], result: 'hello' });
+});
+
+test('a failed program running on the output contract surfaces its real error', async () => {
+  const { tool } = buildTransport({
+    runtime: fakeRuntime({
+      outcome: { output: [{ type: 'text', text: 'partial' }], error: { kind: 'throw', message: 'boom' } },
+    }),
+  });
+  await assert.rejects(
+    () => tool.execute(PROGRAM, EXEC),
+    (error) => {
+      assert.ok(error instanceof ProgramFailedError, `expected ProgramFailedError, got ${error?.name}: ${error?.message}`);
+      assert.match(error.message, /throw/);
+      assert.match(error.message, /boom/);
+      assert.match(error.message, /partial/);
+      return true;
+    },
+  );
+});
+
+test('an outcome with neither output nor logs yields an empty log list', async () => {
+  const { tool } = buildTransport({ runtime: fakeRuntime({ outcome: { value: 1 } }) });
+  const out = await tool.execute(PROGRAM, EXEC);
+  assert.deepEqual(out, { logs: [], result: 1 });
+});
+
 test('a failed program without a logs array still raises ProgramFailedError, not a bare TypeError', async () => {
   const { tool } = buildTransport({ runtime: fakeRuntime({ outcome: { error: { kind: 'syntax', message: 'bad program' } } }) });
   await assert.rejects(

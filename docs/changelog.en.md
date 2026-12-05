@@ -1,6 +1,14 @@
 # Changelog
 
-> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.1).
+> English version of [changelog.md](./changelog.md). Versions follow package.json (currently 0.1.2).
+
+## 0.1.2 (2026-12-06)
+
+### Fixed
+
+- **`code_run` failed on every call with `Cannot read properties of undefined (reading 'length')`**: the root cause was a **wrong result contract**, not an occasional edge case. ptc-runtime reports output as content blocks in `result.output`, exactly like DSH's built-in transport (`output:` appears 389 times across the bundle versus 11 for `logs:`), while the plugin's `transport.js` read `result.logs`. That produced `undefined`, and reading `.length` on it threw the TypeError on every run regardless of the program — discarding both the real failure and any program output, so even `return "hello"` never made it through. The transport now flatMaps text blocks out of `output` per that contract, and still accepts a plain `logs` array for compatibility.
+- The 0.1.1 change only normalized a missing `logs` to an empty array. That was a symptom-level fix: it removed the bare TypeError but silently swallowed the contract mismatch as empty output. 0.1.2 corrects the contract itself.
+- Also fixed an operator-precedence ambiguity in the transport's return object (`...a === undefined ? {} : {...}`), now explicit parentheses.
 
 ## 0.1.1 (2026-12-03)
 
